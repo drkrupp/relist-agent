@@ -2,6 +2,7 @@ import { getListing } from "@/lib/data/listings";
 import { emptyUsage, LLMError } from "@/lib/llm";
 import { addSpend, checkLlmLimits } from "@/lib/ratelimit";
 import { newThread, sellerRespond } from "@/lib/seller-sim";
+import { verifyThread } from "@/lib/thread-sig";
 import type { Offer, Thread } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -19,7 +20,19 @@ export async function POST(req: Request) {
     const message = (body.message ?? "").toString().slice(0, 2000).trim();
     const offer = sanitizeOffer(body.offer);
     if (!message && !offer) return Response.json({ error: "Write a message or make an offer." }, { status: 400 });
-    const thread = body.thread?.listingId === listing.id ? body.thread : newThread("human", listing.id);
+    // The thread comes back from the browser: accept it only if the server signed it
+    // (no forged counters, deals or seller messages; red-team A1-A3, malformed threads).
+    let thread: Thread;
+    if (body.thread == null) {
+      thread = newThread("human", listing.id);
+    } else if (verifyThread(body.thread) && body.thread.listingId === listing.id && body.thread.by === "human" && body.thread.key === `human:${listing.id}`) {
+      thread = body.thread;
+    } else {
+      return Response.json(
+        { error: "This conversation can't be verified (it may be from an older version of the site). Clear it in Messages and start again." },
+        { status: 409 },
+      );
+    }
     const usage = emptyUsage();
     const updated = await sellerRespond(thread, message || `Offer: $${offer!.price}`, offer, usage);
     await addSpend(usage.usd); // counts toward the daily cap
