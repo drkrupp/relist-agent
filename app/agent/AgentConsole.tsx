@@ -6,21 +6,10 @@ import { ItemImage } from "@/components/ItemImage";
 import { KEYS, placeOrder, readStored, saveThread, useOrders, useThreads, useTown, writeStored } from "@/components/store";
 import { StatusPill, ThreadView } from "@/components/ThreadView";
 import { type Brief, isBrief } from "@/lib/agent/brief";
+import type { PresentedOption } from "@/lib/agent/events";
 import { milesBetween } from "@/lib/geo";
-import { CONDITION_LABEL, type ListingSnap, money, type Thread } from "@/lib/types";
+import { CONDITION_LABEL, money, type Thread } from "@/lib/types";
 import { EXAMPLES } from "./presets";
-
-interface PresentedOption {
-  listing_id: string;
-  status: "deal_agreed" | "counter_offer" | "asking_price";
-  price: number;
-  fulfillment: "pickup" | "ship";
-  total: number;
-  why: string;
-  concerns: string;
-  verified: string;
-  snap: ListingSnap;
-}
 
 type Entry =
   | { kind: "user"; text: string }

@@ -1,6 +1,6 @@
 import { isBrief } from "@/lib/agent/brief";
 import { runAgent, type AgentRequest } from "@/lib/agent/loop";
-import type { AgentEvent } from "@/lib/agent/tools";
+import type { AgentEvent } from "@/lib/agent/events";
 import { TOWNS } from "@/lib/geo";
 
 export const runtime = "nodejs";

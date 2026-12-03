@@ -16,6 +16,10 @@ It follows the structure of the sales-agent homework, with the roles flipped. Th
 | company operations / documents | `lib/data/listings.ts`, `lib/data/comps.ts`, `lib/search.ts` |
 | `inspect.html` | `/lab` (seller floors, discount captured, scam check) and the live tool trace on `/agent` |
 
+## Working on it as a team
+
+See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the four roles (market & data, agent & guardrails, UI/UX, listing images), the branch → PR → `dev` → `main` workflow, and the files that are contracts between areas. Each role has a guide in `docs/roles/`.
+
 ## Deploy on Vercel
 
 1. Push this repo to GitHub.

@@ -1,5 +1,5 @@
 import "server-only";
-import type { Brief } from "./brief";
+import type { AgentEvent, PresentedOption } from "./events";
 import { getFamily, soldFor } from "../data/comps";
 import { getListing, LISTINGS } from "../data/listings";
 import { getSeller } from "../data/sellers";
@@ -12,28 +12,7 @@ import { CATEGORIES, CONDITIONS, type Condition, type ListingSnap, type Offer, s
 // The agent's tools: the analogue of the homework's tools.py. Each has a JSON
 // schema the model sees and an implementation that talks to the platform.
 
-export type AgentEvent =
-  | { type: "status"; text: string }
-  | { type: "brief"; brief: Brief }
-  | { type: "assistant"; text: string }
-  | { type: "tool_call"; id: string; name: string; args: any }
-  | { type: "tool_result"; id: string; name: string; result: any }
-  | { type: "thread"; thread: Thread }
-  | { type: "options"; summary: string; options: PresentedOption[] }
-  | { type: "error"; message: string }
-  | { type: "done"; input: any[]; usage: { agent: Usage; sellers: Usage }; messagesLeft: number };
-
-export interface PresentedOption {
-  listing_id: string;
-  status: "deal_agreed" | "counter_offer" | "asking_price";
-  price: number;
-  fulfillment: "pickup" | "ship";
-  total: number;
-  why: string;
-  concerns: string;
-  verified: string; // what the platform confirms about the status
-  snap: ListingSnap; // for rendering the card without the listings database
-}
+export type { AgentEvent, PresentedOption } from "./events";
 
 export interface ToolContext {
   town: string;
