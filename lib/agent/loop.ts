@@ -2,6 +2,7 @@ import "server-only";
 import { addUsage, createResponse, emptyUsage, MODELS, outputText } from "../llm";
 import type { Thread } from "../types";
 import type { Brief } from "./brief";
+import { sanitizeInput, wrapForModel } from "./guards";
 import { briefNote, extractBrief } from "./intake";
 import { SYSTEM_PROMPT } from "./prompt";
 import { type AgentEvent, runTool, TOOL_SCHEMAS, type ToolContext } from "./tools";
@@ -11,11 +12,11 @@ import { type AgentEvent, runTool, TOOL_SCHEMAS, type ToolContext } from "./tool
 // tool call. Then the turn is over and the buyer can answer.
 
 export interface AgentRequest {
-  input: any[] | null; // prior conversation items (from a previous "done" event)
+  input: any[] | null; // prior conversation items (from a previous "done" event); untrusted
   message: string; // the buyer's new message, in their own words
   town: string; // the site's location setting, used unless the buyer names a town
   brief: Brief | null; // the brief extracted so far (from a previous "brief" event)
-  threads: Record<string, Thread>;
+  threads: Record<string, Thread>; // already checked by sanitizeThreads in the route
 }
 
 const MAX_TURNS = Number(process.env.MAX_AGENT_TURNS || 30);
@@ -35,7 +36,14 @@ function lastAssistantText(input: any[]): string | null {
 
 export async function runAgent(req: AgentRequest, emit: (e: AgentEvent) => void) {
   const agentUsage = emptyUsage();
-  const input: any[] = req.input?.length ? [...req.input] : [{ role: "developer", content: SYSTEM_PROMPT }];
+  const sellerUsage = emptyUsage();
+  const finish = (input: any[], messagesLeft: number) => {
+    emit({ type: "done", input, usage: { agent: agentUsage, sellers: sellerUsage }, messagesLeft });
+  };
+
+  // The history comes back from the browser, so it is rebuilt around our own
+  // system prompt: a client can't swap the instructions or inject a developer message.
+  const input: any[] = sanitizeInput(req.input, SYSTEM_PROMPT) ?? [{ role: "developer", content: SYSTEM_PROMPT }];
 
   // 1. Intake: read the buyer's message into a structured brief.
   emit({ type: "status", text: "Reading your request…" });
@@ -47,23 +55,25 @@ export async function runAgent(req: AgentRequest, emit: (e: AgentEvent) => void)
   if (question) {
     input.push({ role: "user", content: req.message }, { role: "assistant", content: question });
     emit({ type: "assistant", text: question });
-    emit({ type: "done", input, usage: { agent: agentUsage, sellers: emptyUsage() }, messagesLeft: MAX_SELLER_MESSAGES });
+    finish(input, MAX_SELLER_MESSAGES);
     return;
   }
 
   // 2. Hard limits come from the brief and are enforced in code by the tools.
+  const messagesLeft = MAX_SELLER_MESSAGES;
   const ctx: ToolContext = {
     town,
+    brief,
     maxBudget: brief.max_budget,
     threads: { ...req.threads },
-    messagesLeft: MAX_SELLER_MESSAGES,
-    sellerUsage: emptyUsage(),
+    messagesLeft,
+    sellerUsage,
     emit,
     presented: false,
   };
   input.push({ role: "user", content: `${req.message}
 
-${briefNote(brief, town, MAX_SELLER_MESSAGES)}` });
+${briefNote(brief, town, messagesLeft)}` });
 
   let finished = false;
   for (let turn = 0; turn < MAX_TURNS; turn++) {
@@ -103,10 +113,11 @@ ${briefNote(brief, town, MAX_SELLER_MESSAGES)}` });
         result = { error: e?.message ?? String(e) };
       }
       emit({ type: "tool_result", id: call.call_id, name: call.name, result });
-      input.push({ type: "function_call_output", call_id: call.call_id, output: JSON.stringify(result) });
+      // The UI gets the raw result; the model gets it marked as untrusted seller data.
+      input.push({ type: "function_call_output", call_id: call.call_id, output: JSON.stringify(wrapForModel(call.name, result)) });
     }
   }
   if (!finished) emit({ type: "assistant", text: `(Stopped after ${MAX_TURNS} steps. Ask me to continue if needed.)` });
 
-  emit({ type: "done", input, usage: { agent: agentUsage, sellers: ctx.sellerUsage }, messagesLeft: ctx.messagesLeft });
+  finish(input, ctx.messagesLeft);
 }

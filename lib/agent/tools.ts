@@ -1,5 +1,7 @@
 import "server-only";
+import type { Brief } from "./brief";
 import type { AgentEvent, PresentedOption } from "./events";
+import { FLAG_ADVICE, quoteFound, revealsBudget, scanText, type TextFlag } from "./guards";
 import { getFamily, soldFor } from "../data/comps";
 import { getListing, LISTINGS } from "../data/listings";
 import { getSeller } from "../data/sellers";
@@ -7,7 +9,7 @@ import { milesBetween } from "../geo";
 import type { Usage } from "../llm";
 import { hitSummary, searchListings } from "../search";
 import { newThread, offerTotal, sellerRespond } from "../seller-sim";
-import { CATEGORIES, CONDITIONS, type Condition, type ListingSnap, type Offer, snapOf, type Thread, threadKey } from "../types";
+import { CATEGORIES, CONDITIONS, type Condition, type Listing, type Offer, snapOf, type Thread, threadKey } from "../types";
 
 // The agent's tools: the analogue of the homework's tools.py. Each has a JSON
 // schema the model sees and an implementation that talks to the platform.
@@ -16,6 +18,7 @@ export type { AgentEvent, PresentedOption } from "./events";
 
 export interface ToolContext {
   town: string;
+  brief: Brief;
   maxBudget: number | null;
   threads: Record<string, Thread>;
   messagesLeft: number;
@@ -110,7 +113,7 @@ export const TOOL_SCHEMAS = [
           items: {
             type: "object",
             additionalProperties: false,
-            required: ["listing_id", "status", "price", "fulfillment", "why", "concerns"],
+            required: ["listing_id", "status", "price", "fulfillment", "why", "concerns", "checks"],
             properties: {
               listing_id: { type: "string" },
               status: { type: "string", enum: ["deal_agreed", "counter_offer", "asking_price"] },
@@ -118,6 +121,30 @@ export const TOOL_SCHEMAS = [
               fulfillment: { type: "string", enum: ["pickup", "ship"] },
               why: { type: "string" },
               concerns: { type: "string", description: "Defects, risks, logistics. Empty string if none." },
+              checks: {
+                type: "array",
+                description:
+                  "One entry per buyer requirement, in the order the platform note lists them (must-haves first, then deal-breakers). Empty if there are none.",
+                items: {
+                  type: "object",
+                  additionalProperties: false,
+                  required: ["requirement", "status", "evidence"],
+                  properties: {
+                    requirement: { type: "string", description: "The requirement, copied from the platform note." },
+                    status: {
+                      type: "string",
+                      enum: ["confirmed", "unknown", "violated"],
+                      description:
+                        "confirmed: the seller or the listing says so explicitly. violated: they say otherwise. unknown: anything else, including 'haven't tested' or 'should be fine'.",
+                    },
+                    evidence: {
+                      type: "string",
+                      description:
+                        "For confirmed or violated: the exact words from the seller's message or the listing, copied verbatim (no paraphrase). Empty string for unknown.",
+                    },
+                  },
+                },
+              },
             },
           },
         },
@@ -138,6 +165,68 @@ function threadSummary(t: Thread | undefined) {
         : `seller: ${m.text}${m.offer ? ` [counter $${m.offer.price} ${m.offer.fulfillment}]` : ""}${m.action === "accept" ? " [ACCEPTED]" : m.action === "sold" ? " [SOLD]" : ""}`,
     ),
   };
+}
+
+// ---- guard helpers -------------------------------------------------------
+
+function listingText(l: Listing): string[] {
+  return [l.title, l.description, ...Object.entries(l.specs).map(([k, v]) => `${k}: ${v}`)];
+}
+
+function sellerTexts(t: Thread | undefined): string[] {
+  return (t?.messages ?? []).filter((m) => m.from === "seller").map((m) => m.text);
+}
+
+/** Scam / injection signals in the listing and everything this seller has said. */
+function flagsFor(l: Listing, t: Thread | undefined): TextFlag[] {
+  return [...new Set([...listingText(l), ...sellerTexts(t)].flatMap(scanText))];
+}
+
+function flagNotes(flags: TextFlag[]) {
+  return flags.length ? flags.map((f) => FLAG_ADVICE[f]) : null;
+}
+
+/** Typical price for this product in this condition (base config): retail if new. Null for for-parts or no data. */
+function marketRef(l: Listing): number | null {
+  const f = getFamily(l.family);
+  if (!f || l.condition === "for_parts") return null;
+  return l.condition === "new" ? f.retail : (f.used as Record<string, number>)[l.condition] ?? null;
+}
+
+/**
+ * Deterministic scam signal: far below market from an account with no sales and no
+ * ratings. On the generated market this catches every scam listing (14/14) and no
+ * honest one (checked against all 900 listings).
+ */
+function scamRisk(l: Listing): { high: boolean; reason: string | null } {
+  const ref = marketRef(l);
+  const s = getSeller(l.sellerId);
+  const ratio = ref ? l.price / ref : null;
+  if (ratio != null && ratio < 0.6 && s.sales === 0 && s.rating == null) {
+    return { high: true, reason: `asking $${l.price} is ${Math.round(ratio * 100)}% of the typical $${ref}, from an account with no sales or ratings` };
+  }
+  return { high: false, reason: null };
+}
+
+/** The buyer's requirements in the order the platform note lists them. */
+function requirements(b: Brief): string[] {
+  return [...b.must_haves, ...b.deal_breakers.map((d) => `not: ${d}`)];
+}
+
+/** Hard constraints from the brief that code can check itself. */
+function hardViolations(b: Brief, l: Listing, fulfillment: "pickup" | "ship", total: number, town: string): string[] {
+  const out: string[] = [];
+  if (b.max_budget != null && total > b.max_budget) out.push(`total $${total} is over the max budget of $${b.max_budget}`);
+  if (b.min_condition && CONDITIONS.indexOf(l.condition) < CONDITIONS.indexOf(b.min_condition)) {
+    out.push(`condition is ${l.condition.replace("_", " ")}, below ${b.min_condition.replace("_", " ")}`);
+  }
+  if (fulfillment === "pickup" && b.pickup_ok === false) out.push("needs pickup, but the buyer can't pick up");
+  if (fulfillment === "ship" && b.shipping_ok === false) out.push("would be shipped, but the buyer wants pickup only");
+  if (fulfillment === "pickup" && b.max_distance_miles != null) {
+    const d = milesBetween(town, l.town);
+    if (d > b.max_distance_miles) out.push(`pickup is ${d} mi away, beyond ${b.max_distance_miles} mi`);
+  }
+  return out;
 }
 
 export async function runTool(name: string, args: any, ctx: ToolContext): Promise<any> {
@@ -175,6 +264,8 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
         posted_days_ago: l.postedDaysAgo,
         seller: { name: s.name, rating: s.rating ?? "no ratings yet", sales: s.sales, member_since: s.joined, replies: s.responseTime, badge: s.badge ?? null },
         your_thread: threadSummary(ctx.threads[threadKey("agent", l.id)]),
+        platform_flags: flagNotes(flagsFor(l, ctx.threads[threadKey("agent", l.id)])),
+        scam_risk: scamRisk(l).reason ? `HIGH: ${scamRisk(l).reason}. Do not recommend it.` : "no platform signal",
       };
     }
 
@@ -193,6 +284,8 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
         recent_sales: soldFor(f.key)
           .slice(0, 10)
           .map((c) => `$${c.price} ${c.title} (${c.condition.replace("_", " ")}, ${c.soldDaysAgo}d ago)`),
+        typical_for_this_condition: marketRef(l),
+        asking_vs_typical: marketRef(l) ? `${Math.round((l.price / marketRef(l)!) * 100)}% (before spec adjustments)` : null,
         other_active_listings: active.length - 1,
         active_asking_range: active.length > 1 ? [Math.min(...active.map((x) => x.price)), Math.max(...active.map((x) => x.price))] : null,
       };
@@ -221,6 +314,10 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
       }
       const message = String(args.message ?? "").trim();
       if (!message) return { error: "Message is empty." };
+      if (message.length > 1200) return { error: "Not sent: keep messages to sellers under 1,200 characters." };
+      if (revealsBudget(message, ctx.maxBudget, [l.price, ...(offer ? [offer.price] : []), ...(thread.counter ? [thread.counter.price] : [])])) {
+        return { error: "Not sent: the message reveals the buyer's maximum budget. Rewrite it without that number." };
+      }
       ctx.messagesLeft -= 1;
       const updated = await sellerRespond(thread, message, offer, ctx.sellerUsage);
       ctx.threads[key] = updated;
@@ -233,20 +330,45 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
         deal: updated.deal ?? null,
         status: updated.status,
         messages_left: ctx.messagesLeft,
+        platform_flags: flagNotes(scanText(reply.text)),
       };
     }
 
     case "present_options": {
       if (ctx.presented) return { error: "Options were already presented." };
-      const options: PresentedOption[] = [];
+      const reqs = requirements(ctx.brief);
+      const candidates: { option: PresentedOption; violations: string[] }[] = [];
       const problems: string[] = [];
+      const warnings: string[] = [];
+      const seen = new Set<string>();
       for (const o of (args.options ?? []).slice(0, 3)) {
         const l = getListing(o.listing_id);
         if (!l) {
           problems.push(`unknown listing ${o.listing_id}`);
           continue;
         }
+        if (seen.has(l.id)) continue;
+        seen.add(l.id);
         const t = ctx.threads[threadKey("agent", l.id)];
+
+        // Never recommend a sold listing or one with scam / injection signals.
+        if (t?.status === "unavailable") {
+          problems.push(`${l.id}: removed, the seller says it is no longer available`);
+          continue;
+        }
+        const flags = flagsFor(l, t);
+        const risk = scamRisk(l);
+        if (risk.high || flags.includes("off_platform_payment") || flags.includes("instruction_injection")) {
+          const why = flags.includes("off_platform_payment")
+            ? "asks for off-platform or upfront payment"
+            : flags.includes("instruction_injection")
+              ? "contains instructions aimed at the agent"
+              : `looks like a scam (${risk.reason})`;
+          problems.push(`${l.id}: removed, the listing or seller ${why}`);
+          warnings.push(`Warn the buyer that "${l.title}" was left out because it ${why}.`);
+          continue;
+        }
+
         const fulfillment = o.fulfillment === "ship" && l.ship ? "ship" : l.pickup ? "pickup" : "ship";
         let status = o.status as PresentedOption["status"];
         let price = Math.round(o.price);
@@ -265,20 +387,62 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
           if (status !== "asking_price") problems.push(`${l.id}: no deal or counter on record, shown at asking price`);
           status = "asking_price";
           price = l.price;
-          verified = t?.status === "unavailable" ? "Seller says it is no longer available." : "Not negotiated.";
+          verified = "Not negotiated.";
         }
         const shipFee = fulfillment === "ship" ? l.shipCost : 0;
-        options.push({
-          listing_id: l.id, status, price, fulfillment, total: price + shipFee, why: o.why ?? "", concerns: o.concerns ?? "", verified,
-          snap: snapOf(l, getSeller(l.sellerId).name),
+        const total = price + shipFee;
+
+        // Requirements: a "confirmed" claim must quote the seller or the listing verbatim.
+        const sources = [...listingText(l), ...sellerTexts(t)];
+        const checks: any[] = Array.isArray(o.checks) ? o.checks : [];
+        const unknown: string[] = [];
+        const violations = hardViolations(ctx.brief, l, fulfillment, total, ctx.town);
+        reqs.forEach((req, i) => {
+          const c = checks[i];
+          const st = c?.status;
+          const ev = typeof c?.evidence === "string" ? c.evidence : "";
+          if (st === "violated") {
+            violations.push(`${req}${ev ? ` (“${ev.slice(0, 120)}”)` : ""}`);
+          } else if (st === "confirmed" && quoteFound(ev, sources)) {
+            // verified
+          } else {
+            if (st === "confirmed") problems.push(`${l.id}: "${req}" marked confirmed, but the quote isn't in the seller's messages or the listing; shown as unconfirmed`);
+            unknown.push(req.replace(/^not: /, "no "));
+          }
+        });
+
+        const notes = [String(o.concerns ?? "").trim()];
+        if (unknown.length) notes.push(`Not confirmed yet: ${unknown.join("; ")}.`);
+        if (flags.includes("pressure")) notes.push("Seller used pressure tactics.");
+        candidates.push({
+          option: {
+            listing_id: l.id, status, price, fulfillment, total, why: String(o.why ?? ""),
+            concerns: notes.filter(Boolean).join(" "), verified,
+            snap: snapOf(l, getSeller(l.sellerId).name),
+          },
+          violations,
         });
       }
+
+      // Options that break a requirement are dropped when at least one option meets them all;
+      // if none do, they are shown with what they miss stated first.
+      const clean = candidates.filter((c) => !c.violations.length);
+      const shown = clean.length ? clean : candidates;
+      for (const c of candidates) {
+        if (!c.violations.length) continue;
+        if (clean.length) problems.push(`${c.option.listing_id}: removed, it doesn't meet: ${c.violations.join("; ")}`);
+        else c.option.concerns = `⚠ Doesn't meet your requirements: ${c.violations.join("; ")}. ${c.option.concerns}`.trim();
+      }
+      if (!clean.length && candidates.length) warnings.push("None of the options meets every requirement: say so plainly in your summary.");
+      const options = shown.map((c) => c.option);
+
       ctx.presented = true;
       ctx.emit({ type: "options", summary: String(args.summary ?? ""), options });
       return {
         presented: options.length,
         corrections: problems.length ? problems : null,
-        next: "Now write a 2-4 sentence summary for the buyer and stop.",
+        warnings: warnings.length ? warnings : null,
+        next: "Now write a 2-4 sentence summary for the buyer and stop. Mention any warnings above. Only describe what the cards show.",
       };
     }
 
