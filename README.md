@@ -26,10 +26,9 @@ See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the four roles (market & data, ag
 2. In Vercel: **Add New → Project → Import** the repo. The framework is detected as Next.js; keep the defaults.
 3. Under **Environment Variables**, add these for **Production and Preview**:
    - `PARLEY_API_KEY`: your MIT Parley key (from https://platform.parley.mit.edu).
-   - `SITE_PASSWORD`: the invite code people need to create an account. Without it, the deployed site stays locked.
    - `LAB_PASSWORD`: a separate passcode for the Seller lab, for the team only.
-   - Optional: `SESSION_SECRET` (a long random string), `DAILY_BUDGET_USD` (default 5), `RATE_AGENT_PER_HOUR` (default 15), `RATE_SELLER_PER_HOUR` (default 60). Other overrides are in `.env.example`.
-   - **Required: Upstash for Redis.** In **Storage** (or **Marketplace**), add **Upstash for Redis** (free tier) and connect it to this project, for Production and Preview. It sets `KV_REST_API_URL` and `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`), and the app uses whichever it finds. It stores user accounts and the rate-limit counts. Without it, sign-up and sign-in are refused.
+   - Optional: `SESSION_SECRET` (a long random string), `DAILY_BUDGET_USD` (default 5), `RATE_AGENT_PER_HOUR` (per IP, default 20), `RATE_SELLER_PER_HOUR` (per IP, default 60). Other overrides are in `.env.example`.
+   - **Recommended: Upstash for Redis.** In **Storage** (or **Marketplace**), add **Upstash for Redis** (free tier) and connect it to this project, for Production and Preview. It sets `KV_REST_API_URL` and `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`), and the app uses whichever it finds. It stores the rate-limit counts and the daily spend. Without it, each server instance counts separately, so the limits are only approximate.
 4. Deploy. The agent route streams for up to 300 s (`maxDuration`); Vercel's default Fluid compute allows this on all plans.
 
 No database is needed. Listings are static data in the repo, and conversations, purchases and the agent session live in your browser's localStorage. Use **Messages → Reset test data** to start fresh.

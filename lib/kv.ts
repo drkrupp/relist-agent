@@ -4,13 +4,12 @@ import "server-only";
 // Vercel's Upstash integration sets KV_REST_API_URL + KV_REST_API_TOKEN (newer
 // installs: UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN); either works.
 // Without them (local dev), data lives in this process's memory and is lost on
-// restart. On Vercel, code that must persist (accounts) refuses to run without it.
+// restart.
 
 const URL_ = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
 const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 
 export const kvConfigured = !!(URL_ && TOKEN);
-export const kvRequiredButMissing = !!process.env.VERCEL && !kvConfigured;
 
 type Cmd = (string | number)[];
 

@@ -4,54 +4,29 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Order, Thread } from "@/lib/types";
 
 // Browser-side state. The platform keeps conversations, orders and the agent
-// session in localStorage, so the deployment needs no database. Keys are
-// namespaced by the signed-in name, so people sharing a browser don't see each
-// other's chats and purchases.
-
-const LEGACY = { town: "relist.town", threads: "relist.threads.v1", orders: "relist.orders.v1", agent: "relist.agent.v1" };
-
-/** The signed-in name, from the readable relist_user cookie (display + storage namespace only, not auth). */
-export function currentUser(): string | null {
-  if (typeof document === "undefined") return null;
-  const m = document.cookie.match(/(?:^|;\s*)relist_user=([^;]*)/);
-  return m ? decodeURIComponent(m[1]) : null;
-}
-
-let migrated = false;
-function ns(base: keyof typeof LEGACY): string {
-  const user = currentUser();
-  const slug = user ? user.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-") : "anon";
-  const key = (b: keyof typeof LEGACY) => `relist.u.${slug}.${LEGACY[b].slice("relist.".length)}`;
-  // one-time: data saved before sign-in existed goes to the first person who signs in here
-  if (!migrated && user && typeof window !== "undefined") {
-    migrated = true;
-    try {
-      for (const b of Object.keys(LEGACY) as (keyof typeof LEGACY)[]) {
-        const old = window.localStorage.getItem(LEGACY[b]);
-        if (old != null) {
-          if (window.localStorage.getItem(key(b)) == null) window.localStorage.setItem(key(b), old);
-          window.localStorage.removeItem(LEGACY[b]);
-        }
-      }
-    } catch {}
-  }
-  return key(base);
-}
+// session in localStorage, so the deployment needs no database. Each browser
+// has its own data.
 
 export const KEYS = {
-  get town() {
-    return ns("town");
-  },
-  get threads() {
-    return ns("threads");
-  },
-  get orders() {
-    return ns("orders");
-  },
-  get agent() {
-    return ns("agent");
-  },
+  town: "relist.town",
+  threads: "relist.threads.v1",
+  orders: "relist.orders.v1",
+  agent: "relist.agent.v1",
 };
+
+// One-time: during the short-lived accounts version, data was saved under
+// "relist.u.<name>.<key>". Move the first such copy back to the plain key.
+if (typeof window !== "undefined") {
+  try {
+    const ls = window.localStorage;
+    for (const k of Object.values(KEYS)) {
+      const suffix = k.slice("relist.".length);
+      const old = Object.keys(ls).find((x) => x.startsWith("relist.u.") && x.endsWith(`.${suffix}`));
+      if (old && ls.getItem(k) == null) ls.setItem(k, ls.getItem(old)!);
+    }
+    for (const x of Object.keys(ls)) if (x.startsWith("relist.u.")) ls.removeItem(x);
+  } catch {}
+}
 
 const listeners = new Set<() => void>();
 

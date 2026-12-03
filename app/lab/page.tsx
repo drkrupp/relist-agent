@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { LAB_COOKIE, labUnlocked, SESSION_COOKIE, sessionUser } from "@/lib/auth";
+import { LAB_COOKIE, labUnlocked } from "@/lib/auth";
 import { STYLES } from "@/lib/data/gen-types";
 import { LISTINGS } from "@/lib/data/listings";
 import { getTraits, SECRETS } from "@/lib/data/secrets";
@@ -18,8 +18,7 @@ const PAGE = 60;
 export default async function LabPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   // proxy.ts already guards /lab; checked again here because this page holds every secret
   const jar = await cookies();
-  const user = await sessionUser(jar.get(SESSION_COOKIE)?.value);
-  if (!user || !(await labUnlocked(jar.get(LAB_COOKIE)?.value, user))) redirect("/lab/unlock");
+  if (!(await labUnlocked(jar.get(LAB_COOKIE)?.value))) redirect("/lab/unlock");
   const sp = await searchParams;
   const q = (sp.q ?? "").toLowerCase();
   const style = sp.style ?? "";

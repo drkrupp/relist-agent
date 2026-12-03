@@ -1,12 +1,12 @@
 import { connection } from "next/server";
-import { AuthForm } from "@/components/AuthForm";
-import { siteConfig } from "@/lib/auth";
+import { LabUnlockForm } from "@/components/LabUnlockForm";
+import { labConfig } from "@/lib/auth";
 
 export const metadata = { title: "Seller lab · Relist" };
 
 export default async function LabUnlockPage() {
   await connection(); // read the env at request time, not build time
-  const cfg = siteConfig();
+  const cfg = labConfig();
   return (
     <div style={{ maxWidth: 420, margin: "40px auto" }} className="panel stack">
       <div>
@@ -16,11 +16,8 @@ export default async function LabUnlockPage() {
           its own passcode.
         </div>
       </div>
-      <AuthForm
-        mode="lab"
-        needsPasscode
-        next="/lab"
-        blocked={cfg.labMisconfigured ? "The lab is locked. The site owner needs to set LAB_PASSWORD in Vercel → Settings → Environment Variables." : undefined}
+      <LabUnlockForm
+        blocked={cfg.misconfigured ? "The lab is locked. The site owner needs to set LAB_PASSWORD in Vercel → Settings → Environment Variables." : undefined}
       />
     </div>
   );

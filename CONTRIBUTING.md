@@ -86,19 +86,14 @@ The Parley key is shared. Rough costs: a full Scout run is about $0.02, an intak
 
 ## Security
 
-- **Accounts.** Every page and API needs you to be signed in.
-  - Each person creates an account with a name and a password. Creating one needs the shared site passcode (`SITE_PASSWORD`) as an invite code.
-  - Accounts are stored in Upstash Redis, with passwords only as salted PBKDF2 hashes (`lib/accounts.ts`). Sessions are signed cookies (`lib/auth.ts`, `proxy.ts`).
-  - Chats and purchases still live in each person's browser, separated by account.
-- **Seller lab.** `/lab` also needs `LAB_PASSWORD`, because it shows every seller's floor and hidden facts. Only give it to the team.
-- **Key protection** (`lib/ratelimit.ts`):
-  - Each user can make 15 Scout requests and 60 manual seller messages per hour. Each network (IP address) gets double that.
-  - The whole site has a daily AI budget of $5.
-  - Login attempts are limited to 10 per 15 minutes per IP.
+- **No sign-in.** The site is open to anyone with the URL. Chats and purchases live in each visitor's own browser (localStorage), so different browsers never share them, though people sharing one browser do.
+- **Seller lab.** `/lab` needs `LAB_PASSWORD`, because it shows every seller's floor and hidden facts. Only give it to the team.
+  - Unlocking lasts 8 hours in that browser (a signed cookie: `lib/auth.ts`, `proxy.ts`).
+  - On Vercel, a missing `LAB_PASSWORD` keeps the lab locked (it fails closed). Locally, without it, the lab is open.
+  - Changing `LAB_PASSWORD` (or `SESSION_SECRET`) re-locks it for everyone.
+- **Key protection** (`lib/ratelimit.ts`). Since there are no users, limits are per network (IP address):
+  - 20 Scout requests and 60 manual seller messages per hour
+  - a daily AI budget of $5 for the whole site
+  - 10 lab-passcode attempts per 15 minutes
   - All of these can be tuned with env vars (see `.env.example`).
-- **On Vercel, a missing `SITE_PASSWORD` or `LAB_PASSWORD` locks the site or the lab** (it fails closed). Locally, without them, sign-in needs only a name and the lab is open.
-- **Upstash Redis** holds the accounts and all the counts.
-  - On Vercel, it's required: without it, sign-up and sign-in refuse.
-  - Locally, without the Redis env vars, accounts and counts live in memory and reset when the server restarts. That's fine for development.
-  - To use the real store locally, run `npx vercel env pull .env.local`.
-- Changing `SITE_PASSWORD` (or `SESSION_SECRET`) signs everyone out. Accounts stay.
+- **Upstash Redis** holds the counts, so they're shared by every Vercel instance and survive restarts. Locally, without the Redis env vars, counts live in memory, which is fine for development. To use the real store locally, run `npx vercel env pull .env.local`.
