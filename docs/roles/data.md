@@ -52,7 +52,7 @@ The generator draws everything from one seeded random sequence. Most catalog edi
 - Placeholders in defect facts: `{78-86}` and `{0.5-0.75}` ranges, a lone `{60}`, and `{Verizon|AT&T}` word choices. `npm run validate` fails if any is left unfilled.
 - To add listings or sellers without disturbing the existing ones, add a step at the **end** of `main()` (after the sold comps), as the top-up, personality and growth steps do. A step that may change often should use its own random source (`rngFor(key)`), as the personality step does, so tweaking it never reshuffles the listings generated after it.
 
-Size knobs (environment variables for `npm run generate`): `TOTAL` (base listings, 900; changing it reshuffles everything), `MIN_PER_FAMILY` (5), `GROW_TO` (final size, 4,996) and `GROW_PLAN` (the market size new sellers are planned for, 5,000). Changing only `GROW_TO` adds or removes listings at the end and leaves the rest alone; changing `GROW_PLAN` reshuffles every grown listing.
+Size knobs (environment variables for `npm run generate`): `TOTAL` (base listings, 900; changing it reshuffles everything), `MIN_PER_FAMILY` (5), `MAX_PER_FAMILY` (30: a full family hands its listings to another of the same kind, then the same category), `GROW_TO` (final size, 4,996) and `GROW_PLAN` (the market size new sellers are planned for, 5,000). Changing only `GROW_TO` adds or removes listings at the end and leaves the rest alone; changing `GROW_PLAN` reshuffles every grown listing.
 
 ## Rules
 

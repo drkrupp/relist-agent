@@ -390,6 +390,10 @@ function rngFor(key: string): () => number {
 
 // Every product family gets at least this many listings that are still for sale.
 const MIN_PER_FAMILY = Number(process.env.MIN_PER_FAMILY ?? 5);
+// No family grows past this many listings; the growth step draws another family
+// of the same kind instead (then the same category), so the listings spread
+// across brands and models rather than piling onto the most popular ones.
+const MAX_PER_FAMILY = Number(process.env.MAX_PER_FAMILY ?? 30);
 // Final marketplace size. The base TOTAL listings are generated first and kept
 // as they are; the rest are added on top, with new sellers in the same ratio.
 const GROW_TO = Number(process.env.GROW_TO ?? 4996);
@@ -779,12 +783,26 @@ function main() {
     pros.push(...newPros);
     scams.push(...newScams);
 
-    const add = (f: FamilyDef, s: GenSeller): boolean => {
+    const famCount = new Map<string, number>();
+    for (const l of listings) famCount.set(l.family, (famCount.get(l.family) ?? 0) + 1);
+    const underCap = (f: FamilyDef) => (famCount.get(f.key) ?? 0) < MAX_PER_FAMILY;
+    /** f, or when f is full, another family of its kind, then of its category, then any. */
+    const capped = (f: FamilyDef): FamilyDef => {
+      if (underCap(f)) return f;
+      for (const same of [(g: FamilyDef) => g.kind === f.kind, (g: FamilyDef) => g.category === f.category, () => true]) {
+        const pool = growthFamilies.filter((g) => same(g) && underCap(g));
+        if (pool.length) return weighted(pool, gw);
+      }
+      throw new Error("Every family is at MAX_PER_FAMILY; raise it or lower GROW_TO");
+    };
+    const add = (want: FamilyDef, s: GenSeller): boolean => {
+      const f = capped(want);
       const b = buildListing(f, s, idx++);
       if (titles.has(b.listing.title + s.id)) return false;
       titles.add(b.listing.title + s.id);
       listings.push(b.listing);
       secrets.listings[b.listing.id] = b.secret;
+      famCount.set(f.key, (famCount.get(f.key) ?? 0) + 1);
       return true;
     };
     // every new seller lists at least one item
@@ -795,7 +813,7 @@ function main() {
     for (const f of MORE_FAMILIES) {
       let n = listings.filter((l) => l.family === f.key && forSale(l.id)).length;
       for (let tries = 0; n < MIN_PER_FAMILY && tries < 50; tries++) {
-        if (add(f, sellerFor(f)) && forSale(listings[listings.length - 1].id)) n++;
+        if (add(f, sellerFor(f)) && listings[listings.length - 1].family === f.key && forSale(listings[listings.length - 1].id)) n++;
       }
     }
     // then the rest, like the base marketplace: ~1.5% scams, pros take some of their specialty

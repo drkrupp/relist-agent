@@ -44,6 +44,11 @@ for (const l of listings) {
 }
 const single = [...brandsByKind].filter(([, b]) => b.size < 2).map(([k]) => k);
 console.log(`Brand variety: ${brandsByKind.size} kinds, ${single.length} with a single brand${single.length ? ` (${single.join(", ")})` : ""}.`);
+const perFamily = new Map<string, number>();
+for (const l of listings) perFamily.set(l.family, (perFamily.get(l.family) ?? 0) + 1);
+const counts = [...perFamily.values()].sort((a, b) => a - b);
+const most = [...perFamily].sort((a, b) => b[1] - a[1])[0];
+console.log(`Listings per product: ${counts[0]} to ${counts[counts.length - 1]} (median ${counts[counts.length >> 1]}; most: ${most[0]}).`);
 console.log(`Distinct titles: ${new Set(listings.map((l) => l.title)).size} of ${listings.length}.\n`);
 
 // Each test scenario should have real choices, and at least one trap among them.

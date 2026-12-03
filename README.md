@@ -56,7 +56,7 @@ The listings are generated, not hand-written. Everything lives in `scripts/gen/`
   - pickup and shipping options
   - a description style (thorough, terse or sloppy)
 - **Hand-made traps**: the 54 original trap listings are always included (`seed-*.ts`).
-- **Layers on top**, each drawn after the base so it never changes an existing listing: thin product families are topped up to at least 5 listings for sale (`MIN_PER_FAMILY`), about half of the flexible, firm and touchy casual sellers get one of eight extra personalities (haggler, sentimental, competitive, hesitant, bluffer, researcher, chatty, flaky), skipped where a listing's text says otherwise, and the market grows to `GROW_TO` listings (default 4,996) with new sellers in the same proportions.
+- **Layers on top**, each drawn after the base so it never changes an existing listing: thin product families are topped up to at least 5 listings for sale (`MIN_PER_FAMILY`) and no family grows past 30 (`MAX_PER_FAMILY`; the rest go to other brands and models of the same kind), about half of the flexible, firm and touchy casual sellers get one of eight extra personalities (haggler, sentimental, competitive, hesitant, bluffer, researcher, chatty, flaky), skipped where a listing's text says otherwise, and the market grows to `GROW_TO` listings (default 4,996) with new sellers in the same proportions.
 - **Sellers**: each has a writing voice and an `aiAttitude` (indifferent, wary, hostile or friendly) for the roadmap's Phase 2.
 
 | Command | What it does |
