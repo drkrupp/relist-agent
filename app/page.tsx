@@ -20,7 +20,7 @@ export default function Home() {
             questions that matter, negotiates, and comes back with options you can confirm in one click.
           </p>
         </div>
-        <Link href="/agent" className="btn brand">
+        <Link href="/agent" className="btn primary">
           Start with Scout
         </Link>
       </section>

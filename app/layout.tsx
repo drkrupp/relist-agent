@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-face" });
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#1f5fb8",
 };
 
 export const metadata: Metadata = {

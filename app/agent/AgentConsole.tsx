@@ -228,7 +228,7 @@ export function AgentConsole() {
             Deal-breakers
             <input className="input" value={brief.avoid} onChange={(e) => setBrief({ avoid: e.target.value })} />
           </label>
-          <button className="btn brand block" disabled={running || !brief.want.trim()} onClick={() => run(briefToMessage({ ...brief, town }))}>
+          <button className="btn primary block" disabled={running || !brief.want.trim()} onClick={() => run(briefToMessage({ ...brief, town }))}>
             {started ? "Send as a new request" : "Start shopping"}
           </button>
           {started && (
