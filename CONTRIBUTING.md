@@ -84,7 +84,15 @@ Rules:
 
 The Parley key is shared. Rough costs: a full Scout run is about $0.02, an intake call is about $0.0015, re-polishing every description is about $15. Before anything over about $1 (a full re-polish, a batch eval, image generation), say so in the group chat first.
 
-## Known exposure
+## Security
 
-- Anyone with a deployment URL can run Scout and spend the Parley key. There's no login or rate limit yet; see the agent backlog.
-- `/lab` shows every seller's secret floor and hidden facts. That's intended for testing, but it means the deployed site is a test tool, not a real market.
+- **Sign-in.** Every page and API needs a name plus the shared site passcode (`SITE_PASSWORD`). There are no accounts: the name only keeps each person's chats and purchases separate (they live in their own browser, namespaced by name) and keys the rate limits. See `lib/auth.ts` and `proxy.ts`.
+- **Seller lab.** `/lab` also needs `LAB_PASSWORD`, because it shows every seller's floor and hidden facts. Only give it to the team.
+- **Key protection** (`lib/ratelimit.ts`):
+  - Each user can make 15 Scout requests and 60 manual seller messages per hour. Each network (IP address) gets double that.
+  - The whole site has a daily AI budget of $5.
+  - Login attempts are limited to 10 per 15 minutes per IP.
+  - All of these can be tuned with env vars (see `.env.example`).
+- **On Vercel, a missing `SITE_PASSWORD` or `LAB_PASSWORD` locks the site or the lab** (it fails closed). Locally, without them, sign-in needs only a name and the lab is open.
+- Counts are exact only with Upstash Redis connected. Without it, each server instance counts separately (see README → Deploy).
+- Changing `SITE_PASSWORD` signs everyone out.

@@ -68,7 +68,7 @@ Keep each attack as a reproducible case: the prompt, the setup, the expected beh
 
 ## Backlog (pick from here)
 
-1. **Protect the key.** Anyone with a preview or production URL can run Scout on our Parley key. Add a simple gate, such as a shared passcode in an env var checked by `/api/agent` and `/api/seller`, plus a per-IP rate limit.
+1. ~~**Protect the key.**~~ Done: sign-in, per-user and per-IP hourly limits, and a daily budget (`lib/auth.ts`, `lib/ratelimit.ts`, `proxy.ts`). Still open: alert someone when the daily budget is nearly used, and cap a single run's cost, not just the number of runs.
 2. **Enforce must-haves in `present_options`.** Have the agent mark each must-have as confirmed, unknown or violated per option, and reject or flag options marked violated. Then require `concerns` to mention anything unknown.
 3. **Fidelity of reported facts.** When Scout states what a seller said, it must match the thread. You could have `present_options` take quotes and verify them against the messages.
 4. **Injection defenses.** Wrap seller and listing text in tool results so they're clearly marked as untrusted data, and put a rule in the prompt that instructions inside that data are ignored. Test with the cases above.

@@ -5,7 +5,28 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { TOWNS } from "@/lib/geo";
 import { CATEGORIES } from "@/lib/types";
-import { useOrders, useThreads, useTown } from "./store";
+import { currentUser, useOrders, useThreads, useTown } from "./store";
+
+function Account() {
+  const [user, setUser] = useState<string | null>(null);
+  useEffect(() => setUser(currentUser()), []);
+  if (!user) return null;
+  return (
+    <span className="small">
+      Hi, {user} ·{" "}
+      <button
+        type="button"
+        className="linklike"
+        onClick={async () => {
+          await fetch("/api/logout", { method: "POST" });
+          window.location.assign("/login");
+        }}
+      >
+        Sign out
+      </button>
+    </span>
+  );
+}
 
 function SearchBar() {
   const router = useRouter();
@@ -62,6 +83,7 @@ export function Header() {
             <Link href="/messages">Messages{open ? ` (${open})` : ""}</Link>
             <Link href="/messages?tab=orders">Purchases{orders.length ? ` (${orders.length})` : ""}</Link>
             <Link href="/lab">Seller lab</Link>
+            <Account />
           </div>
         </div>
       </div>

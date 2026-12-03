@@ -24,7 +24,12 @@ See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the four roles (market & data, ag
 
 1. Push this repo to GitHub.
 2. In Vercel: **Add New → Project → Import** the repo. The framework is detected as Next.js; keep the defaults.
-3. Under **Environment Variables**, add `PARLEY_API_KEY` with your MIT Parley key (from https://platform.parley.mit.edu). Optional overrides are in `.env.example`.
+3. Under **Environment Variables**, add these for **Production and Preview**:
+   - `PARLEY_API_KEY`: your MIT Parley key (from https://platform.parley.mit.edu).
+   - `SITE_PASSWORD`: the passcode everyone uses to sign in. Without it, the deployed site stays locked.
+   - `LAB_PASSWORD`: a separate passcode for the Seller lab, for the team only.
+   - Optional: `SESSION_SECRET` (a long random string), `DAILY_BUDGET_USD` (default 5), `RATE_AGENT_PER_HOUR` (default 15), `RATE_SELLER_PER_HOUR` (default 60). Other overrides are in `.env.example`.
+   - **Recommended: exact rate limits.** In **Storage** (or **Marketplace**), add **Upstash for Redis** (free tier) and connect it to this project. It sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`, and the app uses them automatically. Without it, each server instance counts separately, so the limits are approximate.
 4. Deploy. The agent route streams for up to 300 s (`maxDuration`); Vercel's default Fluid compute allows this on all plans.
 
 No database is needed. Listings are static data in the repo, and conversations, purchases and the agent session live in your browser's localStorage. Use **Messages → Reset test data** to start fresh.
