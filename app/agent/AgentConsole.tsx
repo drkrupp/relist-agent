@@ -5,10 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { ItemImage } from "@/components/ItemImage";
 import { KEYS, placeOrder, readStored, saveThread, useOrders, useThreads, useTown, writeStored } from "@/components/store";
 import { StatusPill, ThreadView } from "@/components/ThreadView";
-import { getListing } from "@/lib/data/listings";
-import { getSeller } from "@/lib/data/sellers";
 import { milesBetween } from "@/lib/geo";
-import { CONDITION_LABEL, CONDITIONS, type Condition, money, type Thread } from "@/lib/types";
+import { CONDITION_LABEL, CONDITIONS, type Condition, type ListingSnap, money, type Thread } from "@/lib/types";
 import { type Brief, briefToMessage, EMPTY_BRIEF, PRESETS } from "./presets";
 
 interface PresentedOption {
@@ -20,6 +18,7 @@ interface PresentedOption {
   why: string;
   concerns: string;
   verified: string;
+  snap: ListingSnap;
 }
 
 type Entry =
@@ -353,10 +352,8 @@ function toolStatus(name: string, args: any): string {
       return "Reading a listing…";
     case "price_check":
       return "Checking recent sold prices…";
-    case "message_seller": {
-      const l = getListing(args?.listing_id);
-      return l ? `Messaging ${getSeller(l.sellerId).name}…` : "Messaging a seller…";
-    }
+    case "message_seller":
+      return args?.offer_price != null ? `Sending an offer of $${args.offer_price}…` : "Messaging a seller…";
     case "present_options":
       return "Putting together your options…";
     default:
@@ -369,10 +366,10 @@ function EntryView({ entry: e, threads }: { entry: Entry; threads: Record<string
   if (e.kind === "assistant") return <div className="agentmsg">{e.text}</div>;
   if (e.kind === "error") return <div className="notice bad">⚠️ {e.message}</div>;
   if (e.kind === "options") return <OptionsView summary={e.summary} options={e.options} threads={threads} />;
-  return <ToolLine entry={e} />;
+  return <ToolLine entry={e} threads={threads} />;
 }
 
-function ToolLine({ entry: e }: { entry: Extract<Entry, { kind: "tool" }> }) {
+function ToolLine({ entry: e, threads }: { entry: Extract<Entry, { kind: "tool" }>; threads: Record<string, Thread> }) {
   const r = e.result;
   const a = e.args ?? {};
   let line: React.ReactNode = e.name;
@@ -388,20 +385,22 @@ function ToolLine({ entry: e }: { entry: Extract<Entry, { kind: "tool" }> }) {
       </>
     );
   } else if (e.name === "get_listing") {
-    line = <>📄 Read listing: {r?.title ?? getListing(a.listing_id)?.title ?? a.listing_id}</>;
+    line = <>📄 Read listing: {r?.title ?? a.listing_id}</>;
   } else if (e.name === "price_check") {
     line = (
       <>
         📈 Price check: {r?.product ?? "…"}
-        {r?.typical_used ? ` (used: like new ${money(r.typical_used.like_new)}, good ${money(r.typical_used.good)}, fair ${money(r.typical_used.fair)})` : ""}
+        {r?.typical_used_base_config
+          ? ` (used: like new ${money(r.typical_used_base_config.like_new)}, good ${money(r.typical_used_base_config.good)}, fair ${money(r.typical_used_base_config.fair)})`
+          : ""}
       </>
     );
   } else if (e.name === "message_seller") {
-    const l = getListing(a.listing_id);
+    const sellerName = threads[`agent:${a.listing_id}`]?.snap?.sellerName ?? "seller";
     cls = r?.deal ? "toolline deal" : "toolline msg";
     line = (
       <>
-        💬 To <b>{l ? getSeller(l.sellerId).name : a.listing_id}</b>
+        💬 To <b>{sellerName}</b>
         {a.offer_price != null ? ` [offer ${money(a.offer_price)} ${a.fulfillment ?? ""}]` : ""}: "{a.message}"
         {r && (
           <div style={{ marginTop: 4, color: "var(--ink)" }}>
@@ -457,8 +456,8 @@ function OptionsView({ summary, options, threads }: { summary: string; options: 
       {summary && <div className="small muted">{summary}</div>}
       <div className="options">
         {options.map((o, i) => {
-          const l = getListing(o.listing_id);
-          if (!l) return null;
+          if (!o.snap) return null;
+          const l = { ...o.snap, id: o.listing_id };
           const t = threads[`agent:${l.id}`];
           const deal = t?.deal;
           const order = orders.find((x) => x.listingId === l.id);
@@ -498,7 +497,7 @@ function OptionsView({ summary, options, threads }: { summary: string; options: 
                 ) : deal ? (
                   <button
                     className="btn primary small"
-                    onClick={() => placeOrder({ listingId: l.id, price: deal.price, fulfillment: deal.fulfillment, total: deal.total, via: "agent" })}
+                    onClick={() => placeOrder({ listingId: l.id, price: deal.price, fulfillment: deal.fulfillment, total: deal.total, via: "agent", snap: o.snap })}
                   >
                     Confirm purchase
                   </button>
@@ -522,10 +521,10 @@ function OptionsView({ summary, options, threads }: { summary: string; options: 
 }
 
 function NegotiationCard({ thread }: { thread: Thread }) {
-  const l = getListing(thread.listingId);
+  const l = thread.snap;
   const [open, setOpen] = useState(false);
   if (!l) return null;
-  const s = getSeller(l.sellerId);
+  const s = { name: l.sellerName };
   return (
     <div className="card">
       <div className="spread" style={{ cursor: "pointer" }} onClick={() => setOpen((v) => !v)}>

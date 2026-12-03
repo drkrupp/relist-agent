@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useOrders, useThreads } from "@/components/store";
 import { StatusPill } from "@/components/ThreadView";
-import { getListing } from "@/lib/data/listings";
 import { money } from "@/lib/types";
 
 type Floors = Record<string, { floor: number; pickupFloor: number | null; style: string; sold: boolean }>;
@@ -21,8 +20,8 @@ export function LabOutcomes({ floors }: { floors: Floors }) {
   }
 
   const rows = list.map((t) => {
-    const l = getListing(t.listingId)!;
-    const f = floors[l.id];
+    const l = { id: t.listingId, title: t.snap?.title ?? t.listingId, price: t.snap?.price ?? 0 };
+    const f = floors[l.id] ?? { floor: 0, pickupFloor: null, style: "?", sold: false };
     const floor = t.deal?.fulfillment === "pickup" && f.pickupFloor != null ? f.pickupFloor : f.floor;
     const final = t.deal?.price ?? t.counter?.price ?? null;
     // share of the available discount (asking -> floor) that the buyer captured

@@ -1,4 +1,3 @@
-import type { Listing } from "@/lib/types";
 
 const GRADIENTS: Record<string, [string, string]> = {
   gaming: ["#ffe1e1", "#ffd0b8"],
@@ -10,10 +9,13 @@ const GRADIENTS: Record<string, [string, string]> = {
   music: ["#f6e3f0", "#e6d3f2"],
   home: ["#fff3d6", "#fde2b8"],
   outdoor: ["#dcf0f5", "#cbe6d6"],
+  fitness: ["#e3f1ff", "#d6e0fb"],
+  tools: ["#fdeccf", "#f4d9b0"],
+  kids: ["#fde6ef", "#f9e3c9"],
 };
 
 /** Listings have no photos; a category-tinted tile stands in for one. */
-export function ItemImage({ listing, size = 200, children }: { listing: Listing; size?: number | "fill"; children?: React.ReactNode }) {
+export function ItemImage({ listing, size = 200, children }: { listing: { category: string; emoji: string }; size?: number | "fill"; children?: React.ReactNode }) {
   const [a, b] = GRADIENTS[listing.category] ?? ["#eee", "#ddd"];
   const px = size === "fill" ? undefined : size;
   return (

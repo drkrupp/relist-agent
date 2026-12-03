@@ -5,7 +5,7 @@ import { useState } from "react";
 import { placeOrder, saveThread, useOrders, useThreads, useTown } from "@/components/store";
 import { StatusPill, ThreadView } from "@/components/ThreadView";
 import { milesBetween } from "@/lib/geo";
-import { type Fulfillment, type Listing, money, type Thread, threadKey } from "@/lib/types";
+import { type Fulfillment, type Listing, money, snapOf, type Thread, threadKey } from "@/lib/types";
 
 export function ItemActions({ listing: l, sellerName }: { listing: Listing; sellerName: string }) {
   const [town] = useTown();
@@ -71,7 +71,7 @@ export function ItemActions({ listing: l, sellerName }: { listing: Listing; sell
             className="btn primary small"
             style={{ marginTop: 8 }}
             onClick={() =>
-              placeOrder({ listingId: l.id, price: deal.price, fulfillment: deal.fulfillment, total: deal.total, via: thread?.deal ? "human" : "agent" })
+              placeOrder({ listingId: l.id, price: deal.price, fulfillment: deal.fulfillment, total: deal.total, via: thread?.deal ? "human" : "agent", snap: snapOf(l, sellerName) })
             }
           >
             Confirm purchase · {money(deal.total)}

@@ -2,7 +2,7 @@
 
 Two things in one Next.js app, ready to import into Vercel:
 
-1. **Relist**: an eBay-style test marketplace with 54 listings across 9 categories around Boston: search, filters, listing pages, offers, messages and purchases. Every seller is **simulated by a language model with private terms**: the lowest price they'll accept, a negotiation style (flexible, firm, motivated, touchy, pro reseller, scammer), facts about the item they only admit if asked, pickup windows, and sometimes "already sold".
+1. **Relist**: an eBay-style test marketplace with **900 listings** from 238 sellers in 12 categories across 40 Greater Boston towns: search, filters, listing pages, offers, messages and purchases. Every seller is **simulated by a language model with private terms**: the lowest price they'll accept, a negotiation style (flexible, firm, motivated, touchy, pro reseller, scammer), facts about the item they only admit if asked, pickup windows, and sometimes "already sold".
 2. **Scout**: a buyer agent. You give it a brief (what you want, budget, condition, pickup or shipping, must-haves). It searches the listings (RAG), checks prices against recent sales, questions and negotiates with sellers, and presents up to three options. **It never buys**: you confirm.
 
 It follows the structure of the sales-agent homework, with the roles flipped. There the agent sells to simulated customers; here it buys from simulated sellers.
@@ -25,6 +25,12 @@ It follows the structure of the sales-agent homework, with the roles flipped. Th
 
 No database is needed. Listings are static data in the repo, and conversations, purchases and the agent session live in your browser's localStorage. Use **Messages → Reset test data** to start fresh.
 
+### Dev → preview → production
+
+- `main` is the production branch. Do the work on `dev`: `git push origin dev`. Each push gets its own **Preview** URL on Vercel, shown in the dashboard and as a GitHub check.
+- To ship, open a pull request from `dev` to `main` and merge it. Vercel then deploys production.
+- Set `PARLEY_API_KEY` for **both** the Production and Preview environments. Otherwise the agent fails on previews.
+
 ## Run locally
 
 ```bash
@@ -32,6 +38,31 @@ npm install
 cp .env.example .env.local   # then put your PARLEY_API_KEY in it
 npm run dev                  # http://localhost:3000
 ```
+
+## The marketplace data
+
+The listings are generated, not hand-written. Everything lives in `scripts/gen/`.
+
+- **Catalog**: `catalog/` holds 114 product families. Each family has retail and used prices, spec axes that change its value, extras, a defect pool and selling points.
+- **Generator**: `generate.ts` is seeded and deterministic. For every listing it draws:
+  - a condition, specs and extras
+  - disclosed and hidden defects
+  - an asking-price markup (some listings overpriced, some bargains)
+  - the seller's style and floor
+  - pickup and shipping options
+  - a description style (thorough, terse or sloppy)
+- **Hand-made traps**: the 54 original trap listings are always included (`seed-*.ts`).
+- **Sellers**: each has a writing voice and an `aiAttitude` (indifferent, wary, hostile or friendly) for the roadmap's Phase 2.
+
+| Command | What it does |
+| --- | --- |
+| `npm run generate` | Rebuild `data/*.json`. |
+| `npm run validate` | Check invariants and how well each test scenario is covered. |
+| `npm run polish` | Rewrite the descriptions in each seller's voice with Claude Sonnet (Batches API). Run it without flags for a dry run and cost estimate, then `-- --yes` to submit. It needs `ant auth login` or `ANTHROPIC_API_KEY`. Run `npm run generate` again afterwards. |
+
+Only server code imports the data (`import "server-only"`), so sellers' floors and hidden facts never reach the browser. `/lab` shows them for testing.
+
+See `PLAN.md` for the roadmap.
 
 ## How it works
 

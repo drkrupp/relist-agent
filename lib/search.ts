@@ -1,3 +1,4 @@
+import "server-only";
 import { getFamily } from "./data/comps";
 import { LISTINGS } from "./data/listings";
 import { getSeller } from "./data/sellers";
@@ -74,8 +75,9 @@ function docText(l: Listing): string {
   const cat = CATEGORIES.find((c) => c.id === l.category)?.label ?? "";
   const specs = Object.entries(l.specs).map(([k, v]) => `${k} ${v}`).join(" ");
   // title counts three times: it is the most reliable field
-  const fam = getFamily(l.family)?.name ?? l.family.replace(/-/g, " ");
-  return [l.title, l.title, l.title, cat, l.category, fam, fam, l.description, specs].join(" ");
+  const f = getFamily(l.family);
+  const fam = f ? [f.name, f.name, f.kind, ...f.aliases].join(" ") : l.family.replace(/-/g, " ");
+  return [l.title, l.title, l.title, cat, l.category, fam, l.description, specs].join(" ");
 }
 
 interface Indexed {
@@ -185,6 +187,7 @@ export function hitSummary(h: SearchHit) {
     title: l.title,
     price: l.price,
     condition: l.condition,
+    specs: Object.values(l.specs).slice(0, 4).join(", "),
     location: `${l.town} (${h.distance} mi)`,
     pickup: l.pickup,
     ship: l.ship ? `$${l.shipCost}` : false,

@@ -2,19 +2,27 @@
 
 Workflow: work on `dev` → every push gets a Vercel **preview** URL → merge `dev` into `main` → **production** deploy.
 
-## Phase 1: ~900 generated listings
+## Phase 1: ~900 generated listings ✅ (done on `dev`)
 
 Goal: a market big and varied enough that the agent has to search, compare and judge, not just pick the only match.
 
-**Generator** (`scripts/generate.ts`): seeded and deterministic, with no LLM, so it's free and the data is identical for everyone.
+Result: 900 listings (the 54 hand-made trap listings plus 846 generated), 238 sellers, 114 product families in 12 categories, 1,216 sold comps, 14 scams and 25 already-sold listings.
+
+**Generator** (`scripts/gen/generate.ts`): seeded and deterministic, so the data is identical for everyone. Descriptions come from templates and can then be **rewritten by Claude Sonnet** (`scripts/gen/polish.ts`, Batches API, about $2 for all of them). The rewrites go into an overlay, `data/polished.json`. A rewrite applies only while its draft is unchanged, and any rewrite that drops a number from its draft is rejected.
 
 Output is committed JSON:
 
 - `data/listings.json`: public
 - `data/sellers.json`: public profiles
-- `data/secrets.json`: server-only
+- `data/secrets.json`, `data/catalog.json`, `data/sold.json`: server-only
 
-`npm run generate` rebuilds the data. `npm run validate` checks invariants.
+Commands:
+
+- `npm run generate` rebuilds the data.
+- `npm run validate` checks invariants and how well each test scenario is covered.
+- `npm run polish` gives a dry-run cost estimate. `npm run polish -- --yes` submits the batch. Run `npm run generate` again afterwards to apply the rewrites.
+
+The design notes below are kept for reference.
 
 - **Catalog**: ~120 product families in ~12 categories (current 9, plus fitness, tools, baby/kids). Each family defines:
   - a retail price and a depreciation curve
@@ -64,7 +72,8 @@ Goal: reward the agent for writing like a considerate person (short, specific, w
   - friendly (~5%)
 - Each seller reply also returns a `bot_suspicion` score (0–1) in its JSON. The score feeds the seller's patience and concessions, and code enforces the effect, e.g. it raises the floor 5–10% for wary sellers above 0.7.
 - Typical tells: bullet lists, over-formality, repeating the listing back, perfect symmetry, "I hope this message finds you well", instant identical structure across sellers.
-- **Honesty rule (recommended):** the agent may write naturally, but never claims to be human. If a seller asks directly, it says it's an assistant shopping for someone. The incentive is to *write well*, not to deceive. Some hostile sellers will then walk away, and that cost is part of the test.
+- **Decided:** it never comes up. Sellers judge only by writing style and never ask "are you a bot?". The incentive is to *write well* (natural, specific, brief). The agent is still never told to claim to be human.
+- Trait counts generated in Phase 1: indifferent 130, wary 65, hostile 35, friendly 8. They are stored in `secrets.json` (`sellers[id].aiAttitude`) but not yet used by the seller simulator.
 - The Lab shows suspicion per thread. A message-style lint tool for the agent is optional.
 
 ## Phase 3: one-prompt intake

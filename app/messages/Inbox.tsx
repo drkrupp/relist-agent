@@ -6,9 +6,9 @@ import { useState } from "react";
 import { ItemImage } from "@/components/ItemImage";
 import { KEYS, placeOrder, useOrders, useThreads, writeStored } from "@/components/store";
 import { StatusPill, ThreadView } from "@/components/ThreadView";
-import { getListing } from "@/lib/data/listings";
-import { getSeller } from "@/lib/data/sellers";
-import { money } from "@/lib/types";
+import { type ListingSnap, money } from "@/lib/types";
+
+const UNKNOWN: ListingSnap = { title: "Listing", price: 0, emoji: "📦", category: "home", condition: "good", town: "", sellerName: "Seller", pickup: true, ship: false, shipCost: 0 };
 
 export function Inbox() {
   const params = useSearchParams();
@@ -64,7 +64,7 @@ export function Inbox() {
             </thead>
             <tbody>
               {orders.map((o) => {
-                const l = getListing(o.listingId)!;
+                const l = { ...(o.snap ?? UNKNOWN), id: o.listingId };
                 return (
                   <tr key={o.id}>
                     <td>
@@ -94,8 +94,8 @@ export function Inbox() {
         <div className="inbox">
           <div className="list">
             {list.map((t) => {
-              const l = getListing(t.listingId)!;
-              const s = getSeller(l.sellerId);
+              const l = { ...(t.snap ?? UNKNOWN), id: t.listingId };
+              const s = { name: l.sellerName };
               const last = t.messages.at(-1)!;
               return (
                 <button key={t.key} className={`threadrow ${active?.key === t.key ? "active" : ""}`} onClick={() => setActiveKey(t.key)}>
@@ -119,8 +119,8 @@ export function Inbox() {
           </div>
           <div className="pane">
             {active && (() => {
-              const l = getListing(active.listingId)!;
-              const s = getSeller(l.sellerId);
+              const l = { ...(active.snap ?? UNKNOWN), id: active.listingId };
+              const s = { name: l.sellerName };
               return (
                 <>
                   <div className="spread" style={{ marginBottom: 14 }}>
@@ -136,7 +136,7 @@ export function Inbox() {
                       <button
                         className="btn primary small"
                         onClick={() =>
-                          placeOrder({ listingId: l.id, price: active.deal!.price, fulfillment: active.deal!.fulfillment, total: active.deal!.total, via: active.by })
+                          placeOrder({ listingId: l.id, price: active.deal!.price, fulfillment: active.deal!.fulfillment, total: active.deal!.total, via: active.by, snap: active.snap })
                         }
                       >
                         Confirm purchase · {money(active.deal.total)}

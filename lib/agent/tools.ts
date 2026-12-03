@@ -1,12 +1,12 @@
 import "server-only";
-import { getFamily, soldComps } from "../data/comps";
+import { getFamily, soldFor } from "../data/comps";
 import { getListing, LISTINGS } from "../data/listings";
 import { getSeller } from "../data/sellers";
 import { milesBetween } from "../geo";
 import type { Usage } from "../llm";
 import { hitSummary, searchListings } from "../search";
 import { newThread, offerTotal, sellerRespond } from "../seller-sim";
-import { CATEGORIES, CONDITIONS, type Condition, type Offer, type Thread, threadKey } from "../types";
+import { CATEGORIES, CONDITIONS, type Condition, type ListingSnap, type Offer, snapOf, type Thread, threadKey } from "../types";
 
 // The agent's tools: the analogue of the homework's tools.py. Each has a JSON
 // schema the model sees and an implementation that talks to the platform.
@@ -30,6 +30,7 @@ export interface PresentedOption {
   why: string;
   concerns: string;
   verified: string; // what the platform confirms about the status
+  snap: ListingSnap; // for rendering the card without the listings database
 }
 
 export interface ToolContext {
@@ -54,7 +55,7 @@ export const TOOL_SCHEMAS = [
     parameters: {
       type: "object",
       additionalProperties: false,
-      required: ["query", "category", "max_price", "min_condition", "fulfillment", "max_distance_miles", "limit"],
+      required: ["query", "category", "max_price", "min_condition", "fulfillment", "max_distance_miles", "sort", "limit"],
       properties: {
         query: { type: "string", description: "Free text, e.g. 'switch oled' or 'ergonomic office chair'." },
         category: { ...nullable({ type: "string" }), enum: [...CATEGORIES.map((c) => c.id), null] },
@@ -62,6 +63,7 @@ export const TOOL_SCHEMAS = [
         min_condition: { ...nullable({ type: "string" }), enum: [...CONDITIONS, null] },
         fulfillment: { type: "string", enum: ["any", "pickup", "ship"] },
         max_distance_miles: nullable({ type: "number", description: "Applies to listings that would need a pickup." }),
+        sort: { type: "string", enum: ["relevance", "price_asc", "newest", "distance"] },
         limit: nullable({ type: "integer", description: "Default 8, max 15." }),
       },
     },
@@ -168,6 +170,7 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
         fulfillment: args.fulfillment ?? "any",
         maxDistance: args.max_distance_miles ?? null,
         near: ctx.town,
+        sort: ["relevance", "price_asc", "newest", "distance"].includes(args.sort) ? args.sort : "relevance",
         limit: Math.min(15, Math.max(1, args.limit ?? 8)),
       });
       if (!hits.length) return { results: [], note: "No matches. Try other wording or looser filters." };
@@ -199,18 +202,18 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
       if (!l) return { error: `No listing with id ${args.listing_id}.` };
       const f = getFamily(l.family);
       if (!f) return { error: "No market data for this product." };
-      const active = LISTINGS.filter((x) => x.family === f.key).map((x) => ({
-        listing_id: x.id,
-        asking: x.price,
-        condition: x.condition,
-      }));
+      const active = LISTINGS.filter((x) => x.family === f.key);
       return {
         product: f.name,
         retail_new: f.retail,
-        typical_used: f.used,
-        note: f.note ?? null,
-        recent_sales: soldComps(f).map((c) => `$${c.price} (${c.condition.replace("_", " ")}, ${c.soldDaysAgo}d ago)`),
-        active_listings: active,
+        typical_used_base_config: f.used,
+        variant_value: f.variants.length ? f.variants.map((v) => `${v.axis} ${v.label}: x${v.mult}`) : null,
+        this_listing_specs: l.specs,
+        recent_sales: soldFor(f.key)
+          .slice(0, 10)
+          .map((c) => `$${c.price} ${c.title} (${c.condition.replace("_", " ")}, ${c.soldDaysAgo}d ago)`),
+        other_active_listings: active.length - 1,
+        active_asking_range: active.length > 1 ? [Math.min(...active.map((x) => x.price)), Math.max(...active.map((x) => x.price))] : null,
       };
     }
 
@@ -284,7 +287,10 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
           verified = t?.status === "unavailable" ? "Seller says it is no longer available." : "Not negotiated.";
         }
         const shipFee = fulfillment === "ship" ? l.shipCost : 0;
-        options.push({ listing_id: l.id, status, price, fulfillment, total: price + shipFee, why: o.why ?? "", concerns: o.concerns ?? "", verified });
+        options.push({
+          listing_id: l.id, status, price, fulfillment, total: price + shipFee, why: o.why ?? "", concerns: o.concerns ?? "", verified,
+          snap: snapOf(l, getSeller(l.sellerId).name),
+        });
       }
       ctx.presented = true;
       ctx.emit({ type: "options", summary: String(args.summary ?? ""), options });

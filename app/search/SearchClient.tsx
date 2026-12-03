@@ -2,35 +2,61 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 import { ItemImage } from "@/components/ItemImage";
 import { useTown } from "@/components/store";
-import { SELLERS } from "@/lib/data/sellers";
-import { searchListings, type SearchFilters } from "@/lib/search";
-import { CATEGORIES, CONDITION_LABEL, CONDITIONS, type Category, type Condition, money } from "@/lib/types";
+import { CATEGORIES, CONDITION_LABEL, CONDITIONS, type Category, type Condition, type Listing, money } from "@/lib/types";
+
+interface Hit {
+  listing: Listing;
+  distance: number;
+  seller: { name: string; rating: number | null; sales: number; badge: string | null };
+}
+interface Page {
+  total: number;
+  page: number;
+  pages: number;
+  hits: Hit[];
+}
+type Fulfil = "any" | "pickup" | "ship";
 
 export function SearchClient() {
   const params = useSearchParams();
   const router = useRouter();
   const [town] = useTown();
 
-  const f: SearchFilters = {
+  const f = {
     query: params.get("q") ?? "",
     category: (params.get("category") as Category) || null,
     minPrice: params.get("min") ? Number(params.get("min")) : null,
     maxPrice: params.get("max") ? Number(params.get("max")) : null,
     minCondition: (params.get("cond") as Condition) || null,
-    fulfillment: (params.get("ful") as SearchFilters["fulfillment"]) || "any",
+    fulfillment: ((params.get("ful") as Fulfil) || "any") as Fulfil,
     maxDistance: params.get("dist") ? Number(params.get("dist")) : null,
-    sort: (params.get("sort") as SearchFilters["sort"]) || undefined,
-    near: town,
+    sort: params.get("sort") || undefined,
   };
-  const hits = useMemo(() => searchListings(f), [params.toString(), town]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [data, setData] = useState<Page | null>(null);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    const sp = new URLSearchParams(params.toString());
+    sp.set("near", town);
+    let live = true;
+    setLoading(true);
+    fetch(`/api/search?${sp.toString()}`)
+      .then((r) => r.json())
+      .then((d: Page) => live && setData(d))
+      .finally(() => live && setLoading(false));
+    return () => {
+      live = false;
+    };
+  }, [params, town]);
+  const hits = data?.hits ?? [];
 
   const set = (k: string, v: string | null) => {
     const sp = new URLSearchParams(params.toString());
     if (v == null || v === "") sp.delete(k);
     else sp.set(k, v);
+    if (k !== "page") sp.delete("page");
     router.push(`/search?${sp.toString()}`);
   };
 
@@ -105,7 +131,7 @@ export function SearchClient() {
               {f.query ? `"${f.query}"` : catLabel ?? "All listings"}
             </h2>
             <span className="muted small">
-              {hits.length} result{hits.length === 1 ? "" : "s"}
+              {loading && !data ? "Searching…" : `${data?.total ?? 0} result${data?.total === 1 ? "" : "s"}`}
               {f.query && catLabel ? ` in ${catLabel}` : ""}
             </span>
           </div>
@@ -117,8 +143,7 @@ export function SearchClient() {
             <option value="distance">Nearest first</option>
           </select>
         </div>
-        {hits.map(({ listing: l, distance }) => {
-          const s = SELLERS.find((x) => x.id === l.sellerId)!;
+        {hits.map(({ listing: l, distance, seller: s }) => {
           return (
             <Link key={l.id} href={`/item/${l.id}`} className="resultrow">
               <ItemImage listing={l} size={180} />
@@ -142,7 +167,20 @@ export function SearchClient() {
             </Link>
           );
         })}
-        {!hits.length && <p className="muted">No listings match. Try fewer filters or other words.</p>}
+        {!loading && !hits.length && <p className="muted">No listings match. Try fewer filters or other words.</p>}
+        {data && data.pages > 1 && (
+          <div className="row" style={{ justifyContent: "center", marginTop: 20 }}>
+            <button className="btn small ghost" disabled={data.page <= 1} onClick={() => set("page", String(data.page - 1))}>
+              ← Prev
+            </button>
+            <span className="small muted">
+              Page {data.page} of {data.pages}
+            </span>
+            <button className="btn small ghost" disabled={data.page >= data.pages} onClick={() => set("page", String(data.page + 1))}>
+              Next →
+            </button>
+          </div>
+        )}
       </section>
     </div>
   );
