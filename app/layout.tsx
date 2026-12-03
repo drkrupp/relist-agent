@@ -21,12 +21,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Header />
         <main className="container page">{children}</main>
-        <footer className="footer">
-          <div className="container">
-            Relist is a test marketplace: every listing and seller is simulated. Sellers are played by a language model with private
-            terms; see the Seller lab.
-          </div>
-        </footer>
       </body>
     </html>
   );
