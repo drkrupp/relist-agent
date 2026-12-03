@@ -137,6 +137,25 @@ export interface SearchFilters {
   limit?: number;
 }
 
+// With a non-relevance sort, which hits stay (fractions of the best score):
+const TOP_KIND = 0.85; // hits this close to the best define what kind of item the query is about
+const SAME_KIND_FLOOR = 0.6; // same kind: drops other models ("iPhone 12" for "iphone 13" scores ~0.5)
+const OTHER_KIND_FLOOR = 0.85; // another kind (a controller for "PlayStation 5" scores up to ~0.8): only if nearly as relevant
+
+const kindOf = (l: Listing) => getFamily(l.family)?.kind ?? l.family;
+
+/**
+ * Sorting by price, date or distance ignores the score, so loose matches would crowd
+ * out the real ones: "macbook air" by price returned air fryers, "PlayStation 5" returned
+ * $14 controllers. Keep the item kinds the best matches belong to, then re-sort.
+ */
+export function relevantForSort(hits: SearchHit[]): SearchHit[] {
+  if (!hits.length) return hits;
+  const best = Math.max(...hits.map((h) => h.score));
+  const kinds = new Set(hits.filter((h) => h.score >= best * TOP_KIND).map((h) => kindOf(h.listing)));
+  return hits.filter((h) => h.score >= best * (kinds.has(kindOf(h.listing)) ? SAME_KIND_FLOOR : OTHER_KIND_FLOOR));
+}
+
 export interface SearchHit {
   listing: Listing;
   score: number;
@@ -166,6 +185,7 @@ export function searchListings(f: SearchFilters): SearchHit[] {
     hits.push({ listing: l, score, distance });
   }
   const sort = f.sort ?? (hasQuery ? "relevance" : "newest");
+  if (hasQuery && sort !== "relevance") hits = relevantForSort(hits);
   const by: Record<string, (a: SearchHit, b: SearchHit) => number> = {
     relevance: (a, b) => b.score - a.score,
     price_asc: (a, b) => a.listing.price - b.listing.price,
