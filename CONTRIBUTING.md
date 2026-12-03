@@ -78,11 +78,11 @@ Rules:
 
 - `data/*.json` is produced by `npm run generate`. **Never edit it by hand and never hand-merge it.** On a merge conflict in `data/`, take either side, then run `npm run generate` and commit the result.
 - Only the data person (or the images person, for `data/images.json`) regenerates in a PR. Others shouldn't commit changes to `data/`.
-- Description rewrites (`data/polished.json`) cost money (about $2.60 for all of them). See `docs/roles/data.md` before changing the catalog.
+- Description rewrites (`data/polished.json`) cost money (about $0.003 each, about $15 for all 4,946). See `docs/roles/data.md` before changing the catalog.
 
 ## Spending
 
-The Parley key is shared. Rough costs: a full Scout run is about $0.02, an intake call is about $0.0015, re-polishing every description is about $2.60. Before anything over about $1 (a full re-polish, a batch eval, image generation), say so in the group chat first.
+The Parley key is shared. Rough costs: a full Scout run is about $0.02, an intake call is about $0.0015, re-polishing every description is about $15. Before anything over about $1 (a full re-polish, a batch eval, image generation), say so in the group chat first.
 
 ## Known exposure
 

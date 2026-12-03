@@ -2,7 +2,7 @@
 
 Two things in one Next.js app, ready to import into Vercel:
 
-1. **Relist**: an eBay-style test marketplace with **900 listings** from 238 sellers in 12 categories across 40 Greater Boston towns: search, filters, listing pages, offers, messages and purchases. Every seller is **simulated by a language model with private terms**: the lowest price they'll accept, a negotiation style (flexible, firm, motivated, touchy, pro reseller, scammer), facts about the item they only admit if asked, pickup windows, and sometimes "already sold".
+1. **Relist**: an eBay-style test marketplace with **5,000 listings** from 1,285 sellers in 12 categories across 40 Greater Boston towns: search, filters, listing pages, offers, messages and purchases. Every seller is **simulated by a language model with private terms**: the lowest price they'll accept, a negotiation style (flexible, firm, motivated, touchy, haggler, sentimental, competitive, hesitant, bluffer, researcher, chatty, flaky, pro reseller, scammer), facts about the item they only admit if asked, pickup windows, and sometimes "already sold".
 2. **Scout**: a buyer agent. You describe what you want in one message, in your own words. An intake step extracts the brief (item, budget, condition, location, pickup or shipping, must-haves), shows it to you, and asks if the item or budget is missing. Scout then searches the listings (RAG), checks prices against recent sales, questions and negotiates with sellers, and presents up to three options. **It never buys**: you confirm.
 
 It follows the structure of the sales-agent homework, with the roles flipped. There the agent sells to simulated customers; here it buys from simulated sellers.
@@ -56,13 +56,14 @@ The listings are generated, not hand-written. Everything lives in `scripts/gen/`
   - pickup and shipping options
   - a description style (thorough, terse or sloppy)
 - **Hand-made traps**: the 54 original trap listings are always included (`seed-*.ts`).
+- **Layers on top**, each drawn after the base so it never changes an existing listing: thin product families are topped up to at least 5 listings for sale (`MIN_PER_FAMILY`), about half of the flexible, firm and touchy casual sellers get one of eight extra personalities (haggler, sentimental, competitive, hesitant, bluffer, researcher, chatty, flaky), skipped where a listing's text says otherwise, and the market grows to `GROW_TO` listings (default 5,000) with new sellers in the same proportions.
 - **Sellers**: each has a writing voice and an `aiAttitude` (indifferent, wary, hostile or friendly) for the roadmap's Phase 2.
 
 | Command | What it does |
 | --- | --- |
 | `npm run generate` | Rebuild `data/*.json`. |
 | `npm run validate` | Check invariants and how well each test scenario is covered. |
-| `npm run polish` | Rewrite the descriptions in each seller's voice with GPT through Parley (default `gpt-6-sol`, about $2.60 for all of them; `--model gpt-5.4-mini` is cheaper but stiffer). Run it without flags for a dry run and cost estimate, then `-- --yes` to start. It uses `PARLEY_API_KEY` from `.env.local` and is safe to interrupt and re-run. Run `npm run generate` again afterwards. |
+| `npm run polish` | Rewrite the descriptions in each seller's voice with GPT through Parley (default `gpt-6-sol`, about $0.003 per description, so about $15 for all 4,946; `--model gpt-5.4-mini` is cheaper but stiffer). Run it without flags for a dry run and cost estimate, then `-- --yes` to start. It uses `PARLEY_API_KEY` from `.env.local` and is safe to interrupt and re-run. Run `npm run generate` again afterwards. |
 
 Only server code imports the data (`import "server-only"`), so sellers' floors and hidden facts never reach the browser. `/lab` shows them for testing.
 
