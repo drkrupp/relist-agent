@@ -1,5 +1,5 @@
 // Finds a real product photo for each catalog family and commits it to
-// public/products/. Results go to data/images.json, an overlay the generator
+// public/listing-images/. Results go to data/images.json, an overlay the generator
 // applies on every run. Progress is saved as it goes, so an interrupted run
 // picks up where it stopped.
 //
@@ -16,14 +16,17 @@
 // the text tile that components/ItemImage.tsx already draws.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import type { ImageRef, ImagesFile, MarketFamily } from "../../lib/data/gen-types";
-import { CATEGORY_OVERRIDES, CREDIT_OVERRIDES, IMAGE_OVERRIDES } from "./image-overrides";
+import { CATEGORY_OVERRIDES, CREDIT_OVERRIDES, IMAGE_OVERRIDES } from "./overrides";
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
 const opt = (name: string) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
 
-const OUT_DIR = "public/products";
+// One folder per family, as docs/roles/images.md lays out: a variant added
+// later is a new file inside the family's folder, not a change of path.
+const OUT_DIR = "public/listing-images";
 const MANIFEST = "data/images.json";
 // Served by the dev server so the images actually resolve: http://localhost:3000/_contact-sheet.html
 const SHEET = "public/_contact-sheet.html";
@@ -283,11 +286,17 @@ async function resolveCommonsFile(name: string): Promise<Candidate | null> {
 
 // ------------------------------------------------------------------ download
 
-// Counts what is already in public/products/ as well as this run, so the cap is
-// on the folder the repo carries, not on how many times the script was run.
-let spent = existsSync(OUT_DIR)
-  ? readdirSync(OUT_DIR).reduce((n, f) => n + statSync(`${OUT_DIR}/${f}`).size, 0)
-  : 0;
+/** Every file under public/listing-images/, as "<family>/<n>.<ext>". */
+function storedFiles(): string[] {
+  if (!existsSync(OUT_DIR)) return [];
+  return readdirSync(OUT_DIR).flatMap((fam) =>
+    statSync(`${OUT_DIR}/${fam}`).isDirectory() ? readdirSync(`${OUT_DIR}/${fam}`).map((f) => `${fam}/${f}`) : [],
+  );
+}
+
+// Counts what is already in public/listing-images/ as well as this run, so the
+// cap is on the folder the repo carries, not on one run's downloads.
+let spent = storedFiles().reduce((n, f) => n + statSync(`${OUT_DIR}/${f}`).size, 0);
 const spentAtStart = spent;
 
 async function download(url: string, destNoExt: string, shrunk = false): Promise<{ file: string; bytes: number } | null> {
@@ -306,7 +315,7 @@ async function download(url: string, destNoExt: string, shrunk = false): Promise
     }
     if (buf.length > MAX_BYTES || buf.length < 2000) return null;
     if (spent + buf.length > TOTAL_BUDGET) throw new Error("budget");
-    mkdirSync(OUT_DIR, { recursive: true });
+    mkdirSync(dirname(destNoExt), { recursive: true });
     // On --refresh this slot may already hold a file, possibly under a different
     // extension. Drop it first, so the folder keeps no orphans and the budget
     // counts what is actually on disk.
@@ -460,10 +469,10 @@ async function main() {
           picked.push({ file: "(dry run)", match: overrideMatch, source: meta.source, creator: meta.creator, license: meta.license, licenseUrl: meta.licenseUrl, attribution: "" });
           continue;
         }
-        const got = await download(url, `${OUT_DIR}/${f.key}-${picked.length + 1}`);
+        const got = await download(url, `${OUT_DIR}/${f.key}/${picked.length + 1}`);
         if (!got) continue;
         picked.push({
-          file: `/products/${got.file.split("/").pop()}`,
+          file: got.file.replace(/^public/, ""),
           match: overrideMatch,
           source: meta.source,
           creator: meta.creator,
@@ -490,11 +499,11 @@ async function main() {
           picked.push({ file: "(dry run)", match: found.match, source: c.source, creator: c.creator, license: c.license, licenseUrl: c.licenseUrl, attribution: creditLine(c) });
           continue;
         }
-        const got = await download(c.url, `${OUT_DIR}/${f.key}-${picked.length + 1}`);
+        const got = await download(c.url, `${OUT_DIR}/${f.key}/${picked.length + 1}`);
         if (!got) continue;
         taken.add(c.source);
         picked.push({
-          file: `/products/${got.file.split("/").pop()}`,
+          file: got.file.replace(/^public/, ""),
           match: found.match,
           source: c.source,
           creator: c.creator,
@@ -538,19 +547,22 @@ async function main() {
 
   // A family that drops to one photo, or to a text tile, leaves its old files
   // behind. The manifest is the whole catalog on every run, so anything in
-  // public/products/ it does not name is no longer in use.
+  // public/listing-images/ it does not name is no longer in use.
   if (!dry && existsSync(OUT_DIR)) {
-    const used = new Set(Object.values(manifest).flat().map((r) => r.file.replace("/products/", "")));
-    const orphans = readdirSync(OUT_DIR).filter((f) => !used.has(f));
+    const used = new Set(Object.values(manifest).flat().map((r) => r.file.replace("/listing-images/", "")));
+    const orphans = storedFiles().filter((f) => !used.has(f));
     for (const f of orphans) {
       spent -= statSync(`${OUT_DIR}/${f}`).size;
       rmSync(`${OUT_DIR}/${f}`);
     }
+    // A family that lost every photo leaves an empty folder behind.
+    const empty = readdirSync(OUT_DIR).filter((fam) => statSync(`${OUT_DIR}/${fam}`).isDirectory() && !readdirSync(`${OUT_DIR}/${fam}`).length);
+    for (const fam of empty) rmSync(`${OUT_DIR}/${fam}`, { recursive: true });
     if (orphans.length) console.log(`removed ${orphans.length} file(s) no longer used`);
   }
 
   console.log(
-    `\nexact product photo: ${product}   category photo: ${category}   text tile: ${none}   ${((spent - spentAtStart) / 1024 / 1024).toFixed(1)} MB written, ${(spent / 1024 / 1024).toFixed(1)} MB in public/products (budget ${(TOTAL_BUDGET / 1024 / 1024).toFixed(0)} MB)`,
+    `\nexact product photo: ${product}   category photo: ${category}   text tile: ${none}   ${((spent - spentAtStart) / 1024 / 1024).toFixed(1)} MB written, ${(spent / 1024 / 1024).toFixed(1)} MB in public/listing-images (budget ${(TOTAL_BUDGET / 1024 / 1024).toFixed(0)} MB)`,
   );
   if (overrideFailures.length) {
     console.log(`\n${overrideFailures.length} hand-picked override(s) could not be fetched: ${overrideFailures.join(", ")}`);
@@ -609,7 +621,7 @@ figcaption{margin-top:8px}
 </style>
 <h1>Relist image contact sheet</h1>
 <p>White = exact product photo. Yellow = category photo. Grey = text tile.
-Fix the wrong ones in <code>scripts/gen/image-overrides.ts</code>, then re-run with <code>--refresh</code>.</p>
+Fix the wrong ones in <code>scripts/images/overrides.ts</code>, then re-run with <code>--refresh</code>.</p>
 <div class="grid">
 ${cards}
 </div>`;

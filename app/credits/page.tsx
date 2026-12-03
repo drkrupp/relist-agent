@@ -78,8 +78,8 @@ export default function CreditsPage() {
       </table>
 
       <p className="tiny muted">
-        Something mis-attributed or wrongly licensed? It is picked automatically by <code>scripts/gen/images.ts</code>;
-        correct it in <code>scripts/gen/image-overrides.ts</code>. <Link href="/">Back to the marketplace</Link>
+        Something mis-attributed or wrongly licensed? It is picked automatically by <code>scripts/images/fetch.ts</code>;
+        correct it in <code>scripts/images/overrides.ts</code>. <Link href="/">Back to the marketplace</Link>
       </p>
     </div>
   );

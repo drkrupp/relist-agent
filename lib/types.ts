@@ -58,8 +58,8 @@ export interface Listing {
   emoji: string;
   description: string;
   specs: Record<string, string>;
-  /** Served path of a stock photo of this product, e.g. "/products/switch-oled-1.jpg".
-   *  Generated into the data by scripts/gen/images.ts; absent means the text tile.
+  /** Served path of a stock photo of this product, e.g. "/listing-images/switch-oled/1.jpg".
+   *  Generated into the data by scripts/images/fetch.ts; absent means the text tile.
    *  It is never a photo of this particular item: see components/ItemImage.tsx. */
   image?: string;
 }

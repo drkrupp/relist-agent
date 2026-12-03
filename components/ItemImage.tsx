@@ -17,7 +17,7 @@ function hash(s: string): number {
 /**
  * The listing's picture.
  *
- * Listings carry a *stock* photo of the product (fetched by scripts/gen/images.ts),
+ * Listings carry a *stock* photo of the product (fetched by scripts/images/fetch.ts),
  * never a photo of the particular second-hand item: there is no photo of the
  * Aeron with the torn mesh. The badge says so, and it matters — everything the
  * buyer can learn about this item's real condition lives in the description, the

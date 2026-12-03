@@ -3,7 +3,7 @@ import data from "@/data/images.json";
 import type { ImageRef, ImagesFile } from "./gen-types";
 
 // Where the listing photos came from. The photos themselves are static files in
-// public/products/; this is only the paperwork — CC BY and CC BY-SA oblige us to
+// public/listing-images/; this is only the paperwork — CC BY and CC BY-SA oblige us to
 // name the photographer and the licence, which /credits does.
 //
 // Listings already carry their chosen photo path (baked in by npm run generate),

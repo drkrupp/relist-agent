@@ -1,4 +1,4 @@
-// Hand-curated corrections for scripts/gen/images.ts.
+// Hand-curated corrections for scripts/images/fetch.ts.
 //
 // The search gets most families right, but not all: it has offered a Game Boy
 // for a PlayStation 5, a USB-C cable for a MacBook Pro, and a pack of audio

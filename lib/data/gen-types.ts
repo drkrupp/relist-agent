@@ -66,10 +66,10 @@ export interface SoldRecord {
   soldDaysAgo: number;
 }
 
-/** data/images.json: product photos per family, fetched by scripts/gen/images.ts.
+/** data/images.json: product photos per family, fetched by scripts/images/fetch.ts.
  *  An empty array means the family is deliberately imageless (text tile). */
 export interface ImageRef {
-  file: string; // served path, e.g. /products/switch-oled-1.jpg
+  file: string; // served path, e.g. /listing-images/switch-oled/1.jpg
   match: "product" | "category"; // photo of this exact product, or of its kind
   source: string; // landing page of the original
   creator: string;
