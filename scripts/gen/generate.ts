@@ -360,7 +360,11 @@ function rngFor(key: string): () => number {
 const MIN_PER_FAMILY = Number(process.env.MIN_PER_FAMILY ?? 5);
 // Final marketplace size. The base TOTAL listings are generated first and kept
 // as they are; the rest are added on top, with new sellers in the same ratio.
-const GROW_TO = Number(process.env.GROW_TO ?? 5000);
+const GROW_TO = Number(process.env.GROW_TO ?? 4996);
+// The market size the new sellers (and the scam share) are planned for. Kept
+// apart from GROW_TO so trimming or adding a few listings only changes the end
+// of the list instead of reshuffling every grown listing.
+const GROW_PLAN = Number(process.env.GROW_PLAN ?? 5000);
 
 interface Built {
   listing: Listing;
@@ -697,7 +701,7 @@ function main() {
   if (GROW_TO > listings.length) {
     const activeNow = new Set(listings.map((l) => l.sellerId));
     const base = sellers.filter((s) => activeNow.has(s.id));
-    const scale = GROW_TO / listings.length;
+    const scale = Math.max(GROW_TO, GROW_PLAN) / listings.length;
     const count = (kind: GenSeller["kind"]) => Math.round(base.filter((s) => s.kind === kind).length * (scale - 1));
     const usedNames = new Set(sellers.map((s) => s.name));
     const newPros: GenSeller[] = [];
@@ -733,7 +737,7 @@ function main() {
     for (const s of newScams) while (!add(pick(scamFamilies), s));
     for (const s of newCasual) while (!add(weighted(families, (x) => x.weight), s));
     // then the rest, like the base marketplace: ~1.5% scams, pros take some of their specialty
-    const scamTarget = Math.round(GROW_TO * 0.015);
+    const scamTarget = Math.round(Math.max(GROW_TO, GROW_PLAN) * 0.015);
     let nScam = listings.filter((l) => secrets.listings[l.id].style === "scammer").length;
     while (listings.length < GROW_TO) {
       if (nScam < scamTarget && chance(0.03)) {
