@@ -177,7 +177,7 @@ export function AgentConsole() {
       {/* ---------- brief ---------- */}
       <aside className="stack" style={{ gap: 14 }}>
         <div>
-          <h2 style={{ marginBottom: 2 }}>✨ Scout</h2>
+          <h2 style={{ marginBottom: 2 }}>Scout</h2>
           <div className="small muted">Your buyer agent. It searches, questions sellers, negotiates, and brings back options.</div>
         </div>
         <div className="panel stack">
@@ -367,7 +367,7 @@ function toolStatus(name: string, args: any): string {
 function EntryView({ entry: e, threads }: { entry: Entry; threads: Record<string, Thread> }) {
   if (e.kind === "user") return <div className="usermsg">{e.text}</div>;
   if (e.kind === "assistant") return <div className="agentmsg">{e.text}</div>;
-  if (e.kind === "error") return <div className="notice bad">⚠️ {e.message}</div>;
+  if (e.kind === "error") return <div className="notice bad">{e.message}</div>;
   if (e.kind === "options") return <OptionsView summary={e.summary} options={e.options} threads={threads} />;
   return <ToolLine entry={e} />;
 }
@@ -383,16 +383,16 @@ function ToolLine({ entry: e }: { entry: Extract<Entry, { kind: "tool" }> }) {
       .join(", ");
     line = (
       <>
-        🔍 Searched <b>"{a.query}"</b>
+        <span className="tl">Search</span><b>"{a.query}"</b>
         {filters ? ` (${filters})` : ""} {r ? `→ ${r.results?.length ?? 0} results` : "…"}
       </>
     );
   } else if (e.name === "get_listing") {
-    line = <>📄 Read listing: {r?.title ?? getListing(a.listing_id)?.title ?? a.listing_id}</>;
+    line = <><span className="tl">Read</span>{r?.title ?? getListing(a.listing_id)?.title ?? a.listing_id}</>;
   } else if (e.name === "price_check") {
     line = (
       <>
-        📈 Price check: {r?.product ?? "…"}
+        <span className="tl">Price</span>{r?.product ?? "…"}
         {r?.typical_used ? ` (used: like new ${money(r.typical_used.like_new)}, good ${money(r.typical_used.good)}, fair ${money(r.typical_used.fair)})` : ""}
       </>
     );
@@ -401,7 +401,7 @@ function ToolLine({ entry: e }: { entry: Extract<Entry, { kind: "tool" }> }) {
     cls = r?.deal ? "toolline deal" : "toolline msg";
     line = (
       <>
-        💬 To <b>{l ? getSeller(l.sellerId).name : a.listing_id}</b>
+        <span className="tl">Message</span>To <b>{l ? getSeller(l.sellerId).name : a.listing_id}</b>
         {a.offer_price != null ? ` [offer ${money(a.offer_price)} ${a.fulfillment ?? ""}]` : ""}: "{a.message}"
         {r && (
           <div style={{ marginTop: 4, color: "var(--ink)" }}>
@@ -414,7 +414,7 @@ function ToolLine({ entry: e }: { entry: Extract<Entry, { kind: "tool" }> }) {
       </>
     );
   } else if (e.name === "present_options") {
-    line = <>🗂️ Presented {r?.presented ?? "…"} options{r?.corrections ? ` (platform corrected: ${r.corrections.join("; ")})` : ""}</>;
+    line = <><span className="tl">Present</span>Presented {r?.presented ?? "…"} options{r?.corrections ? ` (platform corrected: ${r.corrections.join("; ")})` : ""}</>;
   }
   return (
     <details className={cls}>
@@ -470,7 +470,7 @@ function OptionsView({ summary, options, threads }: { summary: string; options: 
             <div key={o.listing_id} className={`option ${i === 0 ? "best" : ""}`}>
               <ItemImage listing={l} size={96} />
               <div className="stack" style={{ gap: 4 }}>
-                <div className="rank">{i === 0 ? "★ Top pick" : `Option ${i + 1}`}</div>
+                <div className="rank">{i === 0 ? "Top pick" : `Option ${i + 1}`}</div>
                 <Link href={`/item/${l.id}`} className="bold">
                   {l.title}
                 </Link>
@@ -486,7 +486,7 @@ function OptionsView({ summary, options, threads }: { summary: string; options: 
                   <span className="pill">{o.fulfillment === "pickup" ? `Pickup · ${l.town} (${milesBetween(town, l.town)} mi)` : `Shipped (+${money(l.shipCost)})`}</span>
                 </div>
                 <div className="small">{o.why}</div>
-                {o.concerns && <div className="small" style={{ color: "var(--warn)" }}>⚠ {o.concerns}</div>}
+                {o.concerns && <div className="small" style={{ color: "var(--warn)" }}><b>Concerns:</b> {o.concerns}</div>}
                 <div className="tiny faint">Platform check: {o.verified}</div>
               </div>
               <div className="stack" style={{ alignItems: "flex-end", gap: 6, minWidth: 150 }}>
