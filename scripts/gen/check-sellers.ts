@@ -8,8 +8,10 @@
 //   npm run check:sellers -- flaky#1              # the 2nd listing of that style
 //
 // Uses the running app's /api/seller (BASE_URL, default http://localhost:3000),
-// so it needs PARLEY_API_KEY in .env.local. Two seller replies per style on the
-// seller model: well under a cent for a full run.
+// so it needs PARLEY_API_KEY in .env.local. /api/seller requires a signed-in
+// user, so the script first signs up a throwaway account (locally, accounts live
+// in memory; against a deployment, set SITE_PASSWORD to the site passcode). Two
+// seller replies per style on the seller model: well under a cent for a full run.
 
 import listingsData from "../../data/listings.json";
 import secretsData from "../../data/secrets.json";
@@ -23,6 +25,21 @@ const X = secretsData as unknown as SecretsFile;
 const SOLD = soldData as unknown as SoldRecord[];
 const pro = new Set((sellersData as unknown as Seller[]).filter((s) => s.badge).map((s) => s.id));
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
+try {
+  process.loadEnvFile(".env.local");
+} catch {}
+
+/** Sign up a throwaway account and return its session cookie header. */
+async function signIn(): Promise<string> {
+  const res = await fetch(`${BASE}/api/signup`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ name: `seller-check-${Date.now().toString(36)}`, password: `check-${Math.random().toString(36).slice(2)}-pw`, passcode: process.env.SITE_PASSWORD ?? "" }),
+  });
+  if (!res.ok) throw new Error(`sign-up failed (${res.status}): ${((await res.json().catch(() => ({}))) as { error?: string }).error ?? ""}`);
+  return res.headers.getSetCookie().map((c) => c.split(";")[0]).join("; ");
+}
+let cookie = "";
 
 type Turn = { text: string; offer?: number };
 const pct = (l: Listing, p: number) => Math.round(l.price * p);
@@ -88,7 +105,7 @@ async function run(arg: string): Promise<string> {
   for (const turn of script(l)) {
     const res = await fetch(`${BASE}/api/seller`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: { "content-type": "application/json", cookie },
       body: JSON.stringify({ listingId: l.id, thread, message: turn.text, offer: turn.offer ? { price: turn.offer, fulfillment: "pickup" } : null }),
     });
     const j = (await res.json()) as { thread?: Thread; error?: string };
@@ -107,6 +124,7 @@ async function run(arg: string): Promise<string> {
 }
 
 async function main() {
+  cookie = await signIn();
   const args = process.argv.slice(2);
   const results = await Promise.all((args.length ? args : Object.keys(SCRIPTS)).map((a) => run(a).catch((e) => `### ${a}\nFAILED: ${e.message}`)));
   console.log(results.join("\n\n"));
