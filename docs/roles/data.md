@@ -1,0 +1,68 @@
+# Role: market & data
+
+You own the world Scout shops in: the 900 listings, the 238 sellers, the price history, and how the simulated sellers behave when Scout messages them. Your job is to make the market **realistic and varied enough that a good agent and a bad agent get different results**.
+
+## What you own
+
+| Path | What it is |
+| --- | --- |
+| `scripts/gen/catalog/*.ts` | 114 product families: retail/used prices, spec axes, extras, defect pools, selling points |
+| `scripts/gen/schema.ts` | the shape of a catalog family |
+| `scripts/gen/generate.ts` | the seeded generator: listings, sellers, secrets, sold comps, description drafts |
+| `scripts/gen/seed-*.ts` | the 54 hand-made trap listings (always included) |
+| `scripts/gen/polish.ts`, `polish-overlay.ts` | GPT rewrite of descriptions into seller voices |
+| `scripts/gen/validate.ts` | invariants + scenario coverage |
+| `data/*.json` | generated output (commit it; never hand-edit) |
+| `lib/data/*.ts` | server-only loaders for the JSON |
+| `lib/seller-sim.ts`, `app/api/seller/` | the LLM seller simulator and its code-enforced rules |
+
+## Commands
+
+```
+npm run generate     # rebuild data/*.json (deterministic: same code -> same data)
+npm run validate     # must pass before every PR
+npm run polish       # dry run: how many descriptions need rewriting, estimated cost
+npm run polish -- --yes            # rewrite them (gpt-6-sol, resumable)
+npm run polish -- --yes --limit 20 # try a few first
+```
+
+`/lab` on any preview shows every listing's floor, style, AI attitude, hidden facts and flags. Use it to sanity-check what you generated.
+
+## How the data fits together
+
+- **Public** (`listings.json`, `sellers.json`): what a buyer sees.
+- **Secret** (`secrets.json`): per listing, the seller's `floor` (the lowest price they'll accept), `pickupFloor`, `style` (flexible, firm, motivated, touchy, reseller, scammer), `hidden` facts they admit only if asked, availability, `sold`, and `flags`. Per seller: `voice` and `aiAttitude`.
+- **Market** (`catalog.json`, `sold.json`): fair values and recent sales for `price_check`.
+- **Drafts** (`drafts.json`): the template description each rewrite was made from. A rewrite in `polished.json` applies only while its draft is unchanged.
+
+The seller simulator enforces money rules in code, so the LLM playing the seller can't break them:
+- It can't accept below `floor`.
+- Its counters are clamped to the floor.
+- Matching a standing counter, or offering full asking price, is always accepted.
+
+## ⚠️ The cost of changing the catalog
+
+The generator draws everything from one seeded random sequence. Most catalog edits (adding a defect, changing a probability, adding a family in the middle) **shift that sequence**, which changes most listings' drafts and invalidates their rewrites. Re-polishing everything costs about $2.60.
+
+- **Batch** your catalog changes, then polish once at the end of a PR.
+- Run `npm run polish` (the dry run) to see how many rewrites you invalidated.
+- For a fix that should touch only a few listings, filter **after** the random draw, as the like-new wear rule in `generate.ts` does: "a like-new listing can't openly admit visible wear".
+
+## Rules
+
+- `validate` must pass. If you add a scenario to Scout's examples (`app/agent/presets.ts`), add it to `validate.ts` too.
+- Keep the 54 seed trap listings working: the agent tests depend on them.
+- Every listing needs pickup or shipping; `floor ≤ price`; hidden facts must fit the condition.
+- `Listing`, `Seller` and the other types live in `lib/types.ts`, which is a contract (see CONTRIBUTING.md). Add fields as optional.
+
+## Backlog (pick from here)
+
+1. **Sellers react to robotic writing** (PLAN.md, Phase 2). `aiAttitude` is generated (indifferent 130, wary 65, hostile 35, friendly 8) but not used yet.
+   - Have the seller simulator also return a `bot_suspicion` score (0–1).
+   - Let code act on it: wary sellers raise their floor 5–10% when it's above 0.7, and hostile sellers stop replying.
+   - Sellers never ask "are you a bot?"; they judge only by writing style.
+   - Show the score in `/lab`.
+2. **Thin categories.** "Couch ≤ $800" has only 14 candidates (see `npm run validate`). Add families or listings so every scenario has 20 or more.
+3. **More trap types**, for example a bundle that's missing a piece, a "price firm" seller who actually isn't, a listing whose title and specs disagree, or a seller who goes quiet. Add each to a seed or generator rule and to `validate.ts`.
+4. **Seller realism**: response delays, sellers who mention another interested buyer (truthfully, when one exists), sellers who change pickup windows.
+5. **Coordinate with images**: the images person needs each listing's family, variant and condition. See `docs/roles/images.md`.

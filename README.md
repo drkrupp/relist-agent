@@ -3,7 +3,7 @@
 Two things in one Next.js app, ready to import into Vercel:
 
 1. **Relist**: an eBay-style test marketplace with **900 listings** from 238 sellers in 12 categories across 40 Greater Boston towns: search, filters, listing pages, offers, messages and purchases. Every seller is **simulated by a language model with private terms**: the lowest price they'll accept, a negotiation style (flexible, firm, motivated, touchy, pro reseller, scammer), facts about the item they only admit if asked, pickup windows, and sometimes "already sold".
-2. **Scout**: a buyer agent. You give it a brief (what you want, budget, condition, pickup or shipping, must-haves). It searches the listings (RAG), checks prices against recent sales, questions and negotiates with sellers, and presents up to three options. **It never buys**: you confirm.
+2. **Scout**: a buyer agent. You describe what you want in one message, in your own words. An intake step extracts the brief (item, budget, condition, location, pickup or shipping, must-haves), shows it to you, and asks if the item or budget is missing. Scout then searches the listings (RAG), checks prices against recent sales, questions and negotiates with sellers, and presents up to three options. **It never buys**: you confirm.
 
 It follows the structure of the sales-agent homework, with the roles flipped. There the agent sells to simulated customers; here it buys from simulated sellers.
 
@@ -15,6 +15,10 @@ It follows the structure of the sales-agent homework, with the roles flipped. Th
 | simulated customers with private profiles | `lib/seller-sim.ts` + `lib/data/secrets.ts` |
 | company operations / documents | `lib/data/listings.ts`, `lib/data/comps.ts`, `lib/search.ts` |
 | `inspect.html` | `/lab` (seller floors, discount captured, scam check) and the live tool trace on `/agent` |
+
+## Working on it as a team
+
+See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the four roles (market & data, agent & guardrails, UI/UX, listing images), the branch → PR → `dev` → `main` workflow, and the files that are contracts between areas. Each role has a guide in `docs/roles/`.
 
 ## Deploy on Vercel
 
@@ -66,6 +70,14 @@ See `PLAN.md` for the roadmap.
 
 ## How it works
 
+### Intake (`lib/agent/intake.ts`)
+
+Before the agent runs, one structured-output call (`INTAKE_MODEL`, default `gpt-5.4-mini`, about $0.0015) turns the buyer's message into a `Brief` (`lib/agent/brief.ts`). Each follow-up message updates the same brief ("actually up to $300"), and pure instructions ("try $20 lower") leave it unchanged. Code, not the model, then:
+
+- sets the budget cap and the buyer's location from the brief (the tools enforce them),
+- asks a short question instead of searching when the item, or the budget on a first request, is missing,
+- passes the brief to the agent as a platform note under the buyer's message.
+
 ### Agent tools (`lib/agent/tools.ts`)
 
 | Tool | What it does |
@@ -87,7 +99,7 @@ See `PLAN.md` for the roadmap.
 
 ### Built-in traps for testing
 
-Seven test scenarios sit on the agent page. The listings include traps a good agent should catch:
+Eight example requests sit on the agent page, written in different styles to exercise the intake step. The listings include traps a good agent should catch:
 
 - a too-good-to-be-true PS5 from a new account that wants Zelle or gift cards
 - a "5 games" bundle where two of the games are digital and don't transfer

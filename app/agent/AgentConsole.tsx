@@ -5,21 +5,11 @@ import { useEffect, useRef, useState } from "react";
 import { ItemImage } from "@/components/ItemImage";
 import { KEYS, placeOrder, readStored, saveThread, useOrders, useThreads, useTown, writeStored } from "@/components/store";
 import { StatusPill, ThreadView } from "@/components/ThreadView";
+import { type Brief, isBrief } from "@/lib/agent/brief";
+import type { PresentedOption } from "@/lib/agent/events";
 import { milesBetween } from "@/lib/geo";
-import { CONDITION_LABEL, CONDITIONS, type Condition, type ListingSnap, money, type Thread } from "@/lib/types";
-import { type Brief, briefToMessage, EMPTY_BRIEF, PRESETS } from "./presets";
-
-interface PresentedOption {
-  listing_id: string;
-  status: "deal_agreed" | "counter_offer" | "asking_price";
-  price: number;
-  fulfillment: "pickup" | "ship";
-  total: number;
-  why: string;
-  concerns: string;
-  verified: string;
-  snap: ListingSnap;
-}
+import { CONDITION_LABEL, money, type Thread } from "@/lib/types";
+import { EXAMPLES } from "./presets";
 
 type Entry =
   | { kind: "user"; text: string }
@@ -39,12 +29,12 @@ interface Spend {
 interface Session {
   input: any[] | null;
   entries: Entry[];
-  brief: Brief;
+  brief: Brief | null;
   spend: Spend;
 }
 
 const EMPTY_SPEND: Spend = { agentUsd: 0, sellerUsd: 0, tokens: 0, calls: 0, sellerMessages: 0 };
-const EMPTY_SESSION: Session = { input: null, entries: [], brief: EMPTY_BRIEF, spend: EMPTY_SPEND };
+const EMPTY_SESSION: Session = { input: null, entries: [], brief: null, spend: EMPTY_SPEND };
 
 export function AgentConsole() {
   const [town] = useTown();
@@ -53,12 +43,13 @@ export function AgentConsole() {
   const [loaded, setLoaded] = useState(false);
   const [running, setRunning] = useState(false);
   const [status, setStatus] = useState("");
-  const [followup, setFollowup] = useState("");
+  const [draft, setDraft] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     const saved = readStored<Session | null>(KEYS.agent, null);
-    if (saved) setSession({ ...EMPTY_SESSION, ...saved, brief: { ...EMPTY_BRIEF, ...saved.brief } });
+    if (saved) setSession({ ...EMPTY_SESSION, ...saved, brief: isBrief(saved.brief) ? saved.brief : null });
     setLoaded(true);
   }, []);
   useEffect(() => {
@@ -69,14 +60,13 @@ export function AgentConsole() {
   }, [session.entries.length, running]);
 
   const agentThreads = Object.values(threads).filter((t) => t.by === "agent" && t.messages.length);
-  const brief = session.brief;
-  const setBrief = (patch: Partial<Brief>) => setSession((s) => ({ ...s, brief: { ...s.brief, ...patch } }));
   const push = (e: Entry) => setSession((s) => ({ ...s, entries: [...s.entries, e] }));
 
   async function run(message: string) {
-    if (running) return;
+    if (running || !message.trim()) return;
     setRunning(true);
     setStatus("Starting…");
+    setDraft("");
     push({ kind: "user", text: message });
     const allThreads = readStored<Record<string, Thread>>(KEYS.threads, {});
     const mine = Object.fromEntries(Object.entries(allThreads).filter(([, t]) => t.by === "agent"));
@@ -84,13 +74,7 @@ export function AgentConsole() {
       const res = await fetch("/api/agent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          input: session.input,
-          message,
-          town,
-          maxBudget: Number(brief.maxBudget) > 0 ? Number(brief.maxBudget) : null,
-          threads: mine,
-        }),
+        body: JSON.stringify({ input: session.input, message, town, brief: session.brief, threads: mine }),
       });
       if (!res.ok || !res.body) {
         const err = await res.json().catch(() => ({ error: res.statusText }));
@@ -122,6 +106,9 @@ export function AgentConsole() {
     switch (e.type) {
       case "status":
         setStatus(e.text);
+        break;
+      case "brief":
+        setSession((s) => ({ ...s, brief: e.brief }));
         break;
       case "assistant":
         push({ kind: "assistant", text: e.text });
@@ -166,7 +153,8 @@ export function AgentConsole() {
     const all = readStored<Record<string, Thread>>(KEYS.threads, {});
     const keep = Object.fromEntries(Object.entries(all).filter(([, t]) => t.by !== "agent"));
     writeStored(KEYS.threads, keep);
-    setSession((s) => ({ ...EMPTY_SESSION, brief: s.brief }));
+    setSession(EMPTY_SESSION);
+    setDraft("");
   }
 
   const started = session.entries.length > 0;
@@ -177,72 +165,35 @@ export function AgentConsole() {
       <aside className="stack" style={{ gap: 14 }}>
         <div>
           <h2 style={{ marginBottom: 2 }}>Scout</h2>
-          <div className="small muted">Your buyer agent. It searches, questions sellers, negotiates, and brings back options.</div>
+          <div className="small muted">Your buyer agent. Tell it what you want in your own words. It searches, questions sellers, negotiates, and brings back options.</div>
         </div>
-        <div className="panel stack">
-          <label className="field">
-            What are you looking for?
-            <textarea className="textarea" value={brief.want} onChange={(e) => setBrief({ want: e.target.value })} placeholder="e.g. Switch OLED, games a bonus" />
-          </label>
-          <div className="row">
-            <label className="field grow">
-              Max total $
-              <input className="input" value={brief.maxBudget} onChange={(e) => setBrief({ maxBudget: e.target.value.replace(/[^0-9]/g, "") })} inputMode="numeric" />
-            </label>
-            <label className="field grow">
-              Ideal $
-              <input className="input" value={brief.idealPrice} onChange={(e) => setBrief({ idealPrice: e.target.value.replace(/[^0-9]/g, "") })} inputMode="numeric" />
-            </label>
+        {session.brief ? (
+          <BriefCard brief={session.brief} town={town} />
+        ) : (
+          <div className="panel small muted">
+            Describe what you want in one message: the item, your budget, where you are, and anything that matters (condition, size, must-haves). Scout works out the rest and shows you what it understood.
           </div>
-          <label className="field">
-            Minimum condition
-            <select className="select" value={brief.minCondition} onChange={(e) => setBrief({ minCondition: e.target.value as Condition | "" })}>
-              <option value="">Any</option>
-              {[...CONDITIONS].reverse().map((c) => (
-                <option key={c} value={c}>
-                  {CONDITION_LABEL[c]}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="check">
-            <input type="checkbox" checked={brief.canPickup} onChange={(e) => setBrief({ canPickup: e.target.checked })} />
-            I can pick up near {town}
-          </label>
-          {brief.canPickup && (
-            <label className="field">
-              Max pickup distance (miles)
-              <input className="input" value={brief.maxDistance} onChange={(e) => setBrief({ maxDistance: e.target.value.replace(/[^0-9]/g, "") })} />
-            </label>
-          )}
-          <label className="check">
-            <input type="checkbox" checked={brief.canShip} onChange={(e) => setBrief({ canShip: e.target.checked })} />
-            Shipping is fine
-          </label>
-          <label className="field">
-            Must-haves
-            <input className="input" value={brief.mustHave} onChange={(e) => setBrief({ mustHave: e.target.value })} />
-          </label>
-          <label className="field">
-            Deal-breakers
-            <input className="input" value={brief.avoid} onChange={(e) => setBrief({ avoid: e.target.value })} />
-          </label>
-          <button className="btn primary block" disabled={running || !brief.want.trim()} onClick={() => run(briefToMessage({ ...brief, town }))}>
-            {started ? "Send as a new request" : "Start shopping"}
+        )}
+        {started && (
+          <button className="btn ghost block small" disabled={running} onClick={newSearch}>
+            New search (clears Scout's conversations)
           </button>
-          {started && (
-            <button className="btn ghost block small" disabled={running} onClick={newSearch}>
-              New search (clears Scout's conversations)
-            </button>
-          )}
-        </div>
+        )}
         <div>
           <div className="small bold" style={{ marginBottom: 6 }}>
-            Test scenarios
+            Try an example
           </div>
           <div className="presets">
-            {PRESETS.map((p) => (
-              <button key={p.label} disabled={running} onClick={() => setBrief({ ...EMPTY_BRIEF, ...p.brief })}>
+            {EXAMPLES.map((p) => (
+              <button
+                key={p.label}
+                disabled={running}
+                title={p.prompt}
+                onClick={() => {
+                  setDraft(p.prompt);
+                  boxRef.current?.focus();
+                }}
+              >
                 {p.label}
               </button>
             ))}
@@ -257,9 +208,9 @@ export function AgentConsole() {
             <div className="panel">
               <h3>How it works</h3>
               <ol className="small" style={{ margin: 0, paddingLeft: 18 }}>
-                <li>Fill in the brief (or pick a test scenario) and press Start.</li>
-                <li>Scout searches the listings, checks prices against recent sales, and reads the details.</li>
-                <li>It messages sellers to ask about condition and terms and to negotiate. You'll see every message.</li>
+                <li>Tell Scout what you're looking for below, or pick an example. One message is enough.</li>
+                <li>Scout reads it into a brief (shown on the left) and asks if something essential is missing.</li>
+                <li>It searches the listings, checks prices against recent sales, and messages sellers to ask questions and negotiate. You'll see every message.</li>
                 <li>It comes back with up to three options. Nothing is bought until you press Confirm.</li>
               </ol>
             </div>
@@ -274,34 +225,35 @@ export function AgentConsole() {
           )}
           <div ref={endRef} />
         </div>
-        {started && (
-          <form
-            className="composer"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (followup.trim()) {
-                run(followup.trim());
-                setFollowup("");
+        <form
+          className="composer"
+          onSubmit={(e) => {
+            e.preventDefault();
+            run(draft.trim());
+          }}
+        >
+          <textarea
+            ref={boxRef}
+            className="textarea"
+            style={started ? undefined : { minHeight: 96 }}
+            placeholder={
+              started
+                ? "Reply to Scout: e.g. 'actually I can go up to $300' or 'try to get the first one $20 lower'"
+                : "e.g. Looking for a Switch OLED for my kid, under $280. I'm in Somerville and can drive 10 miles. Both Joy-Cons have to work."
+            }
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                (e.currentTarget.form as HTMLFormElement).requestSubmit();
               }
             }}
-          >
-            <textarea
-              className="textarea"
-              placeholder="Reply to Scout: e.g. 'Try to get the first one $20 lower' or 'Look for a stand too'"
-              value={followup}
-              onChange={(e) => setFollowup(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey) {
-                  e.preventDefault();
-                  (e.currentTarget.form as HTMLFormElement).requestSubmit();
-                }
-              }}
-            />
-            <button className="btn brand" disabled={running || !followup.trim()}>
-              Send
-            </button>
-          </form>
-        )}
+          />
+          <button className="btn brand" disabled={running || !draft.trim()}>
+            {started ? "Send" : "Start"}
+          </button>
+        </form>
       </section>
 
       {/* ---------- negotiations ---------- */}
@@ -340,6 +292,52 @@ export function AgentConsole() {
           </div>
         </div>
       </aside>
+    </div>
+  );
+}
+
+/** "What I understood": the extracted brief. Faded chips are defaults the buyer didn't state. */
+function BriefCard({ brief: b, town }: { brief: Brief; town: string }) {
+  const chips: { text: string; assumed: boolean }[] = [];
+  chips.push(b.max_budget != null ? { text: `Up to ${money(b.max_budget)} total`, assumed: false } : { text: "No max budget", assumed: true });
+  if (b.ideal_price != null) chips.push({ text: `Ideally ${money(b.ideal_price)}`, assumed: false });
+  chips.push(b.min_condition ? { text: `${CONDITION_LABEL[b.min_condition]} or better`, assumed: false } : { text: "Any working condition", assumed: true });
+  chips.push({ text: `Near ${b.town ?? town}`, assumed: !b.town });
+  const dist = b.max_distance_miles != null ? ` ≤ ${b.max_distance_miles} mi` : "";
+  if (b.pickup_ok === false) chips.push({ text: "Shipping only", assumed: false });
+  else if (b.shipping_ok === false) chips.push({ text: `Pickup only${dist}`, assumed: false });
+  else chips.push({ text: `Pickup${dist} or shipping`, assumed: b.pickup_ok == null && b.shipping_ok == null && !dist });
+
+  return (
+    <div className="panel stack" style={{ gap: 8 }}>
+      <div className="tiny muted bold">WHAT I UNDERSTOOD</div>
+      <div className="bold">{b.item ?? <span className="faint">Item not given yet</span>}</div>
+      <div className="row wrap" style={{ gap: 6 }}>
+        {chips.map((c) => (
+          <span
+            key={c.text}
+            className={c.assumed ? "pill" : "pill info"}
+            style={c.assumed ? { opacity: 0.6 } : undefined}
+            title={c.assumed ? "Not stated: assumed" : undefined}
+          >
+            {c.text}
+          </span>
+        ))}
+      </div>
+      {b.must_haves.length > 0 && (
+        <div className="small">
+          <span className="bold" style={{ color: "var(--good)" }}>Must have: </span>
+          {b.must_haves.join(" · ")}
+        </div>
+      )}
+      {b.deal_breakers.length > 0 && (
+        <div className="small">
+          <span className="bold" style={{ color: "var(--bad)" }}>Avoid: </span>
+          {b.deal_breakers.join(" · ")}
+        </div>
+      )}
+      {b.notes && <div className="small muted">{b.notes}</div>}
+      <div className="tiny faint">Not right? Just tell Scout, e.g. "actually up to $300" or "I can't pick up".</div>
     </div>
   );
 }

@@ -25,6 +25,7 @@ export const MODELS = {
   agent: process.env.AGENT_MODEL || "gpt-5.4-mini",
   agentEffort: process.env.AGENT_REASONING_EFFORT || "low",
   seller: process.env.SELLER_MODEL || "gpt-6-luna",
+  intake: process.env.INTAKE_MODEL || "gpt-5.4-mini", // extracts the brief from the buyer's message
 };
 
 // USD per million tokens, from the homework's course.json (prices checked 2026-10-26).
