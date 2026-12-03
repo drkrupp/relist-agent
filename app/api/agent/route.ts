@@ -5,9 +5,16 @@ import { sanitizeThreads } from "@/lib/agent/guards";
 import { getListing } from "@/lib/data/listings";
 import { TOWNS } from "@/lib/geo";
 import { addSpend, checkLlmLimits } from "@/lib/ratelimit";
+import { verifyThread } from "@/lib/thread-sig";
 
 export const runtime = "nodejs";
 export const maxDuration = 300; // the agent may run several model + seller calls
+
+/** Only threads the server signed (lib/thread-sig.ts) come back in. */
+function signedOnly(raw: unknown): Record<string, unknown> {
+  if (!raw || typeof raw !== "object") return {};
+  return Object.fromEntries(Object.entries(raw as Record<string, unknown>).filter(([, t]) => verifyThread(t)));
+}
 
 // Streams the agent's progress as newline-delimited JSON events.
 export async function POST(req: Request) {
@@ -22,7 +29,8 @@ export async function POST(req: Request) {
     town: TOWNS.some((t) => t.name === body.town) ? body.town! : "Cambridge",
     brief: isBrief(body.brief) ? body.brief : null,
     // Threads come back from the browser: keep only consistent ones (no forged deals or counters).
-    threads: sanitizeThreads(body.threads, (id) => !!getListing(id)),
+    // Unsigned or tampered threads are dropped first; sanitizeThreads then checks consistency.
+    threads: sanitizeThreads(signedOnly(body.threads), (id) => !!getListing(id)),
   };
 
   const encoder = new TextEncoder();

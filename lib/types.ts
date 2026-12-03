@@ -139,6 +139,7 @@ export interface Thread {
   status: ThreadStatus;
   counter?: Offer | null; // seller's standing counter-offer
   deal?: Deal | null;
+  sig?: string; // server signature (lib/thread-sig.ts); a thread without a valid one is not accepted back
 }
 
 export interface Order {

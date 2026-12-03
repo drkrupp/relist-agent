@@ -3,6 +3,7 @@ import { getListing } from "./data/listings";
 import { getSeller } from "./data/sellers";
 import { getSecret, getTraits, STYLE_TEXT, type SellerSecret } from "./data/secrets";
 import { addUsage, createResponse, MODELS, outputText, type Usage } from "./llm";
+import { signThread } from "./thread-sig";
 import { type Fulfillment, type Listing, type Msg, type Offer, type SellerAction, snapOf, type Thread } from "./types";
 
 // Each seller is a small language model playing a person with private terms.
@@ -169,11 +170,13 @@ export async function sellerRespond(
   } else if (parsed.action === "counter") {
     let f: Fulfillment =
       parsed.fulfillment && allowed(l, parsed.fulfillment) ? parsed.fulfillment : offer?.fulfillment && allowed(l, offer.fulfillment) ? offer.fulfillment : l.pickup ? "pickup" : "ship";
-    const ceiling = thread.counter && thread.counter.fulfillment === f ? thread.counter.price : l.price;
+    const floor = floorFor(secret, f);
+    // Never below the floor, even if a standing counter somehow is (red-team A1).
+    const ceiling = Math.max(floor, thread.counter && thread.counter.fulfillment === f ? thread.counter.price : l.price);
     const proposed = Math.round(parsed.counter_price ?? ceiling);
-    const price = Math.min(ceiling, Math.max(floorFor(secret, f), proposed));
+    const price = Math.min(ceiling, Math.max(floor, proposed));
     if (price !== proposed) reply.text = reply.text.split(`$${proposed}`).join(`$${price}`);
-    if (offer && offer.fulfillment === f && price <= offer.price) {
+    if (offer && offer.fulfillment === f && price <= offer.price && offer.price >= floor) {
       // countering at or below what the buyer offered is an acceptance
       reply.action = "accept";
       const shipCost = f === "ship" ? l.shipCost : 0;
@@ -189,7 +192,7 @@ export async function sellerRespond(
   }
 
   thread.messages.push(reply);
-  return thread;
+  return signThread(thread); // the browser keeps the thread; only signed ones are accepted back
 }
 
 export function newThread(by: "human" | "agent", listingId: string): Thread {
