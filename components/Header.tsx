@@ -62,6 +62,7 @@ export function Header() {
             <Link href="/messages">Messages{open ? ` (${open})` : ""}</Link>
             <Link href="/messages?tab=orders">Purchases{orders.length ? ` (${orders.length})` : ""}</Link>
             <Link href="/lab">Seller lab</Link>
+            <Link href="/credits">Photo credits</Link>
           </div>
         </div>
       </div>

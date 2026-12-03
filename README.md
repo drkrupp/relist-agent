@@ -59,8 +59,17 @@ The listings are generated, not hand-written. Everything lives in `scripts/gen/`
 | `npm run generate` | Rebuild `data/*.json`. |
 | `npm run validate` | Check invariants and how well each test scenario is covered. |
 | `npm run polish` | Rewrite the descriptions in each seller's voice with GPT through Parley (default `gpt-6-sol`, about $2.60 for all of them; `--model gpt-5.4-mini` is cheaper but stiffer). Run it without flags for a dry run and cost estimate, then `-- --yes` to start. It uses `PARLEY_API_KEY` from `.env.local` and is safe to interrupt and re-run. Run `npm run generate` again afterwards. |
+| `npm run images` | Fetch a freely licensed stock photo for each of the 114 product families into `public/products/`. Free, no API key, no tokens. Dry run by default; `-- --yes` to download, `-- --contact-sheet` to review every pick. Run `npm run generate` again afterwards. |
 
 Only server code imports the data (`import "server-only"`), so sellers' floors and hidden facts never reach the browser. `/lab` shows them for testing.
+
+### Listing photos
+
+`npm run images` gives each product family a real photo from **Wikimedia Commons** or **Openverse**, restricted to CC0, public domain, CC BY and CC BY-SA. They are committed to `public/products/` and served as static files, so there is no database, no image CDN and no per-request cost. `data/images.json` records the photographer and licence for each one, and `/credits` lists them all; `npm run generate` bakes the chosen path onto each listing.
+
+The photos are **stock photos of the product, never of the item being sold** — there is no photo of the Aeron with the torn mesh. Every one is labelled as such in the UI. That is deliberate: the real condition of an item lives only in its description, its specs and what the seller admits when asked, which is what the agent is being tested on. An unlabelled pristine photo would be a trap nobody designed.
+
+Where the search finds nothing good enough, the family keeps the lettered tile. Fix a bad pick in `scripts/gen/image-overrides.ts` and re-run with `--refresh`.
 
 See `PLAN.md` for the roadmap.
 

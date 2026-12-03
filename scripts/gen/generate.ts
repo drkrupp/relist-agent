@@ -6,7 +6,7 @@
 // Seed listings (seed-*.ts) are hand-written traps and are included verbatim.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import type { AiAttitude, MarketFamily, SecretsFile, SellerSecret, SellerTraits, SoldRecord, Style } from "../../lib/data/gen-types";
+import type { AiAttitude, ImagesFile, MarketFamily, SecretsFile, SellerSecret, SellerTraits, SoldRecord, Style } from "../../lib/data/gen-types";
 import { TOWNS } from "../../lib/geo";
 import type { Condition, Listing, Seller } from "../../lib/types";
 import { CATALOG } from "./catalog";
@@ -595,6 +595,20 @@ function main() {
     }
   }
 
+  // Product photos (input: npm run images). Each family has up to three stock
+  // photos; pick one per listing by a hash of its id, so the ~8 listings in a
+  // family don't all show the same frame and the choice stays reproducible.
+  const imagesPath = `${OUT}/images.json`;
+  const images: ImagesFile = existsSync(imagesPath) ? JSON.parse(readFileSync(imagesPath, "utf8")) : {};
+  let withPhoto = 0;
+  for (const l of listings) {
+    const set = images[l.family];
+    if (!set?.length) continue;
+    const h = parseInt(hashText(l.id), 36);
+    l.image = set[h % set.length].file;
+    withPhoto++;
+  }
+
   mkdirSync(OUT, { recursive: true });
   const write = (name: string, v: unknown) => writeFileSync(`${OUT}/${name}`, JSON.stringify(v, null, 0) + "\n");
   write("listings.json", listings);
@@ -609,6 +623,7 @@ function main() {
   console.log(`${listings.length} listings (${SEED_LISTINGS.length} seeds), ${outSellers.length} sellers, ${families.length} families, ${sold.length} sold comps`);
   console.log("by category:", byCat);
   console.log(`polished descriptions applied: ${polished}/${Object.keys(drafts).length}`);
+  console.log(`stock photos applied: ${withPhoto}/${listings.length} listings, ${Object.values(images).filter((v) => v.length).length}/${families.length} families`);
   console.log("scams:", Object.values(secrets.listings).filter((s) => s.style === "scammer").length, " sold:", Object.values(secrets.listings).filter((s) => s.sold).length);
 }
 
