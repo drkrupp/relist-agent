@@ -15,10 +15,6 @@ export default function Home() {
         <div>
           <div className="eyebrow">Scout buyer agent</div>
           <h1>Let Scout do the haggling.</h1>
-          <p>
-            Tell the agent what you want, your budget, and whether you can pick up. It searches every listing, asks sellers the
-            questions that matter, negotiates, and comes back with options you can confirm in one click.
-          </p>
         </div>
         <Link href="/agent" className="btn primary">
           Start with Scout
