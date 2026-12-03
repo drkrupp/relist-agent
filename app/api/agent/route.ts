@@ -1,6 +1,8 @@
 import { isBrief } from "@/lib/agent/brief";
 import { runAgent, type AgentRequest } from "@/lib/agent/loop";
 import type { AgentEvent } from "@/lib/agent/events";
+import { sanitizeThreads } from "@/lib/agent/guards";
+import { getListing } from "@/lib/data/listings";
 import { TOWNS } from "@/lib/geo";
 import { addSpend, checkLlmLimits } from "@/lib/ratelimit";
 
@@ -19,7 +21,8 @@ export async function POST(req: Request) {
     message,
     town: TOWNS.some((t) => t.name === body.town) ? body.town! : "Cambridge",
     brief: isBrief(body.brief) ? body.brief : null,
-    threads: body.threads && typeof body.threads === "object" ? body.threads : {},
+    // Threads come back from the browser: keep only consistent ones (no forged deals or counters).
+    threads: sanitizeThreads(body.threads, (id) => !!getListing(id)),
   };
 
   const encoder = new TextEncoder();
