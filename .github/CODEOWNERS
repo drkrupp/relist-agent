@@ -1,0 +1,34 @@
+# Auto-requests a review from an area's owner on any PR that touches it.
+# Replace each placeholder with a real GitHub username (keep the @), then
+# uncomment the lines. Later lines win when several patterns match.
+# See CONTRIBUTING.md for the roles.
+
+# * @drkrupp
+
+# Market & data
+# /scripts/gen/        @DATA_OWNER
+# /data/               @DATA_OWNER
+# /lib/data/           @DATA_OWNER
+# /lib/seller-sim.ts   @DATA_OWNER
+# /app/api/seller/     @DATA_OWNER
+
+# Agent & guardrails
+# /lib/agent/          @AGENT_OWNER
+# /lib/search.ts       @AGENT_OWNER
+# /lib/llm.ts          @AGENT_OWNER
+# /app/api/agent/      @AGENT_OWNER
+
+# UI/UX
+# /app/                @UI_OWNER
+# /components/         @UI_OWNER
+# /app/api/            @AGENT_OWNER @DATA_OWNER
+
+# Listing images
+# /scripts/images/          @IMAGES_OWNER
+# /public/listing-images/   @IMAGES_OWNER
+# /data/images.json         @IMAGES_OWNER
+
+# Contracts: changes need both sides
+# /lib/types.ts             @DATA_OWNER @AGENT_OWNER @UI_OWNER
+# /lib/agent/brief.ts       @AGENT_OWNER @UI_OWNER
+# /lib/agent/events.ts      @AGENT_OWNER @UI_OWNER

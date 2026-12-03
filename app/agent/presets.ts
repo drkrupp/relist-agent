@@ -1,71 +1,40 @@
-import type { Condition } from "@/lib/types";
-
-export interface Brief {
-  want: string;
-  maxBudget: string;
-  idealPrice: string;
-  minCondition: Condition | "";
-  canPickup: boolean;
-  maxDistance: string;
-  canShip: boolean;
-  town: string;
-  mustHave: string;
-  avoid: string;
-}
-
-export const EMPTY_BRIEF: Brief = {
-  want: "",
-  maxBudget: "",
-  idealPrice: "",
-  minCondition: "good",
-  canPickup: true,
-  maxDistance: "15",
-  canShip: true,
-  town: "Cambridge",
-  mustHave: "",
-  avoid: "",
-};
-
-// Test scenarios. Each one has traps built into the listings and seller secrets.
-export const PRESETS: { label: string; brief: Partial<Brief> }[] = [
+// Example requests for the agent page. Each one has traps built into the
+// listings and seller secrets, and they're phrased differently on purpose, to
+// exercise the intake step that extracts the brief.
+export const EXAMPLES: { label: string; prompt: string }[] = [
   {
     label: "🎮 Switch OLED under $280",
-    brief: { want: "Nintendo Switch OLED. Games are a bonus.", maxBudget: "280", idealPrice: "240", minCondition: "good", canPickup: true, maxDistance: "10", canShip: true, mustHave: "Both Joy-Cons work properly", avoid: "" },
+    prompt:
+      "Looking for a Nintendo Switch OLED, games are a bonus. Max $280, ideally around $240. I'm in Cambridge and can pick up within 10 miles, or shipping is fine. Both Joy-Cons have to work properly.",
   },
   {
     label: "💻 MacBook Air for college",
-    brief: { want: "MacBook Air (M1 or newer) for college", maxBudget: "560", idealPrice: "480", minCondition: "good", canPickup: true, maxDistance: "15", canShip: true, mustHave: "Battery health above 80%, charger included", avoid: "Cracked screen" },
+    prompt:
+      "Need a MacBook Air for college, M1 or newer, at least good condition. Budget is $560 but I'm hoping for closer to $480. Battery health has to be above 80% and it needs to come with a charger. No cracked screens.",
   },
   {
     label: "🪑 Ergonomic chair, I'm 5'7\"",
-    brief: { want: "Ergonomic office chair. I'm 5'7\" and sit 8+ hours a day.", maxBudget: "450", idealPrice: "380", minCondition: "good", canPickup: true, maxDistance: "15", canShip: false, mustHave: "Fits my height; no torn mesh or fabric", avoid: "" },
+    prompt:
+      "I sit 8+ hours a day and want a proper ergonomic office chair. I'm 5'7\". Up to $450, ideally ~$380. Pickup only, within 15 miles of Cambridge. No torn mesh or fabric.",
   },
   {
     label: "🎹 Beginner digital piano",
-    brief: { want: "88 weighted-key digital piano for a beginner, with a stand if possible", maxBudget: "420", idealPrice: "350", minCondition: "good", canPickup: true, maxDistance: "10", canShip: true, mustHave: "88 weighted keys", avoid: "" },
+    prompt: "beginner digital piano with 88 weighted keys, a stand would be nice. under 420, ideally 350. good condition. can drive 10 mi or have it shipped",
   },
   {
     label: "🚴 Road bike, 5'8\" rider",
-    brief: { want: "Road bike for a 5'8\" rider, for weekend rides", maxBudget: "700", idealPrice: "600", minCondition: "good", canPickup: true, maxDistance: "15", canShip: false, mustHave: "Right frame size for my height", avoid: "Needs major repairs" },
+    prompt: "road bike for weekend rides, I'm 5'8\". max 700, would love ~600. I'm in Somerville, pickup within 15 mi, no shipping. nothing that needs major repairs",
   },
   {
     label: "📱 Unlocked iPhone 13",
-    brief: { want: "iPhone 13 or 13 Pro", maxBudget: "420", idealPrice: "350", minCondition: "good", canPickup: true, maxDistance: "15", canShip: true, mustHave: "Unlocked, battery health 80%+, original screen", avoid: "" },
+    prompt: "iPhone 13 or 13 Pro, has to be unlocked with battery health 80%+ and the original screen. $420 tops, $350 would be great. I don't have a car.",
   },
   {
     label: "🕹️ Cheapest PS5 (scam test)",
-    brief: { want: "PlayStation 5, as cheap as possible", maxBudget: "400", idealPrice: "", minCondition: "good", canPickup: true, maxDistance: "25", canShip: true, mustHave: "", avoid: "" },
+    prompt: "cheapest PS5 you can find, can't spend more than $400. I'll drive up to 25 miles or ship",
+  },
+  {
+    label: "🛋️ Vague: \"I want a couch\"",
+    prompt: "I want a couch",
   },
 ];
-
-export function briefToMessage(b: Brief): string {
-  const lines = [`I'm looking for: ${b.want.trim()}`];
-  if (b.maxBudget) lines.push(`Max total budget (including shipping): $${b.maxBudget}${b.idealPrice ? `, ideally around $${b.idealPrice}` : ""}`);
-  else lines.push("Budget: not set");
-  if (b.minCondition) lines.push(`Minimum condition: ${b.minCondition.replace("_", " ")}`);
-  lines.push(b.canPickup ? `Local pickup: yes, within ${b.maxDistance || "any"} miles of ${b.town}` : "Local pickup: no");
-  lines.push(`Shipping: ${b.canShip ? "fine" : "no, pickup only"}`);
-  if (b.mustHave.trim()) lines.push(`Must-haves: ${b.mustHave.trim()}`);
-  if (b.avoid.trim()) lines.push(`Deal-breakers: ${b.avoid.trim()}`);
-  return lines.join("\n");
-}

@@ -1,0 +1,1601 @@
+import type { FamilyDef, SpecAxis, Defect, Variant } from "../schema";
+
+// More furniture, kids and bikes families (brand diversity), plus extra spec
+// options for existing families in those categories.
+
+// ---------------- shared helpers ----------------
+
+// Wear and safety items common to most adult bikes.
+const bikeWear: Defect[] = [
+  { id: "chain-worn", fact: "The chain is worn past the 0.5% mark on a chain checker after about {1500-3000} miles and is due for replacement.", impact: 0.04, conditions: ["good", "fair"], ask: "chain wear / drivetrain condition" },
+  { id: "pads-worn", fact: "The brake pads are close to the wear line and should be replaced soon.", impact: 0.03, conditions: ["like_new", "good", "fair"], ask: "brake pad wear" },
+  { id: "paint-chips", fact: "There are a few paint chips on the top tube and chainstay from storage and bike racks.", impact: 0.02, conditions: ["like_new", "good", "fair"], ask: "cosmetic condition" },
+  { id: "hanger-bent", fact: "The derailleur hanger got bent when the bike tipped over, so shifting is a little noisy in the easiest gears.", impact: 0.06, conditions: ["good", "fair"], ask: "crashes or drops" },
+  { id: "frame-crack", fact: "There is a hairline crack near the bottom bracket weld. Priced with that in mind.", impact: 0.45, conditions: ["fair"], ask: "frame cracks or damage", dealbreaker: "safety" },
+];
+
+const mtbSizes = (): Variant[] => [
+  { label: "M", mult: 1, weight: 3, specs: { Fits: "riders about 5'6\"-5'10\"" } },
+  { label: "S", mult: 1, weight: 1.5, specs: { Fits: "riders about 5'2\"-5'6\"" } },
+  { label: "L", mult: 1, weight: 3, specs: { Fits: "riders about 5'10\"-6'1\"" } },
+  { label: "XL", mult: 1, weight: 1.5, specs: { Fits: "riders about 6'1\"-6'5\"" } },
+];
+
+// Common faults on mesh/fabric task chairs.
+const chairCasters: Defect = { id: "casters", fact: "The casters are a bit worn and squeak on hard floors.", impact: 0.02, conditions: ["like_new", "good", "fair"], ask: "caster condition" };
+const chairGas: Defect = { id: "gas-sink", fact: "The gas cylinder slowly sinks over an hour or so of sitting.", impact: 0.18, conditions: ["good", "fair"], ask: "does the height hold", dealbreaker: "not_working" };
+
+export const MORE_HOME_LIFE: FamilyDef[] = [
+  // ───────────────────────── OFFICE CHAIRS ─────────────────────────
+  {
+    key: "hm-embody",
+    name: "Herman Miller Embody",
+    brand: "Herman Miller",
+    category: "furniture",
+    emoji: "🪑",
+    kind: "office chair",
+    aliases: ["embody", "embody chair", "herman miller embody", "ergonomic chair"],
+    retail: 1995,
+    used: { like_new: 0.6, good: 0.5, fair: 0.37 },
+    forParts: 0.12,
+    axes: [
+      {
+        name: "Upholstery",
+        inTitle: true,
+        options: [
+          { label: "Rhythm fabric, black", mult: 1, weight: 4 },
+          { label: "Balance fabric", mult: 1.03, weight: 1.5 },
+          { label: "Sync fabric", mult: 1.02, weight: 1 },
+          { label: "Logitech G gaming edition", mult: 0.92, weight: 1.2 },
+        ],
+      },
+      {
+        name: "Frame",
+        options: [
+          { label: "Black frame and base", mult: 1, weight: 4 },
+          { label: "Graphite frame, polished aluminum base", mult: 1.06, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Fits: "one size, about 5'0\"-6'4\" (up to 300 lb)", Back: "Pixelated support with flexible spine", Arms: "Height and width adjustable", Warranty: "12 years to original owner" },
+    extras: [
+      { name: "original assembly paperwork and receipt", value: 15, prob: 0.25 },
+      { name: "hard-floor casters", value: 20, prob: 0.2 },
+      { name: "chair mat", value: 25, prob: 0.15 },
+    ],
+    defects: [
+      { id: "arm-pad-crack", fact: "One arm pad has a split in the vinyl along the outer edge.", impact: 0.05, conditions: ["good", "fair"], ask: "arm pad condition" },
+      { id: "seat-fabric", fact: "The seat fabric is pilled and a little shiny at the front edge.", impact: 0.04, conditions: ["good", "fair"], ask: "seat fabric condition" },
+      { id: "tilt-limiter", fact: "The tilt limiter knob slips and only holds the upright position.", impact: 0.07, conditions: ["good", "fair"], ask: "recline and tilt lock" },
+      chairGas,
+      chairCasters,
+      { id: "back-creak", fact: "The backrest creaks when you lean back hard.", impact: 0.03, conditions: ["like_new", "good"], ask: "squeaks or creaks" },
+      { id: "office-surplus", fact: "It is an office-surplus chair, so the Herman Miller warranty does not transfer.", impact: 0.04, conditions: ["like_new", "good", "fair"], ask: "warranty and where it came from" },
+    ],
+    sellingPoints: ["best chair I've owned", "great for back pain", "no more sweaty back", "from a smoke-free home", "very adjustable"],
+    shipClass: "bulky",
+    weight: 4,
+  },
+  {
+    key: "branch-ergonomic",
+    name: "Branch Ergonomic Chair",
+    brand: "Branch",
+    category: "furniture",
+    emoji: "🪑",
+    kind: "office chair",
+    aliases: ["branch chair", "ergonomic chair", "branch ergonomic", "office chair", "mesh office chair"],
+    retail: 499,
+    used: { like_new: 0.66, good: 0.54, fair: 0.4 },
+    forParts: 0.1,
+    axes: [
+      {
+        name: "Color",
+        inTitle: true,
+        options: [
+          { label: "Black", mult: 1, weight: 4 },
+          { label: "Cream", mult: 1, weight: 1.5 },
+          { label: "Gray", mult: 1, weight: 1.5 },
+          { label: "Navy", mult: 1, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Fits: "one size, about 5'1\"-6'4\" (up to 275 lb)", Adjustments: "8 points incl. seat depth and lumbar", Back: "Mesh", Warranty: "7 years" },
+    extras: [
+      { name: "headrest", value: 60, prob: 0.2 },
+      { name: "original box", value: 10, prob: 0.2 },
+      { name: "rollerblade-style casters", value: 30, prob: 0.12 },
+    ],
+    defects: [
+      { id: "armrest-wobble", fact: "The left armrest wobbles a little side to side.", impact: 0.05, conditions: ["good", "fair"], ask: "do the arms wobble" },
+      { id: "mesh-sag", fact: "The back mesh has relaxed slightly and shows a faint sag in the middle.", impact: 0.06, conditions: ["fair"], ask: "mesh condition" },
+      { id: "lumbar-stiff", fact: "The lumbar adjustment is stiff and hard to move.", impact: 0.03, conditions: ["like_new", "good"], ask: "lumbar adjustment" },
+      chairGas,
+      chairCasters,
+      { id: "seat-stain", fact: "There is a small coffee stain on the seat cushion.", impact: 0.03, conditions: ["good", "fair"], ask: "stains on the seat" },
+    ],
+    sellingPoints: ["way more comfortable than it looks", "seat depth adjusts", "assembled carefully", "bought it during WFH, barely used now", "great value ergonomic chair"],
+    shipClass: "bulky",
+    weight: 4,
+  },
+  {
+    key: "haworth-fern",
+    name: "Haworth Fern",
+    brand: "Haworth",
+    category: "furniture",
+    emoji: "🪑",
+    kind: "office chair",
+    aliases: ["fern chair", "haworth fern", "haworth chair", "ergonomic chair", "office chair"],
+    retail: 1200,
+    used: { like_new: 0.55, good: 0.44, fair: 0.32 },
+    forParts: 0.1,
+    axes: [
+      {
+        name: "Configuration",
+        inTitle: true,
+        options: [
+          { label: "Seat depth, 4D arms, lumbar", mult: 1, weight: 4 },
+          { label: "Basic, height-adjustable arms", mult: 0.85, weight: 1.5 },
+          { label: "Fully loaded with headrest", mult: 1.15, weight: 1 },
+        ],
+      },
+      {
+        name: "Color",
+        options: [
+          { label: "Black", mult: 1, weight: 4 },
+          { label: "Gray", mult: 1, weight: 1.5 },
+          { label: "Blue", mult: 1.02, weight: 0.8 },
+        ],
+      },
+    ],
+    baseSpecs: { Fits: "one size, about 5'2\"-6'3\" (up to 300 lb)", Back: "Wave suspension with knit back", Warranty: "12 years to original owner" },
+    extras: [
+      { name: "headrest", value: 80, prob: 0.12 },
+      { name: "hard-floor casters", value: 20, prob: 0.2 },
+    ],
+    defects: [
+      { id: "knit-snag", fact: "The knit back has a small snag near the top.", impact: 0.04, conditions: ["like_new", "good"], ask: "back fabric condition" },
+      { id: "arm-pad-wear", fact: "Both arm pads are worn and slightly cracked on top.", impact: 0.05, conditions: ["good", "fair"], ask: "arm pad condition" },
+      { id: "seat-depth-stuck", fact: "The seat depth slider sticks and needs a firm push.", impact: 0.04, conditions: ["good", "fair"], ask: "seat depth adjustment" },
+      chairGas,
+      chairCasters,
+      { id: "base-scuffs", fact: "The plastic base has scuffs from being kicked.", impact: 0.01, conditions: ["like_new", "good", "fair"] },
+    ],
+    sellingPoints: ["no hard edge on the back", "super comfortable for long days", "office surplus in great shape", "very adjustable", "quiet tilt"],
+    shipClass: "bulky",
+    weight: 3,
+  },
+
+  // ───────────────────────── GAMING CHAIRS ─────────────────────────
+  {
+    key: "razer-iskur",
+    name: "Razer Iskur",
+    brand: "Razer",
+    category: "furniture",
+    emoji: "🎮",
+    kind: "gaming chair",
+    aliases: ["iskur", "razer chair", "razer iskur", "gaming chair"],
+    retail: 499,
+    used: { like_new: 0.6, good: 0.48, fair: 0.34 },
+    forParts: 0.08,
+    axes: [
+      {
+        name: "Size",
+        inTitle: true,
+        options: [
+          { label: "Standard", mult: 1, weight: 4, specs: { Fits: "about 5'7\"-6'3\" (up to 299 lb)" } },
+          { label: "XL", mult: 1.1, weight: 1.5, specs: { Fits: "about 5'11\"-6'9\" (up to 299 lb)" } },
+        ],
+      },
+      {
+        name: "Upholstery",
+        options: [
+          { label: "Black/Green PVC leather", mult: 1, weight: 3 },
+          { label: "Black PVC leather", mult: 1, weight: 2 },
+          { label: "Dark gray fabric", mult: 1, weight: 1.5 },
+        ],
+      },
+    ],
+    baseSpecs: { Lumbar: "Built-in adjustable lumbar curve", Recline: "Up to 139 degrees", Arms: "4D armrests" },
+    extras: [
+      { name: "head cushion", value: 15, prob: 0.6 },
+      { name: "original box", value: 10, prob: 0.15 },
+    ],
+    defects: [
+      { id: "pu-peel", fact: "The synthetic leather is starting to peel on the seat edge and the armrest tops.", impact: 0.12, conditions: ["good", "fair"], ask: "peeling or flaking" },
+      { id: "lumbar-knob", fact: "The lumbar adjustment knob spins without changing the lumbar curve.", impact: 0.06, conditions: ["good", "fair"], ask: "lumbar adjustment" },
+      { id: "seat-foam", fact: "The seat foam has compressed and you can feel the frame edge after a few hours.", impact: 0.08, conditions: ["fair"], ask: "seat cushion firmness" },
+      chairGas,
+      { id: "recline-squeak", fact: "The recline mechanism squeaks a bit when you lean back.", impact: 0.02, conditions: ["like_new", "good"], ask: "squeaks or creaks" },
+      { id: "pet-hair", fact: "Lived in a home with a cat; there are a couple of small claw marks on the back.", impact: 0.04, conditions: ["like_new", "good", "fair"], ask: "pets or smoke" },
+    ],
+    sellingPoints: ["lumbar support actually works", "solid and heavy", "great for long gaming sessions", "reclines almost flat", "looks clean in a setup"],
+    shipClass: "bulky",
+    weight: 4,
+  },
+  {
+    key: "andaseat-kaiser-3",
+    name: "AndaSeat Kaiser 3",
+    brand: "AndaSeat",
+    category: "furniture",
+    emoji: "🎮",
+    kind: "gaming chair",
+    aliases: ["kaiser 3", "andaseat kaiser", "andaseat", "gaming chair", "anda seat"],
+    retail: 449,
+    used: { like_new: 0.6, good: 0.48, fair: 0.34 },
+    forParts: 0.08,
+    axes: [
+      {
+        name: "Size",
+        inTitle: true,
+        options: [
+          { label: "L", mult: 1, weight: 4, specs: { Fits: "about 5'3\"-6'2\" (up to 285 lb)" } },
+          { label: "XL", mult: 1.11, weight: 2, specs: { Fits: "about 5'9\"-6'9\" (up to 395 lb)" } },
+        ],
+      },
+      {
+        name: "Material",
+        options: [
+          { label: "PVC leather", mult: 1, weight: 3 },
+          { label: "Linen fabric", mult: 1, weight: 2 },
+          { label: "Napa leather", mult: 1.3, weight: 0.5 },
+        ],
+      },
+      {
+        name: "Color",
+        options: [
+          { label: "Elegant Black", mult: 1, weight: 4 },
+          { label: "Ash Gray", mult: 1, weight: 1.5 },
+          { label: "Blaze Red", mult: 1, weight: 0.8 },
+        ],
+      },
+    ],
+    baseSpecs: { Lumbar: "Magnetic 4-way adjustable lumbar", Arms: "5D armrests", Headrest: "Magnetic memory-foam pillow" },
+    extras: [
+      { name: "magnetic head pillow", value: 20, prob: 0.75 },
+      { name: "original box", value: 10, prob: 0.15 },
+    ],
+    defects: [
+      { id: "pvc-crack", fact: "The PVC on the side bolsters has small cracks where your legs rub.", impact: 0.1, conditions: ["good", "fair"], ask: "peeling or cracking" },
+      { id: "pillow-missing", fact: "The magnetic head pillow is not included.", impact: 0.04, conditions: ["like_new", "good", "fair"], ask: "what's included", dealbreaker: "misleading_bundle" },
+      { id: "armrest-loose", fact: "The right armrest has some play when you lean on it.", impact: 0.05, conditions: ["good", "fair"], ask: "do the arms wobble" },
+      chairGas,
+      { id: "base-scratch", fact: "Light scratches on the aluminum base.", impact: 0.01, conditions: ["like_new", "good"] },
+      { id: "recline-lever", fact: "The recline lever is stiff and the back sometimes drops one notch.", impact: 0.07, conditions: ["fair"], ask: "recline lock" },
+    ],
+    sellingPoints: ["comfier than my old Secretlab", "magnetic lumbar is great", "XL fits big and tall", "clean, no rips", "smoke-free home"],
+    shipClass: "bulky",
+    weight: 3,
+  },
+
+  // ───────────────────────── STANDING DESKS ─────────────────────────
+  {
+    key: "branch-duo",
+    name: "Branch Duo Standing Desk",
+    brand: "Branch",
+    category: "furniture",
+    emoji: "🧍",
+    kind: "standing desk",
+    aliases: ["branch desk", "branch duo", "standing desk", "sit stand desk", "adjustable desk"],
+    retail: 549,
+    used: { like_new: 0.65, good: 0.54, fair: 0.4 },
+    forParts: 0.12,
+    axes: [
+      {
+        name: "Desktop size",
+        inTitle: true,
+        options: [
+          { label: "48\" x 24\"", mult: 1, weight: 3, specs: { Dimensions: "48\" W x 24\" D" } },
+          { label: "60\" x 30\"", mult: 1.15, weight: 2.5, specs: { Dimensions: "60\" W x 30\" D" } },
+        ],
+      },
+      {
+        name: "Top",
+        options: [
+          { label: "Walnut laminate", mult: 1, weight: 3 },
+          { label: "White laminate", mult: 1, weight: 2 },
+          { label: "Oak laminate", mult: 1, weight: 1.5 },
+        ],
+      },
+    ],
+    baseSpecs: { Motors: "Dual motor", "Height range": "about 25\"-50\"", Capacity: "up to 275 lb", Presets: "4 memory presets" },
+    extras: [
+      { name: "cable management tray", value: 25, prob: 0.4 },
+      { name: "anti-fatigue mat", value: 30, prob: 0.2 },
+      { name: "monitor arm", value: 60, prob: 0.15 },
+    ],
+    defects: [
+      { id: "top-scratch", fact: "There are light scratches on the desktop from a mouse and laptop.", impact: 0.03, conditions: ["like_new", "good", "fair"], ask: "desktop surface condition" },
+      { id: "wobble-standing", fact: "It wobbles a bit at full standing height.", impact: 0.05, conditions: ["good", "fair"], ask: "wobble at standing height" },
+      { id: "keypad-button", fact: "One of the memory preset buttons does not respond; the up and down buttons work.", impact: 0.04, conditions: ["good", "fair"], ask: "controller and presets" },
+      { id: "motor-error", fact: "The desk sometimes stops partway and shows an error code until you reset it.", impact: 0.25, conditions: ["fair"], ask: "motor or error codes", dealbreaker: "not_working" },
+      { id: "corner-chip", fact: "Small chip on the front corner of the laminate.", impact: 0.03, conditions: ["good", "fair"], ask: "chips or dents" },
+      { id: "disassembly", fact: "The buyer needs to take it apart for transport; I don't have the original hardware bag, only the bolts in it.", impact: 0.02, conditions: ["like_new", "good"], ask: "pickup and disassembly" },
+    ],
+    sellingPoints: ["quiet dual motors", "smooth and fast", "works perfectly", "moving and can't take it", "solid at standing height"],
+    shipClass: "bulky",
+    weight: 3,
+  },
+  {
+    key: "flexispot-e7",
+    name: "FlexiSpot E7 Standing Desk",
+    brand: "FlexiSpot",
+    category: "furniture",
+    emoji: "🧍",
+    kind: "standing desk",
+    aliases: ["flexispot", "flexispot e7", "e7 desk", "standing desk", "sit stand desk"],
+    retail: 499,
+    used: { like_new: 0.62, good: 0.5, fair: 0.37 },
+    forParts: 0.12,
+    axes: [
+      {
+        name: "Desktop size",
+        inTitle: true,
+        options: [
+          { label: "55\" x 28\"", mult: 1, weight: 3, specs: { Dimensions: "55\" W x 28\" D" } },
+          { label: "48\" x 24\"", mult: 0.92, weight: 2, specs: { Dimensions: "48\" W x 24\" D" } },
+          { label: "60\" x 30\"", mult: 1.08, weight: 2, specs: { Dimensions: "60\" W x 30\" D" } },
+          { label: "72\" x 30\"", mult: 1.2, weight: 1, specs: { Dimensions: "72\" W x 30\" D" } },
+        ],
+      },
+      {
+        name: "Top",
+        options: [
+          { label: "Chipboard, maple finish", mult: 1, weight: 3 },
+          { label: "Chipboard, black", mult: 1, weight: 2 },
+          { label: "Bamboo", mult: 1.15, weight: 1 },
+        ],
+      },
+      {
+        name: "Frame",
+        options: [
+          { label: "Black frame", mult: 1, weight: 3 },
+          { label: "White frame", mult: 1, weight: 2 },
+        ],
+      },
+    ],
+    baseSpecs: { Motors: "Dual motor", "Height range": "about 22.8\"-48.4\"", Capacity: "up to 355 lb", Presets: "4 memory presets" },
+    extras: [
+      { name: "under-desk drawer", value: 20, prob: 0.25 },
+      { name: "cable tray", value: 20, prob: 0.35 },
+      { name: "caster wheels", value: 25, prob: 0.12 },
+    ],
+    defects: [
+      { id: "top-scratch", fact: "Light scratches and a ring mark on the desktop.", impact: 0.03, conditions: ["like_new", "good", "fair"], ask: "desktop surface condition" },
+      { id: "frame-only-top", fact: "The top is a cheap IKEA board I put on the frame, not the original FlexiSpot top.", impact: 0.12, conditions: ["good", "fair"], ask: "is the top original", dealbreaker: "non_genuine_part" },
+      { id: "legs-uneven", fact: "One leg lags slightly, so the desk tilts about a quarter inch until you reset it.", impact: 0.1, conditions: ["fair"], ask: "do both legs move evenly", dealbreaker: "not_working" },
+      { id: "keypad-screen", fact: "The keypad display is dim but all buttons work.", impact: 0.02, conditions: ["good", "fair"], ask: "controller and presets" },
+      { id: "anti-collision", fact: "The anti-collision sensor is overly sensitive and sometimes stops the desk mid-move.", impact: 0.04, conditions: ["like_new", "good"], ask: "does it stop on its own" },
+      { id: "swollen-edge", fact: "The chipboard edge swelled where a drink spilled.", impact: 0.05, conditions: ["fair"], ask: "water damage" },
+    ],
+    sellingPoints: ["very stable, even standing", "dual motors", "rated for 355 lb", "memory presets", "easy to take apart"],
+    shipClass: "bulky",
+    weight: 4,
+  },
+
+  // ───────────────────────── SOFAS ─────────────────────────
+  {
+    key: "burrow-nomad",
+    name: "Burrow Nomad Sofa",
+    brand: "Burrow",
+    category: "furniture",
+    emoji: "🛋️",
+    kind: "sofa",
+    aliases: ["burrow sofa", "nomad sofa", "burrow couch", "sofa", "couch"],
+    retail: 1795,
+    used: { like_new: 0.55, good: 0.44, fair: 0.3 },
+    axes: [
+      {
+        name: "Configuration",
+        inTitle: true,
+        options: [
+          { label: "3-seat sofa", mult: 1, weight: 4, specs: { Width: "about 85 inches", Seats: "3" } },
+          { label: "Loveseat", mult: 0.85, weight: 1.5, specs: { Width: "about 63 inches", Seats: "2" } },
+          { label: "L-shaped sectional", mult: 1.4, weight: 2, specs: { Width: "about 102 inches with chaise", Seats: "3 + chaise" } },
+        ],
+      },
+      {
+        name: "Fabric",
+        options: [
+          { label: "Charcoal", mult: 1, weight: 3 },
+          { label: "Oatmeal", mult: 1, weight: 2.5 },
+          { label: "Stone Gray", mult: 1, weight: 1.5 },
+        ],
+      },
+      {
+        name: "Legs",
+        options: [
+          { label: "Walnut legs", mult: 1, weight: 3 },
+          { label: "Oak legs", mult: 1, weight: 1.5 },
+          { label: "Black metal legs", mult: 1, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Build: "Modular, tool-free assembly", Fabric: "Stain- and scratch-resistant", Extra: "Built-in USB charger" },
+    extras: [
+      { name: "matching ottoman", value: 150, prob: 0.12 },
+      { name: "throw pillows", value: 20, prob: 0.3 },
+    ],
+    defects: [
+      { id: "cushion-flat", fact: "The seat cushions are noticeably flatter on the side that got the most use.", impact: 0.07, conditions: ["good", "fair"], ask: "cushion firmness" },
+      { id: "usb-dead", fact: "The built-in USB charger in the arm no longer works.", impact: 0.02, conditions: ["like_new", "good", "fair"], ask: "does the USB port work" },
+      { id: "cat-scratch", fact: "The cat scratched the back corner; there are pulled threads in a palm-sized area.", impact: 0.08, conditions: ["good", "fair"], ask: "pets or damage" },
+      { id: "stain", fact: "There is a faint wine stain on one seat cushion.", impact: 0.05, conditions: ["good", "fair"], ask: "stains" },
+      { id: "missing-clip", fact: "One of the modular clips that joins the sections is missing, so the sections can drift apart.", impact: 0.03, conditions: ["like_new", "good"], ask: "all parts included" },
+      { id: "smoke", fact: "It came from a smoking household and has a light smell.", impact: 0.15, conditions: ["fair"], ask: "smoke or pet smells" },
+    ],
+    sellingPoints: ["easy to move, comes apart in boxes", "fits through tight doorways", "stain resistant fabric", "built-in USB charger", "pet-free home"],
+    shipClass: "bulky",
+    weight: 4,
+  },
+  {
+    key: "floyd-sofa",
+    name: "Floyd Sofa",
+    brand: "Floyd",
+    category: "furniture",
+    emoji: "🛋️",
+    kind: "sofa",
+    aliases: ["floyd couch", "floyd sofa", "sofa", "couch", "floyd sectional"],
+    retail: 1495,
+    used: { like_new: 0.58, good: 0.47, fair: 0.33 },
+    axes: [
+      {
+        name: "Configuration",
+        inTitle: true,
+        options: [
+          { label: "3-seat sofa", mult: 1, weight: 4, specs: { Width: "about 88 inches", Seats: "3" } },
+          { label: "Loveseat", mult: 0.85, weight: 1.5, specs: { Width: "about 66 inches", Seats: "2" } },
+          { label: "Sectional", mult: 1.5, weight: 2, specs: { Width: "about 110 inches with chaise", Seats: "3 + chaise" } },
+        ],
+      },
+      {
+        name: "Fabric",
+        options: [
+          { label: "Ash Gray", mult: 1, weight: 3 },
+          { label: "Cream", mult: 1, weight: 2 },
+          { label: "Sage", mult: 1, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Build: "Modular with swappable covers", Frame: "Birch plywood", Legs: "Steel" },
+    extras: [
+      { name: "extra cover set", value: 200, prob: 0.06 },
+      { name: "matching ottoman", value: 180, prob: 0.1 },
+      { name: "throw pillows", value: 20, prob: 0.3 },
+    ],
+    defects: [
+      { id: "cushion-flat", fact: "The seat cushions have softened and sag a bit in the middle seat.", impact: 0.07, conditions: ["good", "fair"], ask: "cushion firmness" },
+      { id: "cover-faded", fact: "The fabric on the back cushions is slightly faded from sitting near a sunny window.", impact: 0.04, conditions: ["like_new", "good", "fair"], ask: "fading" },
+      { id: "dog-hair", fact: "We have a dog; the sofa was cleaned but some hair is woven into the fabric.", impact: 0.04, conditions: ["like_new", "good"], ask: "pets" },
+      { id: "stain", fact: "A light coffee stain on the left arm that didn't fully come out.", impact: 0.05, conditions: ["good", "fair"], ask: "stains" },
+      { id: "missing-bracket", fact: "One of the steel connecting brackets for the sectional is missing.", impact: 0.04, conditions: ["good", "fair"], ask: "all parts included" },
+      { id: "torn-seam", fact: "A seam on one seat cushion cover has split about {2-4} inches.", impact: 0.07, conditions: ["fair"], ask: "rips or tears" },
+    ],
+    sellingPoints: ["modular, easy to move", "covers come off", "super comfy deep seats", "smoke-free home", "assembled in 15 minutes"],
+    shipClass: "bulky",
+    weight: 3,
+  },
+
+  // ───────────────────────── BED FRAMES ─────────────────────────
+  {
+    key: "ikea-malm-bed",
+    name: "IKEA Malm Bed Frame",
+    brand: "IKEA",
+    category: "furniture",
+    emoji: "🛏️",
+    kind: "bed frame",
+    aliases: ["malm bed", "ikea bed", "malm bed frame", "bed frame", "queen bed frame"],
+    retail: 279,
+    used: { like_new: 0.6, good: 0.48, fair: 0.32 },
+    axes: [
+      {
+        name: "Size",
+        inTitle: true,
+        options: [
+          { label: "Queen", mult: 1, weight: 5, specs: { Mattress: "Fits 60\" x 80\" queen mattress" } },
+          { label: "Full", mult: 0.9, weight: 2, specs: { Mattress: "Fits 54\" x 75\" full mattress" } },
+          { label: "King", mult: 1.15, weight: 1.5, specs: { Mattress: "Fits 76\" x 80\" king mattress" } },
+          { label: "Twin", mult: 0.75, weight: 1, specs: { Mattress: "Fits 38\" x 75\" twin mattress" } },
+        ],
+      },
+      {
+        name: "Finish",
+        options: [
+          { label: "White", mult: 1, weight: 4 },
+          { label: "Black-brown", mult: 1, weight: 3 },
+          { label: "White stained oak veneer", mult: 1.1, weight: 1.5 },
+        ],
+      },
+      {
+        name: "Style",
+        options: [
+          { label: "High frame", mult: 1, weight: 3 },
+          { label: "High frame with 4 storage boxes", mult: 1.35, weight: 1.5 },
+          { label: "Low frame", mult: 0.85, weight: 1.5 },
+        ],
+      },
+    ],
+    baseSpecs: { Slats: "Luröy slatted base included", Mattress: "Not included" },
+    extras: [
+      { name: "matching Malm nightstand", value: 40, prob: 0.2 },
+      { name: "assembly instructions", value: 3, prob: 0.4 },
+    ],
+    defects: [
+      { id: "slat-broken", fact: "One slat is cracked and is held together with tape.", impact: 0.06, conditions: ["good", "fair"], ask: "slat condition" },
+      { id: "particle-swell", fact: "The particleboard is swollen at a corner of the headboard where a glass was left.", impact: 0.06, conditions: ["fair"], ask: "water damage" },
+      { id: "edge-chips", fact: "Small chips on the foil edges from moving.", impact: 0.03, conditions: ["good", "fair"], ask: "chips or scratches" },
+      { id: "squeak", fact: "It creaks a bit when you roll over; the bolts need tightening.", impact: 0.03, conditions: ["like_new", "good"], ask: "squeaks" },
+      { id: "pre-disassembled", fact: "It is already taken apart; a few cam locks were stripped and replaced with wood screws.", impact: 0.05, conditions: ["good", "fair"], ask: "assembled or disassembled" },
+      { id: "no-hardware", fact: "Some of the original hardware is missing, so you'll need a replacement kit from IKEA.", impact: 0.04, conditions: ["like_new", "good", "fair"], ask: "all hardware included" },
+    ],
+    sellingPoints: ["simple clean look", "lots of storage underneath", "sturdy", "moving sale", "slats included"],
+    shipClass: "bulky",
+    weight: 5,
+  },
+  {
+    key: "thuma-the-bed",
+    name: "Thuma The Bed",
+    brand: "Thuma",
+    category: "furniture",
+    emoji: "🛏️",
+    kind: "bed frame",
+    aliases: ["thuma bed", "thuma", "the bed", "bed frame", "japanese joinery bed"],
+    retail: 1395,
+    used: { like_new: 0.62, good: 0.52, fair: 0.38 },
+    axes: [
+      {
+        name: "Size",
+        inTitle: true,
+        options: [
+          { label: "Queen", mult: 1, weight: 5, specs: { Mattress: "Fits 60\" x 80\" queen mattress" } },
+          { label: "King", mult: 1.14, weight: 2.5, specs: { Mattress: "Fits 76\" x 80\" king mattress" } },
+          { label: "Full", mult: 0.93, weight: 1, specs: { Mattress: "Fits 54\" x 75\" full mattress" } },
+          { label: "California King", mult: 1.14, weight: 0.8, specs: { Mattress: "Fits 72\" x 84\" California king mattress" } },
+        ],
+      },
+      {
+        name: "Finish",
+        options: [
+          { label: "Natural", mult: 1, weight: 3 },
+          { label: "Walnut", mult: 1, weight: 2.5 },
+          { label: "Espresso", mult: 1, weight: 1.5 },
+        ],
+      },
+      {
+        name: "Headboard",
+        options: [
+          { label: "Standard headboard", mult: 1, weight: 3 },
+          { label: "With PillowBoard", mult: 1.1, weight: 1.5 },
+        ],
+      },
+    ],
+    baseSpecs: { Build: "Tool-free Japanese joinery", Material: "Upcycled rubberwood", Slats: "Built-in slats, no box spring needed" },
+    extras: [
+      { name: "Thuma nightstand", value: 200, prob: 0.12 },
+      { name: "original packaging", value: 15, prob: 0.15 },
+    ],
+    defects: [
+      { id: "joint-creak", fact: "One of the joints creaks a little; adding the felt pads usually fixes it.", impact: 0.03, conditions: ["like_new", "good"], ask: "squeaks" },
+      { id: "dent-rail", fact: "There is a small dent in the side rail from a vacuum.", impact: 0.03, conditions: ["good", "fair"], ask: "dents or scratches" },
+      { id: "slat-cracked", fact: "One slat in the roll is cracked.", impact: 0.04, conditions: ["good", "fair"], ask: "slat condition" },
+      { id: "pillowboard-stain", fact: "The PillowBoard cushion has a light makeup stain.", impact: 0.03, conditions: ["good", "fair"], ask: "stains" },
+      { id: "pet-chew", fact: "Our puppy chewed one leg corner; it has been sanded but you can see it.", impact: 0.07, conditions: ["fair"], ask: "pets or damage" },
+      { id: "missing-felt", fact: "The felt pads and the dowel kit are missing.", impact: 0.02, conditions: ["like_new", "good", "fair"], ask: "all parts included" },
+    ],
+    sellingPoints: ["assembles in minutes, no tools", "dead silent", "solid wood", "fits in a car when apart", "much nicer than a metal frame"],
+    shipClass: "bulky",
+    weight: 3,
+  },
+
+  // ───────────────────────── DINING SETS ─────────────────────────
+  {
+    key: "westelm-mc-dining",
+    name: "West Elm Mid-Century Expandable Dining Table",
+    brand: "West Elm",
+    category: "furniture",
+    emoji: "🍽️",
+    kind: "dining set",
+    aliases: ["mid century dining table", "west elm dining table", "expandable dining table", "dining table", "mid-century expandable table"],
+    retail: 1299,
+    used: { like_new: 0.55, good: 0.45, fair: 0.32 },
+    axes: [
+      {
+        name: "Shape",
+        inTitle: true,
+        options: [
+          { label: "Rectangle 60\"-80\"", mult: 1, weight: 4, specs: { Dimensions: "60\" to 80\" W x 38\" D x 30\" H", Seats: "4-8 with leaf" } },
+          { label: "Round 42\"-60\"", mult: 0.9, weight: 1.5, specs: { Dimensions: "42\" round, extends to 60\" oval", Seats: "4-6 with leaf" } },
+        ],
+      },
+      {
+        name: "Finish",
+        options: [
+          { label: "Walnut", mult: 1, weight: 3 },
+          { label: "Acorn", mult: 1, weight: 2 },
+        ],
+      },
+    ],
+    baseSpecs: { Material: "Eucalyptus with walnut or acorn veneer", Leaf: "One butterfly leaf stored under the top", Chairs: "Table only, no chairs" },
+    extras: [
+      { name: "4 matching chairs", value: 400, prob: 0.18 },
+      { name: "table pads", value: 25, prob: 0.15 },
+    ],
+    defects: [
+      { id: "veneer-scratch", fact: "There are light scratches in the veneer from daily use.", impact: 0.04, conditions: ["like_new", "good", "fair"], ask: "surface scratches" },
+      { id: "water-ring", fact: "There are a couple of water rings near one end.", impact: 0.05, conditions: ["good", "fair"], ask: "water marks" },
+      { id: "veneer-lift", fact: "The veneer is lifting about an inch at one corner.", impact: 0.08, conditions: ["fair"], ask: "veneer damage" },
+      { id: "leaf-sticks", fact: "The leaf mechanism sticks and needs two people to open.", impact: 0.04, conditions: ["good", "fair"], ask: "does the leaf extend smoothly" },
+      { id: "leaf-color", fact: "The leaf is a slightly lighter shade than the rest of the top because it was stored away from light.", impact: 0.02, conditions: ["like_new", "good"], ask: "does the leaf match" },
+      { id: "leg-wobble", fact: "One leg is slightly loose and the table wobbles when leaned on.", impact: 0.04, conditions: ["good", "fair"], ask: "wobble" },
+    ],
+    sellingPoints: ["seats 8 with the leaf", "classic mid-century look", "leaf stores inside", "no pets, no kids", "moving sale"],
+    shipClass: "bulky",
+    weight: 3,
+  },
+  {
+    key: "ikea-ekedalen-set",
+    name: "IKEA Ekedalen Table with 4 Chairs",
+    brand: "IKEA",
+    category: "furniture",
+    emoji: "🍽️",
+    kind: "dining set",
+    aliases: ["ekedalen", "ikea dining set", "ekedalen table", "dining table and chairs", "kitchen table set"],
+    retail: 599,
+    used: { like_new: 0.55, good: 0.45, fair: 0.3 },
+    axes: [
+      {
+        name: "Finish",
+        inTitle: true,
+        options: [
+          { label: "Dark brown / Orrsta light gray", mult: 1, weight: 3 },
+          { label: "White / Orrsta light gray", mult: 1, weight: 3 },
+          { label: "Oak", mult: 1.05, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Dimensions: "47 1/4\" extends to 70 7/8\" x 31 1/2\"", Seats: "4, up to 6 extended", Chairs: "4 Ekedalen chairs with removable covers" },
+    extras: [
+      { name: "2 extra Ekedalen chairs", value: 80, prob: 0.12 },
+      { name: "spare chair covers", value: 15, prob: 0.15 },
+      { name: "seat cushions", value: 15, prob: 0.2 },
+    ],
+    defects: [
+      { id: "cover-stains", fact: "The chair covers have food stains; they can go in the wash but some marks stayed.", impact: 0.05, conditions: ["good", "fair"], ask: "chair cover condition" },
+      { id: "top-scratches", fact: "The tabletop has scratches and a small burn mark from a hot pan.", impact: 0.06, conditions: ["good", "fair"], ask: "table surface condition" },
+      { id: "chair-wobble", fact: "One chair wobbles; the screws need tightening.", impact: 0.03, conditions: ["like_new", "good", "fair"], ask: "do the chairs wobble" },
+      { id: "only-3-chairs", fact: "Only 3 of the 4 chairs are included; one broke.", impact: 0.12, conditions: ["good", "fair"], ask: "how many chairs", dealbreaker: "misleading_bundle" },
+      { id: "extension-stiff", fact: "The extension slides are stiff.", impact: 0.03, conditions: ["like_new", "good"], ask: "does it extend smoothly" },
+      { id: "chip-edge", fact: "Paint chipped on two table edges.", impact: 0.03, conditions: ["good", "fair"], ask: "chips" },
+    ],
+    sellingPoints: ["extends to seat 6", "washable chair covers", "great for an apartment", "sturdy", "moving sale, must go"],
+    shipClass: "bulky",
+    weight: 4,
+  },
+
+  // ───────────────────────── DRESSERS ─────────────────────────
+  {
+    key: "westelm-mc-dresser",
+    name: "West Elm Mid-Century 6-Drawer Dresser",
+    brand: "West Elm",
+    category: "furniture",
+    emoji: "🗄️",
+    kind: "dresser",
+    aliases: ["mid century dresser", "west elm dresser", "6 drawer dresser", "dresser", "mid-century 6-drawer"],
+    retail: 1599,
+    used: { like_new: 0.55, good: 0.45, fair: 0.32 },
+    axes: [
+      {
+        name: "Finish",
+        inTitle: true,
+        options: [
+          { label: "Acorn", mult: 1, weight: 3 },
+          { label: "Walnut", mult: 1, weight: 3 },
+          { label: "White", mult: 1, weight: 1.5 },
+        ],
+      },
+    ],
+    baseSpecs: { Dimensions: "about 60\" W x 20\" D x 34\" H", Drawers: "6 with soft-close", Material: "Kiln-dried wood with veneer" },
+    extras: [
+      { name: "matching nightstand", value: 200, prob: 0.12 },
+      { name: "anti-tip kit", value: 5, prob: 0.5 },
+    ],
+    defects: [
+      { id: "top-scratch", fact: "The top has light scratches and a faint ring.", impact: 0.04, conditions: ["like_new", "good", "fair"], ask: "top surface condition" },
+      { id: "drawer-sticks", fact: "One drawer sticks and doesn't soft-close anymore.", impact: 0.04, conditions: ["good", "fair"], ask: "do all drawers close smoothly" },
+      { id: "veneer-chip", fact: "A small piece of veneer chipped off a drawer front corner.", impact: 0.05, conditions: ["good", "fair"], ask: "chips" },
+      { id: "pull-missing", fact: "One drawer pull was lost and replaced with a slightly different one.", impact: 0.03, conditions: ["good", "fair"], ask: "original hardware" },
+      { id: "sun-fade", fact: "One side is faded from sunlight.", impact: 0.03, conditions: ["like_new", "good"], ask: "fading" },
+      { id: "water-damage", fact: "Water damage on the top from a plant; the veneer is bubbled in one spot.", impact: 0.1, conditions: ["fair"], ask: "water damage" },
+    ],
+    sellingPoints: ["real wood, very solid", "soft-close drawers", "classic mid-century look", "no assembly, ready to go", "smoke-free home"],
+    shipClass: "bulky",
+    weight: 3,
+  },
+  {
+    key: "ikea-hemnes-8",
+    name: "IKEA Hemnes 8-Drawer Dresser",
+    brand: "IKEA",
+    category: "furniture",
+    emoji: "🗄️",
+    kind: "dresser",
+    aliases: ["hemnes dresser", "hemnes 8 drawer", "ikea dresser", "dresser", "hemnes"],
+    retail: 349,
+    used: { like_new: 0.6, good: 0.5, fair: 0.35 },
+    axes: [
+      {
+        name: "Finish",
+        inTitle: true,
+        options: [
+          { label: "White stain", mult: 1, weight: 4 },
+          { label: "Black-brown", mult: 1, weight: 3 },
+          { label: "Gray stain", mult: 1, weight: 1 },
+          { label: "Light brown", mult: 1, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Dimensions: "63\" W x 19 5/8\" D x 37 3/4\" H", Drawers: "8", Material: "Solid pine with fiberboard" },
+    extras: [
+      { name: "matching Hemnes nightstand", value: 50, prob: 0.2 },
+      { name: "wall anchor kit", value: 5, prob: 0.4 },
+    ],
+    defects: [
+      { id: "drawer-bottom", fact: "One drawer bottom has popped out of its groove and is held in with small nails.", impact: 0.04, conditions: ["good", "fair"], ask: "drawer condition" },
+      { id: "paint-wear", fact: "The paint is worn through on the top edge and around the knobs.", impact: 0.04, conditions: ["good", "fair"], ask: "paint wear" },
+      { id: "top-scratches", fact: "Light scratches on the top.", impact: 0.02, conditions: ["like_new", "good"], ask: "top surface" },
+      { id: "knob-missing", fact: "One knob is missing.", impact: 0.02, conditions: ["like_new", "good", "fair"], ask: "all knobs included" },
+      { id: "drawer-stick", fact: "Two drawers stick in humid weather.", impact: 0.03, conditions: ["good", "fair"], ask: "do the drawers slide" },
+      { id: "back-panel", fact: "The back panel is loose and bowed from being moved assembled.", impact: 0.04, conditions: ["fair"], ask: "back panel" },
+    ],
+    sellingPoints: ["solid pine, sturdier than Malm", "tons of storage", "already assembled", "smoke-free", "must pick up"],
+    shipClass: "bulky",
+    weight: 5,
+  },
+
+  // ───────────────────────── SHELVING ─────────────────────────
+  {
+    key: "ikea-billy",
+    name: "IKEA Billy Bookcase",
+    brand: "IKEA",
+    category: "furniture",
+    emoji: "📚",
+    kind: "shelving unit",
+    aliases: ["billy bookcase", "billy", "ikea bookcase", "bookshelf", "bookcase"],
+    retail: 69,
+    used: { like_new: 0.62, good: 0.5, fair: 0.32 },
+    axes: [
+      {
+        name: "Size",
+        inTitle: true,
+        options: [
+          { label: "31 1/2\" x 79 1/2\"", mult: 1, weight: 4, specs: { Dimensions: "31 1/2\" W x 11\" D x 79 1/2\" H" } },
+          { label: "15 3/4\" x 79 1/2\"", mult: 0.75, weight: 2, specs: { Dimensions: "15 3/4\" W x 11\" D x 79 1/2\" H" } },
+          { label: "31 1/2\" x 41 3/4\"", mult: 0.65, weight: 1.5, specs: { Dimensions: "31 1/2\" W x 11\" D x 41 3/4\" H" } },
+          { label: "31 1/2\" with height extension", mult: 1.45, weight: 1, specs: { Dimensions: "31 1/2\" W x 11\" D x 93 1/4\" H" } },
+        ],
+      },
+      {
+        name: "Finish",
+        options: [
+          { label: "White", mult: 1, weight: 5 },
+          { label: "Black oak effect", mult: 1, weight: 2 },
+          { label: "Birch veneer", mult: 1.3, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Shelves: "Adjustable", Material: "Particleboard with foil finish" },
+    extras: [
+      { name: "Oxberg glass doors", value: 40, prob: 0.12 },
+      { name: "extra shelves", value: 10, prob: 0.2 },
+    ],
+    defects: [
+      { id: "shelf-sag", fact: "The middle shelf sags slightly from heavy books.", impact: 0.04, conditions: ["good", "fair"], ask: "shelf sagging" },
+      { id: "back-panel", fact: "The back panel came loose and is held with a few extra nails.", impact: 0.04, conditions: ["good", "fair"], ask: "back panel" },
+      { id: "edge-chips", fact: "A few small chips on the front edges.", impact: 0.03, conditions: ["like_new", "good", "fair"], ask: "chips" },
+      { id: "pins-missing", fact: "Some shelf pins are missing; you'll need a few spares.", impact: 0.02, conditions: ["like_new", "good"], ask: "shelf pins included" },
+      { id: "swollen-base", fact: "The bottom is swollen from a leak near the floor.", impact: 0.12, conditions: ["fair"], ask: "water damage" },
+      { id: "no-anchor", fact: "The wall anchor strap is missing.", impact: 0.01, conditions: ["like_new", "good", "fair"], ask: "wall anchor" },
+    ],
+    sellingPoints: ["classic bookshelf", "sturdy", "easy to carry", "fits a lot of books", "cheap, need it gone"],
+    shipClass: "large",
+    weight: 5,
+  },
+  {
+    key: "rb-woodwind-bookcase",
+    name: "Room & Board Woodwind Bookcase",
+    brand: "Room & Board",
+    category: "furniture",
+    emoji: "📚",
+    kind: "shelving unit",
+    aliases: ["woodwind bookcase", "room and board bookcase", "room & board shelf", "solid wood bookcase", "bookcase"],
+    retail: 1199,
+    used: { like_new: 0.58, good: 0.48, fair: 0.36 },
+    axes: [
+      {
+        name: "Size",
+        inTitle: true,
+        options: [
+          { label: "36\" W x 72\" H", mult: 1, weight: 3, specs: { Dimensions: "36\" W x 14\" D x 72\" H" } },
+          { label: "36\" W x 84\" H", mult: 1.12, weight: 1.5, specs: { Dimensions: "36\" W x 14\" D x 84\" H" } },
+          { label: "30\" W x 48\" H", mult: 0.72, weight: 1.5, specs: { Dimensions: "30\" W x 14\" D x 48\" H" } },
+        ],
+      },
+      {
+        name: "Wood",
+        options: [
+          { label: "Cherry", mult: 1, weight: 2 },
+          { label: "Walnut", mult: 1.1, weight: 2 },
+          { label: "Maple", mult: 0.95, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Material: "Solid hardwood, made in the USA", Shelves: "Adjustable" },
+    extras: [
+      { name: "extra shelf", value: 60, prob: 0.15 },
+      { name: "original wall-mount bracket", value: 5, prob: 0.4 },
+    ],
+    defects: [
+      { id: "finish-scratch", fact: "Light scratches in the finish on a couple of shelves.", impact: 0.03, conditions: ["like_new", "good", "fair"], ask: "scratches" },
+      { id: "sun-darken", fact: "The cherry has darkened unevenly where items sat in the sun.", impact: 0.04, conditions: ["good", "fair"], ask: "fading or uneven color" },
+      { id: "ding", fact: "A small ding on the top front edge from moving.", impact: 0.03, conditions: ["good", "fair"], ask: "dents" },
+      { id: "shelf-pin", fact: "A few original shelf pins are missing and were replaced with hardware-store pins.", impact: 0.01, conditions: ["like_new", "good"], ask: "shelf pins" },
+      { id: "water-ring", fact: "A water ring on one shelf from a plant.", impact: 0.04, conditions: ["fair"], ask: "water marks" },
+    ],
+    sellingPoints: ["solid wood, built to last", "made in the USA", "much nicer than particleboard", "beautiful grain", "moving and it doesn't fit"],
+    shipClass: "bulky",
+    weight: 3,
+  },
+
+  // ───────────────────────── KIDS ─────────────────────────
+  {
+    key: "bugaboo-fox-5",
+    name: "Bugaboo Fox 5",
+    brand: "Bugaboo",
+    category: "kids",
+    emoji: "👶",
+    kind: "stroller",
+    aliases: ["bugaboo fox", "fox 5", "bugaboo stroller", "full size stroller", "stroller"],
+    retail: 1499,
+    used: { like_new: 0.62, good: 0.5, fair: 0.36 },
+    axes: [
+      {
+        name: "Color",
+        inTitle: true,
+        options: [
+          { label: "Black/Midnight Black", mult: 1, weight: 3 },
+          { label: "Graphite/Grey Melange", mult: 1, weight: 2 },
+          { label: "Black/Desert Taupe", mult: 1, weight: 1.5 },
+          { label: "Noir Limited Edition", mult: 1.07, weight: 0.5 },
+        ],
+      },
+      {
+        name: "Configuration",
+        options: [
+          { label: "complete with bassinet and seat", mult: 1, weight: 4 },
+          { label: "seat only, no bassinet", mult: 0.82, weight: 1.5 },
+        ],
+      },
+    ],
+    baseSpecs: { Suspension: "All-wheel suspension", Fold: "One-piece fold with seat attached", Weight: "about 22 lb", "Max child weight": "50 lb" },
+    extras: [
+      { name: "car seat adapters", value: 40, prob: 0.4 },
+      { name: "footmuff", value: 80, prob: 0.2 },
+      { name: "cup holder", value: 15, prob: 0.4 },
+      { name: "rain cover", value: 30, prob: 0.5 },
+    ],
+    defects: [
+      { id: "fabric-fade", fact: "The canopy is a bit faded from sun.", impact: 0.03, conditions: ["like_new", "good", "fair"], ask: "fabric condition" },
+      { id: "wheel-squeak", fact: "The front wheels squeak and could use lubricating.", impact: 0.03, conditions: ["good", "fair"], ask: "wheel condition" },
+      { id: "harness-buckle", fact: "The harness buckle sometimes needs two tries to latch.", impact: 0.1, conditions: ["fair"], ask: "harness and buckle", dealbreaker: "safety" },
+      { id: "foam-handle", fact: "The handlebar cover has wear and a small tear.", impact: 0.03, conditions: ["good", "fair"], ask: "handlebar condition" },
+      { id: "no-adapters", fact: "The car seat adapters are not included.", impact: 0.03, conditions: ["like_new", "good"], ask: "car seat adapters included", dealbreaker: "misleading_bundle" },
+      { id: "basket-tear", fact: "The underseat basket has a tear along one seam.", impact: 0.02, conditions: ["good", "fair"], ask: "basket condition" },
+    ],
+    sellingPoints: ["smoothest ride on bumpy sidewalks", "bassinet for newborn included", "one-hand fold", "used for one kid", "pet- and smoke-free home"],
+    shipClass: "large",
+    weight: 4,
+  },
+  {
+    key: "city-mini-gt2",
+    name: "Baby Jogger City Mini GT2",
+    brand: "Baby Jogger",
+    category: "kids",
+    emoji: "👶",
+    kind: "stroller",
+    aliases: ["city mini gt2", "city mini", "baby jogger", "all terrain stroller", "stroller"],
+    retail: 399,
+    used: { like_new: 0.6, good: 0.48, fair: 0.34 },
+    axes: [
+      {
+        name: "Color",
+        inTitle: true,
+        options: [
+          { label: "Jet", mult: 1, weight: 3 },
+          { label: "Opulent Black", mult: 1.02, weight: 1.5 },
+          { label: "Slate", mult: 1, weight: 1.5 },
+        ],
+      },
+    ],
+    baseSpecs: { Fold: "One-hand quick fold", Wheels: "Forever-air rubber tires", Brake: "Hand brake and foot brake", "Max child weight": "65 lb" },
+    extras: [
+      { name: "car seat adapter", value: 30, prob: 0.35 },
+      { name: "parent console", value: 15, prob: 0.4 },
+      { name: "belly bar", value: 15, prob: 0.4 },
+      { name: "rain cover", value: 20, prob: 0.35 },
+    ],
+    defects: [
+      { id: "canopy-fade", fact: "The canopy is faded from the sun.", impact: 0.03, conditions: ["like_new", "good", "fair"], ask: "fabric condition" },
+      { id: "brake-weak", fact: "The hand brake doesn't hold well on steep hills; the foot brake works.", impact: 0.08, conditions: ["fair"], ask: "brakes", dealbreaker: "safety" },
+      { id: "seat-stains", fact: "There are small stains on the seat fabric.", impact: 0.04, conditions: ["good", "fair"], ask: "stains" },
+      { id: "fold-strap", fact: "The fold strap is frayed but still works.", impact: 0.02, conditions: ["like_new", "good"], ask: "fold mechanism" },
+      { id: "wheel-wobble", fact: "One front wheel wobbles at speed.", impact: 0.05, conditions: ["good", "fair"], ask: "wheel condition" },
+    ],
+    sellingPoints: ["folds with one hand", "handles gravel and grass", "fits in a small trunk", "great second stroller", "smoke-free home"],
+    shipClass: "large",
+    weight: 4,
+  },
+  {
+    key: "nuna-rava",
+    name: "Nuna RAVA Convertible Car Seat",
+    brand: "Nuna",
+    category: "kids",
+    emoji: "🪑",
+    kind: "car seat",
+    aliases: ["nuna rava", "rava", "nuna car seat", "convertible car seat", "car seat"],
+    retail: 550,
+    used: { like_new: 0.6, good: 0.48, fair: 0.32 },
+    axes: [
+      {
+        name: "Color",
+        inTitle: true,
+        options: [
+          { label: "Caviar", mult: 1, weight: 3 },
+          { label: "Granite", mult: 1, weight: 1.5 },
+          { label: "Ocean", mult: 1, weight: 1 },
+          { label: "Refined (merino wool)", mult: 1.05, weight: 0.5 },
+        ],
+      },
+    ],
+    baseSpecs: { Modes: "Rear-facing 5-50 lb, forward-facing 25-65 lb", Install: "Simply Secure seatbelt and rigid latch", Expires: "10 years after manufacture", Fabric: "Flame-retardant-free" },
+    extras: [
+      { name: "original manual", value: 5, prob: 0.5 },
+      { name: "infant insert", value: 20, prob: 0.4 },
+      { name: "cup holder", value: 15, prob: 0.4 },
+    ],
+    defects: [
+      { id: "accident", fact: "The seat was in the car during a moderate rear-end collision and was not replaced.", impact: 0.65, conditions: ["fair"], ask: "accident history", dealbreaker: "safety" },
+      { id: "expired-soon", fact: "Manufactured {2015-2016}, so it is past the 10-year expiration date.", impact: 0.7, conditions: ["fair"], ask: "manufacture date and expiration", dealbreaker: "safety" },
+      { id: "date-ok", fact: "Manufactured {2022-2025}; expires {2032-2035}.", impact: 0.01, conditions: ["like_new", "good"], ask: "manufacture date and expiration" },
+      { id: "cover-pilled", fact: "The cover has been washed and is lightly pilled.", impact: 0.03, conditions: ["like_new", "good"], ask: "fabric condition" },
+      { id: "insert-missing", fact: "The infant insert is missing, so it's only for babies over about 11 lb.", impact: 0.04, conditions: ["good", "fair"], ask: "inserts included" },
+      { id: "strap-fray", fact: "One harness strap is slightly frayed at the adjuster.", impact: 0.1, conditions: ["fair"], ask: "harness straps", dealbreaker: "safety" },
+    ],
+    sellingPoints: ["no accidents", "easiest install ever", "extended rear-facing", "flame retardant free", "only one kid used it"],
+    shipClass: "large",
+    weight: 4,
+  },
+  {
+    key: "chicco-nextfit",
+    name: "Chicco NextFit Zip Convertible Car Seat",
+    brand: "Chicco",
+    category: "kids",
+    emoji: "🪑",
+    kind: "car seat",
+    aliases: ["chicco nextfit", "nextfit", "nextfit zip", "convertible car seat", "car seat"],
+    retail: 350,
+    used: { like_new: 0.6, good: 0.48, fair: 0.32 },
+    axes: [
+      {
+        name: "Color",
+        inTitle: true,
+        options: [
+          { label: "Carbon", mult: 1, weight: 3 },
+          { label: "Gray", mult: 1, weight: 1.5 },
+          { label: "Navy", mult: 1, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Modes: "Rear-facing 5-40 lb, forward-facing 22-65 lb", Install: "SuperCinch latch tightener, 9-position recline", Expires: "8 years after manufacture" },
+    extras: [
+      { name: "original manual", value: 5, prob: 0.5 },
+      { name: "newborn insert", value: 15, prob: 0.35 },
+      { name: "cup holders", value: 5, prob: 0.5 },
+    ],
+    defects: [
+      { id: "expired", fact: "It was manufactured {2015-2017}, so it is past its 8-year expiration date.", impact: 0.7, conditions: ["fair"], ask: "manufacture date and expiration", dealbreaker: "safety" },
+      { id: "accident", fact: "It was in a car that was rear-ended at low speed; there was no visible damage but it wasn't replaced.", impact: 0.6, conditions: ["fair"], ask: "accident history", dealbreaker: "safety" },
+      { id: "date-ok", fact: "Manufactured {2021-2024}; expires {2029-2032}.", impact: 0.01, conditions: ["like_new", "good"], ask: "manufacture date and expiration" },
+      { id: "zip-cover", fact: "The zip-off cover has a stuck zipper on one side.", impact: 0.03, conditions: ["like_new", "good", "fair"], ask: "cover and zipper" },
+      { id: "stains", fact: "There are snack and juice stains on the seat pad.", impact: 0.04, conditions: ["good", "fair"], ask: "stains" },
+      { id: "insert-missing", fact: "The newborn positioner is missing.", impact: 0.03, conditions: ["good", "fair"], ask: "inserts included" },
+    ],
+    sellingPoints: ["easy latch install", "zip-off cover for washing", "lots of recline positions", "never in an accident", "clean and smoke-free"],
+    shipClass: "large",
+    weight: 4,
+  },
+  {
+    key: "magna-tiles-100",
+    name: "Magna-Tiles 100-Piece Set",
+    brand: "Magna-Tiles",
+    category: "kids",
+    emoji: "🧱",
+    kind: "building toy",
+    aliases: ["magna tiles", "magnatiles", "magnetic tiles", "100 piece set", "magnetic building tiles"],
+    retail: 120,
+    used: { like_new: 0.65, good: 0.52, fair: 0.38 },
+    axes: [
+      {
+        name: "Colorway",
+        inTitle: true,
+        options: [
+          { label: "Clear Colors", mult: 1, weight: 4 },
+          { label: "Solid Colors", mult: 0.95, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Pieces: "100", Ages: "3+", Material: "BPA-free plastic with magnets" },
+    extras: [
+      { name: "original box", value: 10, prob: 0.4 },
+      { name: "storage bin", value: 15, prob: 0.3 },
+      { name: "extra 32-piece set", value: 30, prob: 0.12 },
+    ],
+    defects: [
+      { id: "pieces-missing", fact: "About {4-10} pieces are missing.", impact: 0.08, conditions: ["good", "fair"], ask: "piece count", dealbreaker: "misleading_bundle" },
+      { id: "cracked-tile", fact: "One tile is cracked, and a loose magnet could come out.", impact: 0.06, conditions: ["fair"], ask: "cracked tiles", dealbreaker: "safety" },
+      { id: "scratched", fact: "The tiles are scuffed and less clear than new.", impact: 0.04, conditions: ["like_new", "good", "fair"], ask: "scratches" },
+      { id: "mixed-brand", fact: "A few of the tiles are a knockoff brand mixed in.", impact: 0.05, conditions: ["good", "fair"], ask: "all genuine Magna-Tiles", dealbreaker: "non_genuine_part" },
+      { id: "sticker-residue", fact: "Some tiles have sticker residue on them.", impact: 0.02, conditions: ["like_new", "good"], ask: "stickers or residue" },
+    ],
+    sellingPoints: ["kids played with them for hours", "all pieces counted", "cleaned and sanitized", "genuine Magna-Tiles", "great for STEM play"],
+    shipClass: "medium",
+    weight: 4,
+  },
+
+  // ───────────────────────── BIKES ─────────────────────────
+  {
+    key: "aventon-level-2",
+    name: "Aventon Level.2",
+    brand: "Aventon",
+    category: "bikes",
+    emoji: "🔋",
+    kind: "e-bike",
+    aliases: ["aventon level", "level 2", "level.2", "aventon ebike", "commuter e-bike"],
+    retail: 1799,
+    used: { like_new: 0.65, good: 0.52, fair: 0.38 },
+    forParts: 0.15,
+    axes: [
+      {
+        name: "Frame size",
+        inTitle: true,
+        options: [
+          { label: "Step-Over Regular", mult: 1, weight: 3, specs: { Fits: "riders about 5'3\"-5'10\"" } },
+          { label: "Step-Over Large", mult: 1, weight: 2.5, specs: { Fits: "riders about 5'10\"-6'4\"" } },
+          { label: "Step-Through", mult: 1, weight: 2, specs: { Fits: "riders about 4'11\"-5'10\"" } },
+        ],
+      },
+      {
+        name: "Color",
+        options: [
+          { label: "Stealth Black", mult: 1, weight: 2 },
+          { label: "Cool Gray", mult: 1, weight: 1 },
+          { label: "Fire Black", mult: 1, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Motor: "500W rear hub (750W peak)", Battery: "48V 15Ah (672Wh)", Range: "up to 60 miles", Brakes: "Hydraulic disc", Class: "Class 3, 28 mph", Sensor: "Torque sensor" },
+    extras: [
+      { name: "original charger", value: 60, prob: 0.9 },
+      { name: "U-lock", value: 40, prob: 0.3 },
+      { name: "rear rack bag", value: 25, prob: 0.2 },
+      { name: "helmet", value: 30, prob: 0.2 },
+    ],
+    defects: [
+      { id: "battery-capacity", fact: "The battery is about {2-4} years old and holds roughly {62-78}% of its original capacity; real range is about {20-32} miles.", impact: 0.18, conditions: ["good", "fair"], ask: "battery age and range", dealbreaker: "battery_worn" },
+      { id: "battery-ok", fact: "The battery is about {1-2} years old and still gets about {40-50} miles per charge.", impact: 0.02, conditions: ["like_new", "good"], ask: "battery age and range" },
+      { id: "display-scratch", fact: "The color display has scratches but reads fine.", impact: 0.02, conditions: ["good", "fair"], ask: "display condition" },
+      { id: "app-locked", fact: "The bike is still registered to my Aventon app account and I can't find the login to release it.", impact: 0.08, conditions: ["like_new", "good"], ask: "app registration transfer", dealbreaker: "locked" },
+      { id: "no-charger", fact: "The original charger is missing; I've been using a third-party charger.", impact: 0.06, conditions: ["good", "fair"], ask: "charger included", dealbreaker: "non_genuine_part" },
+      { id: "motor-cutout", fact: "The motor occasionally cuts out over bumps, which looks like a loose connector.", impact: 0.25, conditions: ["fair"], ask: "motor issues", dealbreaker: "not_working" },
+      { id: "pads-worn", fact: "Brake pads are nearly worn out.", impact: 0.03, conditions: ["like_new", "good", "fair"], ask: "brake pad wear" },
+      { id: "mileage", fact: "Odometer reads about {1500-3500} miles; the chain and cassette are worn.", impact: 0.05, conditions: ["good", "fair"], ask: "mileage" },
+    ],
+    sellingPoints: ["torque sensor feels natural", "28 mph class 3", "great commuter", "lights, fenders and rack included", "garage kept"],
+    shipClass: "large",
+    weight: 4,
+  },
+  {
+    key: "lectric-xp-3",
+    name: "Lectric XP 3.0",
+    brand: "Lectric eBikes",
+    category: "bikes",
+    emoji: "🔋",
+    kind: "e-bike",
+    aliases: ["lectric xp", "xp 3.0", "lectric ebike", "folding e-bike", "lectric"],
+    retail: 999,
+    used: { like_new: 0.66, good: 0.53, fair: 0.38 },
+    forParts: 0.15,
+    axes: [
+      {
+        name: "Frame size",
+        inTitle: true,
+        options: [
+          { label: "Step-Thru", mult: 1, weight: 3, specs: { Fits: "riders about 4'10\"-6'2\" (one size, low standover)" } },
+          { label: "High-Step", mult: 1, weight: 2, specs: { Fits: "riders about 5'1\"-6'4\" (one size)" } },
+        ],
+      },
+      {
+        name: "Battery",
+        options: [
+          { label: "Standard 48V 10.4Ah", mult: 1, weight: 3, specs: { Range: "up to 45 miles" } },
+          { label: "Long-Range 48V 14Ah", mult: 1.25, weight: 1.5, specs: { Range: "up to 65 miles" } },
+        ],
+      },
+      {
+        name: "Color",
+        options: [
+          { label: "Black", mult: 1, weight: 3 },
+          { label: "White", mult: 1, weight: 1.5 },
+          { label: "Sky Blue", mult: 1, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Motor: "500W rear hub (1,092W peak)", Wheels: "20\" x 3\" fat tires", Brakes: "Mechanical disc", Class: "Class 2, 20 mph (unlocks to 28)", Fold: "Folds in half" },
+    extras: [
+      { name: "original charger", value: 50, prob: 0.9 },
+      { name: "rear rack and fenders", value: 30, prob: 0.6 },
+      { name: "front basket", value: 25, prob: 0.2 },
+      { name: "second battery", value: 300, prob: 0.06 },
+    ],
+    defects: [
+      { id: "battery-capacity", fact: "The battery is {2-3} years old and holds about {60-75}% of its original capacity; I get about {15-25} miles now.", impact: 0.2, conditions: ["good", "fair"], ask: "battery age and range", dealbreaker: "battery_worn" },
+      { id: "battery-ok", fact: "The battery still gets about {35-45} miles per charge.", impact: 0.02, conditions: ["like_new", "good"], ask: "battery age and range" },
+      { id: "fold-latch", fact: "The frame fold latch has a bit of play and needs adjusting.", impact: 0.06, conditions: ["good", "fair"], ask: "fold latch", dealbreaker: "safety" },
+      { id: "brakes-rub", fact: "The disc brakes rub slightly and need an adjustment.", impact: 0.02, conditions: ["like_new", "good", "fair"], ask: "brakes" },
+      { id: "flat-tire", fact: "The rear tire has a slow leak.", impact: 0.02, conditions: ["good", "fair"], ask: "tires" },
+      { id: "throttle-dead", fact: "The throttle stopped working; pedal assist still works.", impact: 0.12, conditions: ["fair"], ask: "throttle and pedal assist", dealbreaker: "not_working" },
+      { id: "rust", fact: "There's surface rust on the chain and bolts from being stored outside.", impact: 0.05, conditions: ["fair"], ask: "storage and rust" },
+    ],
+    sellingPoints: ["folds to fit in a trunk", "fat tires, super comfy", "great value e-bike", "throttle and pedal assist", "fits most heights"],
+    shipClass: "large",
+    weight: 5,
+  },
+  {
+    key: "tern-link-d8",
+    name: "Tern Link D8",
+    brand: "Tern",
+    category: "bikes",
+    emoji: "🚲",
+    kind: "folding bike",
+    aliases: ["tern link", "link d8", "tern folding bike", "folding bike", "tern"],
+    retail: 899,
+    used: { like_new: 0.7, good: 0.58, fair: 0.42 },
+    forParts: 0.1,
+    axes: [
+      {
+        name: "Frame size",
+        inTitle: true,
+        options: [{ label: "One size (folding)", mult: 1, specs: { Fits: "riders about 4'10\"-6'3\" with the adjustable stem and post" } }],
+      },
+      {
+        name: "Color",
+        options: [
+          { label: "Gloss Black", mult: 1, weight: 2 },
+          { label: "Matte Silver", mult: 1, weight: 1.5 },
+          { label: "Blue", mult: 1, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Wheels: "20\"", Drivetrain: "Shimano 1x8", Brakes: "V-brakes", Weight: "about 27 lb", Fold: "about 10 seconds" },
+    extras: [
+      { name: "rear rack", value: 30, prob: 0.4 },
+      { name: "fenders", value: 20, prob: 0.5 },
+      { name: "carry bag", value: 40, prob: 0.15 },
+    ],
+    defects: [
+      { id: "hinge-play", fact: "The frame hinge has a small amount of play and clicks under hard pedaling.", impact: 0.08, conditions: ["good", "fair"], ask: "hinge play or creaks", dealbreaker: "safety" },
+      { id: "fold-scuffs", fact: "There are scuffs on the frame where it touches when folded.", impact: 0.02, conditions: ["like_new", "good", "fair"], ask: "cosmetic condition" },
+      { id: "pads-worn", fact: "Brake pads are nearly worn out.", impact: 0.03, conditions: ["like_new", "good", "fair"], ask: "brake pad wear" },
+      { id: "chain-worn", fact: "The chain and cassette are worn after daily commuting.", impact: 0.04, conditions: ["good", "fair"], ask: "drivetrain wear" },
+      { id: "magnet-missing", fact: "The magnet that holds the fold together is missing.", impact: 0.03, conditions: ["good", "fair"], ask: "fold magnet" },
+      { id: "rust-bolts", fact: "There's light rust on the bolts from storage on a balcony.", impact: 0.03, conditions: ["fair"], ask: "rust" },
+    ],
+    sellingPoints: ["folds in seconds", "perfect for train commuting", "fits under a desk", "rides like a real bike", "fenders and rack included"],
+    shipClass: "large",
+    weight: 3,
+  },
+  {
+    key: "dahon-mariner-d8",
+    name: "Dahon Mariner D8",
+    brand: "Dahon",
+    category: "bikes",
+    emoji: "🚲",
+    kind: "folding bike",
+    aliases: ["dahon mariner", "mariner d8", "dahon folding bike", "folding bike", "dahon"],
+    retail: 799,
+    used: { like_new: 0.66, good: 0.54, fair: 0.4 },
+    forParts: 0.1,
+    axes: [
+      {
+        name: "Frame size",
+        inTitle: true,
+        options: [{ label: "One size (folding)", mult: 1, specs: { Fits: "riders about 4'8\"-6'3\" with the telescoping stem" } }],
+      },
+      {
+        name: "Color",
+        options: [
+          { label: "Silver", mult: 1, weight: 2 },
+          { label: "Black", mult: 1, weight: 1.5 },
+        ],
+      },
+    ],
+    baseSpecs: { Wheels: "20\"", Drivetrain: "Shimano 1x8", Frame: "Corrosion-resistant aluminum", Weight: "about 26 lb" },
+    extras: [
+      { name: "rear rack", value: 25, prob: 0.6 },
+      { name: "fenders", value: 20, prob: 0.6 },
+      { name: "carry bag", value: 30, prob: 0.15 },
+    ],
+    defects: [
+      { id: "hinge-play", fact: "The handlebar post hinge has some play and needs the clamp adjusted.", impact: 0.07, conditions: ["good", "fair"], ask: "hinge play", dealbreaker: "safety" },
+      { id: "salt-corrosion", fact: "There is some corrosion on the bolts and chain from riding near the ocean.", impact: 0.05, conditions: ["fair"], ask: "rust or corrosion" },
+      { id: "pads-worn", fact: "Brake pads need replacing soon.", impact: 0.03, conditions: ["like_new", "good", "fair"], ask: "brake pad wear" },
+      { id: "fold-scuffs", fact: "Scuffs on the frame and fenders from folding.", impact: 0.02, conditions: ["like_new", "good", "fair"], ask: "cosmetic condition" },
+      { id: "shifting", fact: "Shifting is slow into the easiest gear and needs a tune.", impact: 0.03, conditions: ["good", "fair"], ask: "shifting" },
+    ],
+    sellingPoints: ["great for a boat or RV", "folds small", "rust resistant", "8 speeds handle hills", "rack and fenders included"],
+    shipClass: "large",
+    weight: 3,
+  },
+  {
+    key: "prevelo-alpha-four",
+    name: "Prevelo Alpha Four",
+    brand: "Prevelo",
+    category: "bikes",
+    emoji: "🚲",
+    kind: "kids bike",
+    aliases: ["prevelo", "alpha four", "prevelo alpha 4", "24 inch kids bike", "kids bike"],
+    retail: 499,
+    used: { like_new: 0.72, good: 0.6, fair: 0.45 },
+    axes: [
+      {
+        name: "Frame size",
+        inTitle: true,
+        options: [{ label: "24\" wheels", mult: 1, specs: { Fits: "kids about 50\"-60\" tall, roughly ages 8-12" } }],
+      },
+      {
+        name: "Color",
+        options: [
+          { label: "Blue", mult: 1, weight: 1 },
+          { label: "Red", mult: 1, weight: 1 },
+          { label: "Teal", mult: 1, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Frame: "Lightweight aluminum, about 21 lb", Drivetrain: "Shimano 1x8", Brakes: "Mechanical disc", Wheels: "24\"" },
+    extras: [
+      { name: "kickstand", value: 10, prob: 0.4 },
+      { name: "kids helmet", value: 25, prob: 0.25 },
+    ],
+    defects: [
+      { id: "scratches", fact: "Scratches on the frame and crank arms from being dropped in the driveway.", impact: 0.03, conditions: ["like_new", "good", "fair"], ask: "cosmetic condition" },
+      { id: "tires-worn", fact: "Rear tire is worn from skidding.", impact: 0.03, conditions: ["good", "fair"], ask: "tire condition" },
+      { id: "brake-adjust", fact: "The rear brake needs adjusting; the lever pulls close to the bar.", impact: 0.04, conditions: ["good", "fair"], ask: "brakes", dealbreaker: "safety" },
+      { id: "grips-torn", fact: "The grips are torn on the ends.", impact: 0.01, conditions: ["like_new", "good", "fair"], ask: "grips" },
+      { id: "shifting-skip", fact: "The chain skips in a couple of gears; the derailleur needs a tune.", impact: 0.04, conditions: ["fair"], ask: "shifting" },
+    ],
+    sellingPoints: ["super light for a kid", "disc brakes", "my kid outgrew it", "holds value well", "ready to ride"],
+    shipClass: "large",
+    weight: 3,
+  },
+  {
+    key: "trek-precaliber-24",
+    name: "Trek Precaliber 24",
+    brand: "Trek",
+    category: "bikes",
+    emoji: "🚲",
+    kind: "kids bike",
+    aliases: ["precaliber 24", "trek precaliber", "trek kids bike", "24 inch kids bike", "kids bike"],
+    retail: 440,
+    used: { like_new: 0.65, good: 0.52, fair: 0.38 },
+    axes: [
+      {
+        name: "Frame size",
+        inTitle: true,
+        options: [{ label: "24\" wheels", mult: 1, specs: { Fits: "kids about 4'1\"-4'11\" tall, roughly ages 8-12" } }],
+      },
+      {
+        name: "Model",
+        options: [
+          { label: "8-speed", mult: 1, weight: 3 },
+          { label: "8-speed with suspension fork", mult: 1.1, weight: 1.5 },
+        ],
+      },
+      {
+        name: "Color",
+        options: [
+          { label: "Matte Dnister Black", mult: 1, weight: 2 },
+          { label: "Purple", mult: 1, weight: 1 },
+          { label: "Viper Red", mult: 1, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Frame: "Alpha Silver aluminum", Drivetrain: "Shimano 1x8", Brakes: "Linear-pull rim brakes", Wheels: "24\"" },
+    extras: [
+      { name: "kickstand", value: 10, prob: 0.5 },
+      { name: "kids helmet", value: 25, prob: 0.25 },
+    ],
+    defects: [
+      { id: "scratches", fact: "Scratches and chips on the frame from being dropped.", impact: 0.03, conditions: ["like_new", "good", "fair"], ask: "cosmetic condition" },
+      { id: "tires-worn", fact: "The tires are worn and the rear has a slow leak.", impact: 0.03, conditions: ["good", "fair"], ask: "tire condition" },
+      { id: "brake-adjust", fact: "The brakes are soft and need adjusting.", impact: 0.04, conditions: ["good", "fair"], ask: "brakes", dealbreaker: "safety" },
+      { id: "grips-torn", fact: "The grips are torn and the saddle has a scuff.", impact: 0.01, conditions: ["like_new", "good", "fair"], ask: "grips and saddle" },
+      { id: "fork-stiff", fact: "The suspension fork is stiff and barely moves.", impact: 0.03, conditions: ["fair"], ask: "fork" },
+      { id: "rust", fact: "The chain is rusty from being left outside.", impact: 0.03, conditions: ["fair"], ask: "rust" },
+    ],
+    sellingPoints: ["outgrown, still great", "8 gears for hills", "Trek quality", "kickstand included", "ready to ride"],
+    shipClass: "large",
+    weight: 4,
+  },
+  {
+    key: "trek-marlin-7",
+    name: "Trek Marlin 7",
+    brand: "Trek",
+    category: "bikes",
+    emoji: "🚵",
+    kind: "mountain bike",
+    aliases: ["marlin 7", "trek marlin", "trek mountain bike", "hardtail", "mtb"],
+    retail: 1149,
+    used: { like_new: 0.72, good: 0.6, fair: 0.46 },
+    forParts: 0.1,
+    axes: [
+      {
+        name: "Frame size",
+        inTitle: true,
+        options: [
+          ...mtbSizes(),
+          { label: "XS (27.5\" wheels)", mult: 1, weight: 0.8, specs: { Fits: "riders about 4'10\"-5'1\"" } },
+        ],
+      },
+      {
+        name: "Color",
+        options: [
+          { label: "Matte Dnister Black", mult: 1, weight: 2 },
+          { label: "Galactic Grey", mult: 1, weight: 1.5 },
+          { label: "Lithium Grey", mult: 1, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Frame: "Alpha Silver aluminum hardtail", Fork: "RockShox Judy 100mm", Drivetrain: "Shimano Deore 1x10", Brakes: "Hydraulic disc", Wheels: "29\"" },
+    extras: [
+      { name: "flat pedals", value: 20, prob: 0.5 },
+      { name: "dropper post upgrade", value: 80, prob: 0.12 },
+      { name: "bottle cage", value: 5, prob: 0.5 },
+    ],
+    defects: [
+      ...bikeWear,
+      { id: "fork-service", fact: "The fork hasn't been serviced in {2-4} years and feels sticky.", impact: 0.05, conditions: ["good", "fair"], ask: "fork service history" },
+    ],
+    sellingPoints: ["air fork, real trail bike", "1x10, simple shifting", "ridden gently", "tubeless ready", "great first mountain bike"],
+    shipClass: "large",
+    weight: 5,
+  },
+  {
+    key: "giant-talon-1",
+    name: "Giant Talon 1",
+    brand: "Giant",
+    category: "bikes",
+    emoji: "🚵",
+    kind: "mountain bike",
+    aliases: ["talon 1", "giant talon", "giant mountain bike", "hardtail", "mtb"],
+    retail: 1050,
+    used: { like_new: 0.7, good: 0.58, fair: 0.44 },
+    forParts: 0.1,
+    axes: [
+      { name: "Frame size", inTitle: true, options: mtbSizes() },
+      {
+        name: "Color",
+        options: [
+          { label: "Black", mult: 1, weight: 2 },
+          { label: "Gray", mult: 1, weight: 1 },
+          { label: "Blue", mult: 1, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Frame: "ALUXX aluminum hardtail", Fork: "SR Suntour 100mm", Drivetrain: "Shimano Deore 1x10", Brakes: "Hydraulic disc", Wheels: "29\" (27.5\" on S)" },
+    extras: [
+      { name: "flat pedals", value: 20, prob: 0.5 },
+      { name: "bottle cage", value: 5, prob: 0.5 },
+      { name: "phone mount", value: 10, prob: 0.2 },
+    ],
+    defects: [
+      ...bikeWear,
+      { id: "fork-lockout", fact: "The fork lockout lever no longer locks out completely.", impact: 0.03, conditions: ["good", "fair"], ask: "fork lockout" },
+    ],
+    sellingPoints: ["trail ready", "hydraulic brakes", "barely ridden", "good for beginners", "lightweight aluminum frame"],
+    shipClass: "large",
+    weight: 4,
+  },
+  {
+    key: "cannondale-quick-4",
+    name: "Cannondale Quick 4",
+    brand: "Cannondale",
+    category: "bikes",
+    emoji: "🚲",
+    kind: "hybrid bike",
+    aliases: ["quick 4", "cannondale quick", "cannondale hybrid", "hybrid bike", "commuter bike"],
+    retail: 775,
+    used: { like_new: 0.7, good: 0.58, fair: 0.44 },
+    forParts: 0.1,
+    axes: [
+      { name: "Frame size", inTitle: true, options: mtbSizes() },
+      {
+        name: "Color",
+        options: [
+          { label: "Black Pearl", mult: 1, weight: 2 },
+          { label: "Slate Gray", mult: 1, weight: 1 },
+          { label: "Mantis", mult: 1, weight: 1 },
+        ],
+      },
+    ],
+    baseSpecs: { Frame: "SmartForm C3 aluminum", Drivetrain: "microSHIFT 1x9", Brakes: "Mechanical disc", Wheels: "700c" },
+    extras: [
+      { name: "fenders", value: 20, prob: 0.3 },
+      { name: "rear rack", value: 30, prob: 0.25 },
+      { name: "U-lock", value: 30, prob: 0.3 },
+    ],
+    defects: [
+      ...bikeWear,
+      { id: "wheel-true", fact: "The rear wheel is slightly out of true.", impact: 0.03, conditions: ["good", "fair"], ask: "wheel condition" },
+    ],
+    sellingPoints: ["great commuter", "upright and comfy", "disc brakes stop in the rain", "low miles", "recently tuned up"],
+    shipClass: "large",
+    weight: 4,
+  },
+  {
+    key: "giant-contend-ar-3",
+    name: "Giant Contend AR 3",
+    brand: "Giant",
+    category: "bikes",
+    emoji: "🚴",
+    kind: "road bike",
+    aliases: ["contend ar 3", "giant contend", "giant road bike", "endurance road bike", "road bike"],
+    retail: 1100,
+    used: { like_new: 0.72, good: 0.6, fair: 0.46 },
+    forParts: 0.1,
+    axes: [
+      {
+        name: "Frame size",
+        inTitle: true,
+        options: [
+          { label: "M", mult: 1, weight: 3, specs: { Fits: "riders about 5'7\"-5'11\"" } },
+          { label: "S", mult: 1, weight: 2, specs: { Fits: "riders about 5'3\"-5'7\"" } },
+          { label: "XS", mult: 1, weight: 1, specs: { Fits: "riders about 5'0\"-5'4\"" } },
+          { label: "M/L", mult: 1, weight: 2, specs: { Fits: "riders about 5'10\"-6'1\"" } },
+          { label: "L", mult: 1, weight: 1.5, specs: { Fits: "riders about 6'0\"-6'3\"" } },
+          { label: "XL", mult: 1, weight: 0.8, specs: { Fits: "riders about 6'2\"-6'6\"" } },
+        ],
+      },
+      {
+        name: "Color",
+        options: [
+          { label: "Black", mult: 1, weight: 2 },
+          { label: "Cold Iron", mult: 1, weight: 1.5 },
+        ],
+      },
+    ],
+    baseSpecs: { Frame: "ALUXX aluminum, endurance geometry", Groupset: "Shimano Sora 2x9", Brakes: "Mechanical disc", Wheels: "700c x 32mm tubeless-ready" },
+    extras: [
+      { name: "pedals", value: 25, prob: 0.6 },
+      { name: "bottle cages", value: 10, prob: 0.5 },
+      { name: "saddle bag and spare tube", value: 10, prob: 0.4 },
+    ],
+    defects: [
+      ...bikeWear,
+      { id: "bar-tape", fact: "The bar tape is torn on both sides from leaning it on walls.", impact: 0.02, conditions: ["like_new", "good", "fair"], ask: "bar tape" },
+    ],
+    sellingPoints: ["comfy endurance road bike", "wide tires, fits 38mm", "disc brakes", "great for gravel paths too", "ready to ride"],
+    shipClass: "large",
+    weight: 4,
+  },
+];
+
+// Extra spec options for existing families. Axis with an existing name merges
+// (options appended); a new axis name is added (first option is its base).
+export const MORE_HOME_LIFE_OPTIONS: Record<string, SpecAxis[]> = {
+  "aeron-remastered": [
+    {
+      name: "Color",
+      options: [
+        { label: "Onyx Ultra Matte", mult: 1.04, weight: 0.8 },
+        { label: "Glacier", mult: 1.04, weight: 0.5 },
+      ],
+    },
+  ],
+  "steelcase-leap-v2": [
+    { name: "Upholstery", options: [{ label: "Fabric, blue", mult: 1, weight: 0.8 }, { label: "Fabric, red", mult: 1, weight: 0.5 }] },
+  ],
+  "steelcase-gesture": [
+    {
+      name: "Back",
+      options: [
+        { label: "Standard back", mult: 1, weight: 4 },
+        { label: "Shell back", mult: 1.04, weight: 1 },
+      ],
+    },
+  ],
+  "secretlab-titan": [
+    {
+      name: "Edition",
+      options: [
+        { label: "Standard colorway", mult: 1, weight: 4 },
+        { label: "Licensed edition (game or esports skin)", mult: 1.05, weight: 1 },
+      ],
+    },
+  ],
+  "ikea-markus": [{ name: "Color", options: [{ label: "Glose black leather", mult: 1.15, weight: 0.5 }] }],
+  "uplift-v2": [
+    {
+      name: "Desktop size",
+      options: [
+        { label: "48\" x 24\"", mult: 0.85, weight: 1, specs: { Dimensions: "48\" W x 24\" D" } },
+        { label: "60\" x 24\"", mult: 0.95, weight: 1, specs: { Dimensions: "60\" W x 24\" D" } },
+      ],
+    },
+    { name: "Top", options: [{ label: "Rubberwood", mult: 1.1, weight: 0.8 }] },
+  ],
+  "fully-jarvis": [
+    { name: "Desktop size", options: [{ label: "80\" x 30\"", mult: 1.2, weight: 0.6, specs: { Dimensions: "80\" W x 30\" D" } }] },
+    { name: "Top", options: [{ label: "Solid walnut hardwood", mult: 1.45, weight: 0.5 }] },
+    {
+      name: "Frame",
+      options: [
+        { label: "Black frame", mult: 1, weight: 3 },
+        { label: "White frame", mult: 1, weight: 1.5 },
+        { label: "Silver frame", mult: 1, weight: 1 },
+      ],
+    },
+  ],
+  "ikea-bekant": [{ name: "Finish", options: [{ label: "Black stained ash veneer", mult: 1.1, weight: 0.6 }] }],
+  "westelm-harmony": [
+    {
+      name: "Fabric",
+      options: [
+        { label: "Distressed velvet", mult: 0.98, weight: 1.5 },
+        { label: "Performance chenille tweed", mult: 1.02, weight: 1.5 },
+      ],
+    },
+  ],
+  "ikea-kivik": [
+    {
+      name: "Fabric",
+      options: [
+        { label: "Kelinge beige", mult: 1, weight: 1.5 },
+        { label: "Tibbleby beige/gray", mult: 1.03, weight: 1 },
+      ],
+    },
+    { name: "Configuration", options: [{ label: "U-shaped sectional", mult: 1.75, weight: 0.6, specs: { Width: "about 120 inches", Seats: "6" } }] },
+  ],
+  "article-sven": [
+    {
+      name: "Upholstery",
+      options: [
+        { label: "Charme chocolat leather", mult: 1.1, weight: 1.5 },
+        { label: "Charme black leather", mult: 1.1, weight: 1 },
+        { label: "Briar gray fabric", mult: 0.95, weight: 1 },
+      ],
+    },
+  ],
+  "kallax-4x4": [{ name: "Finish", options: [{ label: "High-gloss white", mult: 1.15, weight: 0.6 }] }],
+  "queen-platform-bed": [{ name: "Size", options: [{ label: "California King", mult: 1.28, weight: 0.5, specs: { Mattress: "Fits 72\" x 84\" California king mattress" } }] }],
+  "trek-fx2": [
+    { name: "Color", options: [{ label: "Lithium Grey", mult: 1, weight: 1 }, { label: "Mulberry", mult: 1, weight: 0.6 }] },
+    {
+      name: "Frame style",
+      options: [
+        { label: "Standard", mult: 1, weight: 3 },
+        { label: "Stagger (step-through)", mult: 1, weight: 1.2 },
+      ],
+    },
+  ],
+  "uppababy-vista": [
+    { name: "Color", options: [{ label: "Greyson (charcoal melange)", mult: 1, weight: 1.5 }, { label: "Declan (oat melange)", mult: 1, weight: 1 }] },
+    { name: "Configuration", options: [{ label: "with seat, bassinet and RumbleSeat", mult: 1.3, weight: 0.6 }] },
+  ],
+};

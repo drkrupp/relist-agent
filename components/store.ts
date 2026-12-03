@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Order, Thread } from "@/lib/types";
 
 // Browser-side state. The platform keeps conversations, orders and the agent
-// session in localStorage, so the deployment needs no database.
+// session in localStorage, so the deployment needs no database. Each browser
+// has its own data.
 
 export const KEYS = {
   town: "relist.town",
@@ -12,6 +13,20 @@ export const KEYS = {
   orders: "relist.orders.v1",
   agent: "relist.agent.v1",
 };
+
+// One-time: during the short-lived accounts version, data was saved under
+// "relist.u.<name>.<key>". Move the first such copy back to the plain key.
+if (typeof window !== "undefined") {
+  try {
+    const ls = window.localStorage;
+    for (const k of Object.values(KEYS)) {
+      const suffix = k.slice("relist.".length);
+      const old = Object.keys(ls).find((x) => x.startsWith("relist.u.") && x.endsWith(`.${suffix}`));
+      if (old && ls.getItem(k) == null) ls.setItem(k, ls.getItem(old)!);
+    }
+    for (const x of Object.keys(ls)) if (x.startsWith("relist.u.")) ls.removeItem(x);
+  } catch {}
+}
 
 const listeners = new Set<() => void>();
 

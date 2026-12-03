@@ -1,12 +1,16 @@
+import { isBrief } from "@/lib/agent/brief";
 import { runAgent, type AgentRequest } from "@/lib/agent/loop";
-import type { AgentEvent } from "@/lib/agent/tools";
+import type { AgentEvent } from "@/lib/agent/events";
 import { TOWNS } from "@/lib/geo";
+import { addSpend, checkLlmLimits } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 export const maxDuration = 300; // the agent may run several model + seller calls
 
 // Streams the agent's progress as newline-delimited JSON events.
 export async function POST(req: Request) {
+  const limited = await checkLlmLimits(req, "agent");
+  if (limited) return limited;
   const body = (await req.json()) as Partial<AgentRequest>;
   const message = String(body.message ?? "").slice(0, 4000).trim();
   if (!message) return Response.json({ error: "Empty message" }, { status: 400 });
@@ -14,14 +18,17 @@ export async function POST(req: Request) {
     input: Array.isArray(body.input) ? body.input : null,
     message,
     town: TOWNS.some((t) => t.name === body.town) ? body.town! : "Cambridge",
-    maxBudget: typeof body.maxBudget === "number" && body.maxBudget > 0 ? body.maxBudget : null,
+    brief: isBrief(body.brief) ? body.brief : null,
     threads: body.threads && typeof body.threads === "object" ? body.threads : {},
   };
 
   const encoder = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {
-      const emit = (e: AgentEvent) => controller.enqueue(encoder.encode(JSON.stringify(e) + "\n"));
+      const emit = (e: AgentEvent) => {
+        if (e.type === "done") void addSpend(e.usage.agent.usd + e.usage.sellers.usd); // counts toward the daily cap
+        controller.enqueue(encoder.encode(JSON.stringify(e) + "\n"));
+      };
       try {
         await runAgent(request, emit);
       } catch (e: any) {

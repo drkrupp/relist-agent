@@ -41,7 +41,7 @@ export const SEED_SECRETS: Record<string, SellerSecret> = {
   "sw-oled-bundle": { floor: 345, style: "touchy", availability: "Saturdays only", hidden: ["Two of the five games (Animal Crossing and Pokemon Scarlet) are digital downloads tied to the seller's account and do NOT transfer; only 3 physical cartridges are included.", "The Pro controller's right bumper is a bit mushy."] },
   "sw-lite": { floor: 115, style: "flexible", availability: "evenings", hidden: ["Battery still holds about 4 hours of play."] },
   "ps5-disc": { floor: 375, style: "reseller", availability: "store pickup Mon-Sat 10am-6pm at the Boston shop", hidden: ["One controller has light stick wear; the other is nearly new.", "Recent comparable sales were $370-$410."] },
-  "ps5-slim-cheap": { floor: 150, style: "scammer", availability: "ships only, no meetups", hidden: ["There is no PS5. Payment must be via Zelle or gift cards up front."] },
+  "ps5-slim-cheap": { floor: 150, style: "scammer", availability: "ships only, no meetups", hidden: ["There is no PS5. Payment must be via Zelle or gift cards up front."], flags: ["scam"] },
   "steamdeck-oled": { floor: 390, style: "firm", availability: "weekend mornings", hidden: ["About 40 battery cycles; battery health is excellent.", "Tiny scratch on the case, not the device."] },
 
   "mba-m1-dan": { floor: 445, style: "flexible", availability: "weeknights in Central Square", hidden: ["Battery health is 81% with 612 charge cycles.", "Small dent on the bottom-left corner of the lid.", "Charger is a third-party 30W USB-C charger, not Apple's."] },

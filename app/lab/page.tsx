@@ -1,4 +1,8 @@
+import { cookies } from "next/headers";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { LAB_COOKIE, labUnlocked } from "@/lib/auth";
+import { STYLES } from "@/lib/data/gen-types";
 import { LISTINGS } from "@/lib/data/listings";
 import { getTraits, SECRETS } from "@/lib/data/secrets";
 import { getSeller } from "@/lib/data/sellers";
@@ -8,11 +12,13 @@ import { LabOutcomes } from "./LabOutcomes";
 export const metadata = { title: "Seller lab · Relist" };
 
 const PAGE = 60;
-const STYLES = ["flexible", "firm", "motivated", "touchy", "reseller", "scammer"];
 
 // The marketplace's "god view": every seller's private terms, and how well the
 // buyer agent (or you) did against them. The agent never sees this page's data.
 export default async function LabPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  // proxy.ts already guards /lab; checked again here because this page holds every secret
+  const jar = await cookies();
+  if (!(await labUnlocked(jar.get(LAB_COOKIE)?.value))) redirect("/lab/unlock");
   const sp = await searchParams;
   const q = (sp.q ?? "").toLowerCase();
   const style = sp.style ?? "";
@@ -121,7 +127,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
                       {s.pickupFloor != null && <div className="tiny muted">{money(s.pickupFloor)} pickup</div>}
                     </td>
                     <td>
-                      <span className={`pill ${s.style === "scammer" ? "bad" : s.style === "motivated" ? "good" : s.style === "firm" || s.style === "touchy" ? "warn" : "info"}`}>
+                      <span className={`pill ${s.style === "scammer" ? "bad" : s.style === "motivated" ? "good" : ["firm", "touchy", "competitive", "hesitant", "researcher"].includes(s.style) ? "warn" : "info"}`}>
                         {s.style}
                       </span>
                     </td>

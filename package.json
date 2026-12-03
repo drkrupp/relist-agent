@@ -10,7 +10,8 @@
     "generate": "tsx scripts/gen/generate.ts",
     "validate": "tsx --conditions=react-server scripts/gen/validate.ts",
     "polish": "tsx --conditions=react-server scripts/gen/polish.ts",
-    "images": "tsx --conditions=react-server scripts/gen/images.ts"
+    "images": "tsx --conditions=react-server scripts/gen/images.ts",
+    "check:sellers": "tsx scripts/gen/check-sellers.ts"
   },
   "dependencies": {
     "next": "16.5.0",

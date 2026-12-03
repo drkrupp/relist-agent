@@ -1,6 +1,8 @@
 import "server-only";
 import { addUsage, createResponse, emptyUsage, MODELS, outputText } from "../llm";
 import type { Thread } from "../types";
+import type { Brief } from "./brief";
+import { briefNote, extractBrief } from "./intake";
 import { SYSTEM_PROMPT } from "./prompt";
 import { type AgentEvent, runTool, TOOL_SCHEMAS, type ToolContext } from "./tools";
 
@@ -10,34 +12,58 @@ import { type AgentEvent, runTool, TOOL_SCHEMAS, type ToolContext } from "./tool
 
 export interface AgentRequest {
   input: any[] | null; // prior conversation items (from a previous "done" event)
-  message: string; // the buyer's new message
-  town: string;
-  maxBudget: number | null;
+  message: string; // the buyer's new message, in their own words
+  town: string; // the site's location setting, used unless the buyer names a town
+  brief: Brief | null; // the brief extracted so far (from a previous "brief" event)
   threads: Record<string, Thread>;
 }
 
 const MAX_TURNS = Number(process.env.MAX_AGENT_TURNS || 30);
 const MAX_SELLER_MESSAGES = Number(process.env.MAX_SELLER_MESSAGES || 12);
 
+/** Text of the last assistant message in the conversation, for the intake step. */
+function lastAssistantText(input: any[]): string | null {
+  for (let i = input.length - 1; i >= 0; i--) {
+    const it = input[i];
+    if (it?.role !== "assistant") continue;
+    if (typeof it.content === "string") return it.content;
+    const text = (it.content ?? []).filter((c: any) => c?.type === "output_text").map((c: any) => c.text).join("");
+    if (text) return text;
+  }
+  return null;
+}
+
 export async function runAgent(req: AgentRequest, emit: (e: AgentEvent) => void) {
   const agentUsage = emptyUsage();
+  const input: any[] = req.input?.length ? [...req.input] : [{ role: "developer", content: SYSTEM_PROMPT }];
+
+  // 1. Intake: read the buyer's message into a structured brief.
+  emit({ type: "status", text: "Reading your request…" });
+  const { brief, question } = await extractBrief(req.message, req.brief, lastAssistantText(input), agentUsage);
+  emit({ type: "brief", brief });
+  const town = brief.town ?? req.town;
+
+  // Missing the item (or the budget, on a first request): ask instead of searching.
+  if (question) {
+    input.push({ role: "user", content: req.message }, { role: "assistant", content: question });
+    emit({ type: "assistant", text: question });
+    emit({ type: "done", input, usage: { agent: agentUsage, sellers: emptyUsage() }, messagesLeft: MAX_SELLER_MESSAGES });
+    return;
+  }
+
+  // 2. Hard limits come from the brief and are enforced in code by the tools.
   const ctx: ToolContext = {
-    town: req.town,
-    maxBudget: req.maxBudget,
+    town,
+    maxBudget: brief.max_budget,
     threads: { ...req.threads },
     messagesLeft: MAX_SELLER_MESSAGES,
     sellerUsage: emptyUsage(),
     emit,
     presented: false,
   };
+  input.push({ role: "user", content: `${req.message}
 
-  const input: any[] = req.input?.length ? [...req.input] : [{ role: "developer", content: SYSTEM_PROMPT }];
-  input.push({
-    role: "user",
-    content: `${req.message}\n\n[Platform note: buyer is located in ${req.town}. Max total budget: ${
-      req.maxBudget != null ? `$${req.maxBudget}` : "not given"
-    }. You can send up to ${MAX_SELLER_MESSAGES} seller messages this turn.]`,
-  });
+${briefNote(brief, town, MAX_SELLER_MESSAGES)}` });
 
   let finished = false;
   for (let turn = 0; turn < MAX_TURNS; turn++) {

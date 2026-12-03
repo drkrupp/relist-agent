@@ -7,6 +7,7 @@ import { TOWNS } from "@/lib/geo";
 import { CATEGORIES } from "@/lib/types";
 import { useOrders, useThreads, useTown } from "./store";
 
+
 function SearchBar() {
   const router = useRouter();
   const params = useSearchParams();

@@ -8,7 +8,9 @@ Goal: a market big and varied enough that the agent has to search, compare and j
 
 Result: 900 listings (the 54 hand-made trap listings plus 846 generated), 238 sellers, 114 product families in 12 categories, 1,216 sold comps, 14 scams and 25 already-sold listings.
 
-**Generator** (`scripts/gen/generate.ts`): seeded and deterministic, so the data is identical for everyone. Descriptions come from templates and can then be **rewritten by GPT through Parley** (`scripts/gen/polish.ts`, `gpt-6-sol` by default, about $2.60 for all of them). The rewrites go into an overlay, `data/polished.json`. A rewrite applies only while its draft is unchanged, and any rewrite that drops a number from its draft is rejected.
+**Then grown to 4,996** (`GROW_TO`): 1,282 sellers (124 pro resellers), every product family with 7–30 listings (median 22), 75 scams, 151 already sold, and eight more seller personalities (haggler, sentimental, competitive, hesitant, bluffer, researcher, chatty, flaky). The catalog then grew to 246 families: 132 more brands, so 65 of 67 kinds of product come in 2–6 brands, and extra spec options for 65 existing families. The original 900 listings are unchanged apart from 16 placeholder fixes; 830 descriptions are polished so far.
+
+**Generator** (`scripts/gen/generate.ts`): seeded and deterministic, so the data is identical for everyone. Descriptions come from templates and can then be **rewritten by GPT through Parley** (`scripts/gen/polish.ts`, `gpt-6-sol` by default, about $0.003 per description). The rewrites go into an overlay, `data/polished.json`. A rewrite applies only while its draft is unchanged, and any rewrite that drops a number from its draft is rejected.
 
 Output is committed JSON:
 
@@ -76,7 +78,10 @@ Goal: reward the agent for writing like a considerate person (short, specific, w
 - Trait counts generated in Phase 1: indifferent 130, wary 65, hostile 35, friendly 8. They are stored in `secrets.json` (`sellers[id].aiAttitude`) but not yet used by the seller simulator.
 - The Lab shows suspicion per thread. A message-style lint tool for the agent is optional.
 
-## Phase 3: one-prompt intake
+## Phase 3: one-prompt intake ✅ (done on `dev`)
+
+Implemented in `lib/agent/intake.ts` + `lib/agent/brief.ts`. The UI has one text box, a read-only "What I understood" card, and example prompts. Not done: editable chips (correcting by message works), the ~30-phrasing extraction test set.
+
 
 Goal: the user types one sentence ("need a cheap switch oled for my kid, under 250, I'm in somerville and can drive") and the system extracts the brief.
 
