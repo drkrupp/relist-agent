@@ -63,12 +63,12 @@ Size knobs (environment variables for `npm run generate`): `TOTAL` (base listing
 
 ## Backlog (pick from here)
 
-1. **Sellers react to robotic writing** (PLAN.md, Phase 2). `aiAttitude` is generated (indifferent 130, wary 65, hostile 35, friendly 8) but not used yet.
+1. **Sellers react to robotic writing** (PLAN.md, Phase 2). `aiAttitude` is generated (indifferent 721, wary 340, hostile 163, friendly 58 across the 1,282 sellers) but not used yet.
    - Have the seller simulator also return a `bot_suspicion` score (0–1).
    - Let code act on it: wary sellers raise their floor 5–10% when it's above 0.7, and hostile sellers stop replying.
    - Sellers never ask "are you a bot?"; they judge only by writing style.
    - Show the score in `/lab`.
-2. ~~**Thin categories.**~~ Done: every family has 5+ listings for sale and every validate scenario hits the 60-candidate cap. Brands are now varied too (246 families, 2–5 brands per kind). Still to do: cheaper everyday items (lamps, textbooks, clothing) as new kinds, and more varied titles (3,741 distinct of 4,996).
+2. ~~**Thin categories.**~~ Done: every family has 5+ listings for sale and every validate scenario hits the 60-candidate cap. Brands are now varied too (246 families, 2–6 brands per kind). Still to do: cheaper everyday items (lamps, textbooks, clothing) as new kinds, and more varied titles (3,741 distinct of 4,996).
 3. **More trap types**, for example a bundle that's missing a piece, a "price firm" seller who actually isn't (done: `bluffer`), a listing whose title and specs disagree, or a seller who goes quiet. Add each to a seed or generator rule and to `validate.ts`.
 4. **Seller realism**: response delays, sellers who mention another interested buyer (truthfully, when one exists; `competitive` currently claims it regardless), sellers who change pickup windows (partly done: `flaky`).
 5. **Coordinate with images**: the images person needs each listing's family, variant and condition. See `docs/roles/images.md`.

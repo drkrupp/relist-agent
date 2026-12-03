@@ -47,7 +47,7 @@ npm run dev                  # http://localhost:3000
 
 The listings are generated, not hand-written. Everything lives in `scripts/gen/`.
 
-- **Catalog**: `catalog/` holds 246 product families from 2–5 brands per kind of product: the original 114 (`group-*.ts`, `example.ts`) and 132 more (`more-*.ts`), plus extra spec options for 65 of the originals. The original 900 listings draw only from the original 114; the grown listings draw from all of them. Each family has retail and used prices, spec axes that change its value, extras, a defect pool and selling points.
+- **Catalog**: `catalog/` holds 246 product families from 2–6 brands per kind of product: the original 114 (`group-*.ts`, `example.ts`) and 132 more (`more-*.ts`), plus extra spec options for 65 of the originals. The original 900 listings draw only from the original 114; the grown listings draw from all of them. Each family has retail and used prices, spec axes that change its value, extras, a defect pool and selling points.
 - **Generator**: `generate.ts` is seeded and deterministic. For every listing it draws:
   - a condition, specs and extras
   - disclosed and hidden defects
