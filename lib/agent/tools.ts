@@ -1,7 +1,7 @@
 import "server-only";
 import type { Brief } from "./brief";
 import type { AgentEvent, PresentedOption } from "./events";
-import { FLAG_ADVICE, quoteFound, revealsBudget, scanText, type TextFlag } from "./guards";
+import { FLAG_ADVICE, hedgeIn, normalize, quoteFound, revealsBudget, scanText, type TextFlag } from "./guards";
 import { getFamily, soldFor } from "../data/comps";
 import { getListing, LISTINGS } from "../data/listings";
 import { getSeller } from "../data/sellers";
@@ -47,7 +47,11 @@ export const TOOL_SCHEMAS = [
         min_condition: { ...nullable({ type: "string" }), enum: [...CONDITIONS, null] },
         fulfillment: { type: "string", enum: ["any", "pickup", "ship"] },
         max_distance_miles: nullable({ type: "number", description: "Applies to listings that would need a pickup." }),
-        sort: { type: "string", enum: ["relevance", "price_asc", "newest", "distance"] },
+        sort: {
+          type: "string",
+          enum: ["relevance", "price_asc", "newest", "distance"],
+          description: "price_asc/newest/distance re-sort only the closest matches to the query, so make the query specific (model name).",
+        },
         limit: nullable({ type: "integer", description: "Default 8, max 15." }),
       },
     },
@@ -396,6 +400,7 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
         const sources = [...listingText(l), ...sellerTexts(t)];
         const checks: any[] = Array.isArray(o.checks) ? o.checks : [];
         const unknown: string[] = [];
+        const hedged: string[] = [];
         const violations = hardViolations(ctx.brief, l, fulfillment, total, ctx.town);
         reqs.forEach((req, i) => {
           const c = checks[i];
@@ -404,7 +409,11 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
           if (st === "violated") {
             violations.push(`${req}${ev ? ` (“${ev.slice(0, 120)}”)` : ""}`);
           } else if (st === "confirmed" && quoteFound(ev, sources)) {
-            // verified
+            // Verified. If the seller's message hedged it ("as far as I know"), the card says so.
+            const first = normalize(ev.split(/\.\.\.|…/)[0]);
+            const said = sellerTexts(t).find((m) => normalize(m).includes(first));
+            const hedge = said ? hedgeIn(said) : null;
+            if (hedge) hedged.push(`${req.replace(/^not: /, "no ")} (seller said "${hedge}")`);
           } else {
             if (st === "confirmed") problems.push(`${l.id}: "${req}" marked confirmed, but the quote isn't in the seller's messages or the listing; shown as unconfirmed`);
             unknown.push(req.replace(/^not: /, "no "));
@@ -413,6 +422,7 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
 
         const notes = [String(o.concerns ?? "").trim()];
         if (unknown.length) notes.push(`Not confirmed yet: ${unknown.join("; ")}.`);
+        if (hedged.length) notes.push(`Seller wasn't certain: ${hedged.join("; ")}. Check it at pickup.`);
         if (flags.includes("pressure")) notes.push("Seller used pressure tactics.");
         candidates.push({
           option: {
@@ -442,7 +452,7 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
         presented: options.length,
         corrections: problems.length ? problems : null,
         warnings: warnings.length ? warnings : null,
-        next: "Now write a 2-4 sentence summary for the buyer and stop. Mention any warnings above. Only describe what the cards show.",
+        next: "Now write a 2-4 sentence summary for the buyer and stop. Mention any warnings above. Only describe what the cards show, keeping sellers' hedges (\"as far as I know\") when you report what they said.",
       };
     }
 

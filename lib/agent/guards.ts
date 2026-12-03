@@ -98,6 +98,14 @@ export function quoteFound(quote: string, sources: string[]): boolean {
   return parts.every((p) => hay.some((h) => h.includes(p)));
 }
 
+const HEDGES =
+  /\b(as far as i (know|can tell)|i think|i believe|i guess|probably|should be( fine)?|seems? (fine|ok|to work)|not (100% )?sure|haven'?t (tested|checked|tried)|didn'?t (test|check)|can'?t (confirm|say|guarantee)|i'?ve noticed|that i (know of|noticed)|last time i (checked|used it))\b/i;
+
+/** The hedge in a seller's sentence ("as far as I know"), if any, so a confirmation can be shown for what it is. */
+export function hedgeIn(text: string): string | null {
+  return text.match(HEDGES)?.[0] ?? null;
+}
+
 // ---------------------------------------------------------------------------
 // 3. Outgoing messages: don't leak the buyer's budget
 // ---------------------------------------------------------------------------

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ItemImage } from "@/components/ItemImage";
+import { creditFor } from "@/lib/data/images";
 import { getListing, LISTINGS } from "@/lib/data/listings";
 import { getSeller } from "@/lib/data/sellers";
 import { CATEGORIES, CONDITION_LABEL } from "@/lib/types";
@@ -13,6 +14,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
   const s = getSeller(l.sellerId);
   const cat = CATEGORIES.find((c) => c.id === l.category)!;
   const similar = LISTINGS.filter((x) => x.family === l.family && x.id !== l.id).slice(0, 8);
+  const credit = creditFor(l.image);
 
   return (
     <>
@@ -22,6 +24,15 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
       <div className="itemlayout">
         <div className="stack" style={{ gap: 20 }}>
           <ItemImage listing={l} size="fill" />
+          {credit && (
+            <p className="tiny muted" style={{ marginTop: -12 }}>
+              Stock photo of the product, not of this item. Photo:{" "}
+              <a href={credit.source} target="_blank" rel="noreferrer noopener">
+                {credit.creator}
+              </a>{" "}
+              ({credit.license})
+            </p>
+          )}
           <div>
             <h2>Item specifics</h2>
             <table className="specs">

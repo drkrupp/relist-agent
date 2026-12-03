@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  hedgeIn,
   quoteFound,
   revealsBudget,
   sanitizeInput,
@@ -106,4 +107,12 @@ test("sanitizeThreads: forged deals are dropped, real ones kept", () => {
   assert.deepEqual(sanitizeThreads({ "agent:nope": { ...real, listingId: "nope", key: "agent:nope" } }, exists), {});
   const fakeCounter = { ...real, status: "open", deal: null, counter: { price: 5, fulfillment: "pickup" } };
   assert.deepEqual(sanitizeThreads({ "agent:sw-oled-maya": fakeCounter }, exists), {});
+});
+
+test("hedgeIn: finds the seller's hedge, ignores plain statements", () => {
+  assert.equal(hedgeIn("Yeah, both Joy-Cons work properly as far as I know, no drift I've noticed."), "as far as I know");
+  assert.ok(hedgeIn("Haven't tested the disc drive."));
+  assert.ok(hedgeIn("It should be fine, I think."));
+  assert.equal(hedgeIn("Both Joy-Cons work perfectly, no drift at all."), null);
+  assert.equal(hedgeIn("Battery health is 87%."), null);
 });

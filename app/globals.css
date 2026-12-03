@@ -142,6 +142,18 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--sky-deep); }
 .img.compact .imglabel { text-align: center; -webkit-line-clamp: 2; }
 .img .tag { position: absolute; left: 8px; top: 8px; }
 
+/* Stock product photo. It sits over the lettered tile, which stays as the
+   loading and error state, and under the category / status chips. The photo is
+   of the product, not of this used item: .imgstock says so on every one. */
+/* contain, not cover: these are product shots, and cropping one to fill the
+   tile cuts the product in half. The tile colour shows through as the mat. */
+.img .imgphoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 6%; box-sizing: border-box; transform-origin: center; }
+.img.hasphoto { background: #fff; }
+.img.hasphoto .imglabel { opacity: 0; }
+.img .imgcat, .img .tag, .img .imgstock { z-index: 2; }
+.img .imgstock { position: absolute; left: 8px; bottom: 8px; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: rgba(255, 255, 255, 0.82); padding: 2px 6px; border-radius: 999px; }
+.img.hasphoto .imgcat { background: rgba(255, 255, 255, 0.82); }
+
 /* ---------- home ---------- */
 .hero { border-radius: 20px; padding: 44px 44px 40px; background: radial-gradient(120% 140% at 100% 0%, var(--sky) 0%, var(--sky-deep) 55%, var(--sky-deeper) 100%); color: var(--bg); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; box-shadow: var(--shadow-lift); }
 .hero .eyebrow { display: inline-block; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); background: var(--powder); padding: 3px 10px; border-radius: 999px; margin-bottom: 14px; }
