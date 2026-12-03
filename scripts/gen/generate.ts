@@ -393,7 +393,17 @@ const MIN_PER_FAMILY = Number(process.env.MIN_PER_FAMILY ?? 5);
 // No family grows past this many listings; the growth step draws another family
 // of the same kind instead (then the same category), so the listings spread
 // across brands and models rather than piling onto the most popular ones.
+// Each family gets its own limit between CAP_FLOOR x MAX and MAX, half random and
+// half its popularity (weight), so the popular ones don't all stop at the same
+// round number and a niche model doesn't out-list a best seller.
 const MAX_PER_FAMILY = Number(process.env.MAX_PER_FAMILY ?? 30);
+const CAP_FLOOR = Number(process.env.CAP_FLOOR ?? 0.6);
+/** This family's listing limit: fixed per family, from its own random source. */
+const familyCap = (f: FamilyDef) => {
+  const popularity = Math.min(1, f.weight / 9); // catalog weights run ~2-9
+  const mix = 0.5 * popularity + 0.5 * rngFor(`cap:${f.key}`)();
+  return Math.round(MAX_PER_FAMILY * (CAP_FLOOR + (1 - CAP_FLOOR) * mix));
+};
 // Final marketplace size. The base TOTAL listings are generated first and kept
 // as they are; the rest are added on top, with new sellers in the same ratio.
 const GROW_TO = Number(process.env.GROW_TO ?? 4996);
@@ -785,7 +795,8 @@ function main() {
 
     const famCount = new Map<string, number>();
     for (const l of listings) famCount.set(l.family, (famCount.get(l.family) ?? 0) + 1);
-    const underCap = (f: FamilyDef) => (famCount.get(f.key) ?? 0) < MAX_PER_FAMILY;
+    const caps = new Map(growthFamilies.map((f) => [f.key, familyCap(f)]));
+    const underCap = (f: FamilyDef) => (famCount.get(f.key) ?? 0) < caps.get(f.key)!;
     /** f, or when f is full, another family of its kind, then of its category, then any. */
     const capped = (f: FamilyDef): FamilyDef => {
       if (underCap(f)) return f;
