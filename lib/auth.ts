@@ -1,7 +1,8 @@
-// Simple sign-in: a display name + a shared site passcode, kept in an HMAC-signed
-// cookie. There are no accounts or stored passwords: the name only separates each
-// person's chats and purchases (which live in their own browser) and keys the
-// rate limits. The Seller lab has its own passcode on top.
+import { NextResponse } from "next/server";
+
+// Sessions: an HMAC-signed cookie naming the signed-in account (accounts live in
+// Redis, see lib/accounts.ts). The site passcode is the invite code needed to
+// create an account. The Seller lab has its own passcode on top.
 //
 // Env: SITE_PASSWORD (required on Vercel), LAB_PASSWORD (required on Vercel for
 // /lab), SESSION_SECRET (optional; defaults to one derived from SITE_PASSWORD, so
@@ -82,13 +83,17 @@ export function normalizeName(raw: unknown): string | null {
   return /^[\p{L}\p{N} ._-]{2,24}$/u.test(name) ? name : null;
 }
 
+// v2 = account-backed sessions; v1 (name-only, before accounts) is no longer accepted
+const SESSION_VERSION = 2;
+
 export async function sessionToken(user: string) {
-  return sign({ u: user, exp: Date.now() + SESSION_DAYS * 864e5 });
+  return sign({ u: user, v: SESSION_VERSION, exp: Date.now() + SESSION_DAYS * 864e5 });
 }
 
 export async function sessionUser(token: string | undefined): Promise<string | null> {
   if (siteConfig().siteMisconfigured) return null;
-  return (await verify<{ u: string; exp: number }>(token))?.u ?? null;
+  const s = await verify<{ u: string; v?: number; exp: number }>(token);
+  return s?.v === SESSION_VERSION ? s.u : null;
 }
 
 export async function labToken(user: string) {
@@ -127,4 +132,12 @@ export function clientIp(req: Request): string {
 export async function requestUser(req: Request): Promise<string | null> {
   const m = (req.headers.get("cookie") ?? "").match(new RegExp(`(?:^|;\\s*)${SESSION_COOKIE}=([^;]+)`));
   return sessionUser(m ? decodeURIComponent(m[1]) : undefined);
+}
+
+/** A JSON response that signs the user in (session + display-name cookies). */
+export async function signedIn(name: string) {
+  const res = NextResponse.json({ ok: true, name });
+  res.cookies.set(SESSION_COOKIE, await sessionToken(name), cookieOptions(SESSION_MAX_AGE));
+  res.cookies.set(USER_COOKIE, name, cookieOptions(SESSION_MAX_AGE, false));
+  return res;
 }

@@ -86,7 +86,10 @@ The Parley key is shared. Rough costs: a full Scout run is about $0.02, an intak
 
 ## Security
 
-- **Sign-in.** Every page and API needs a name plus the shared site passcode (`SITE_PASSWORD`). There are no accounts: the name only keeps each person's chats and purchases separate (they live in their own browser, namespaced by name) and keys the rate limits. See `lib/auth.ts` and `proxy.ts`.
+- **Accounts.** Every page and API needs you to be signed in.
+  - Each person creates an account with a name and a password. Creating one needs the shared site passcode (`SITE_PASSWORD`) as an invite code.
+  - Accounts are stored in Upstash Redis, with passwords only as salted PBKDF2 hashes (`lib/accounts.ts`). Sessions are signed cookies (`lib/auth.ts`, `proxy.ts`).
+  - Chats and purchases still live in each person's browser, separated by account.
 - **Seller lab.** `/lab` also needs `LAB_PASSWORD`, because it shows every seller's floor and hidden facts. Only give it to the team.
 - **Key protection** (`lib/ratelimit.ts`):
   - Each user can make 15 Scout requests and 60 manual seller messages per hour. Each network (IP address) gets double that.
@@ -94,5 +97,8 @@ The Parley key is shared. Rough costs: a full Scout run is about $0.02, an intak
   - Login attempts are limited to 10 per 15 minutes per IP.
   - All of these can be tuned with env vars (see `.env.example`).
 - **On Vercel, a missing `SITE_PASSWORD` or `LAB_PASSWORD` locks the site or the lab** (it fails closed). Locally, without them, sign-in needs only a name and the lab is open.
-- Counts are exact only with Upstash Redis connected. Without it, each server instance counts separately (see README → Deploy).
-- Changing `SITE_PASSWORD` signs everyone out.
+- **Upstash Redis** holds the accounts and all the counts.
+  - On Vercel, it's required: without it, sign-up and sign-in refuse.
+  - Locally, without the Redis env vars, accounts and counts live in memory and reset when the server restarts. That's fine for development.
+  - To use the real store locally, run `npx vercel env pull .env.local`.
+- Changing `SITE_PASSWORD` (or `SESSION_SECRET`) signs everyone out. Accounts stay.
