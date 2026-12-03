@@ -6,7 +6,7 @@ You own the world Scout shops in: the 4,996 listings, the 1,285 sellers, the pri
 
 | Path | What it is |
 | --- | --- |
-| `scripts/gen/catalog/*.ts` | 114 product families: retail/used prices, spec axes, extras, defect pools, selling points |
+| `scripts/gen/catalog/*.ts` | 246 product families: retail/used prices, spec axes, extras, defect pools, selling points. `group-*.ts`/`example.ts` hold the original 114 (the base 900 listings use only these); `more-*.ts` hold 132 more brands and extra spec options for existing families, used only by the growth step (wired in `more.ts`) |
 | `scripts/gen/schema.ts` | the shape of a catalog family |
 | `scripts/gen/generate.ts` | the seeded generator: listings, sellers, secrets, sold comps, description drafts. After the base 900 it tops up thin families, adds seller personalities and grows to `GROW_TO` |
 | `scripts/gen/seed-*.ts` | the 54 hand-made trap listings (always included) |
@@ -48,6 +48,8 @@ The generator draws everything from one seeded random sequence. Most catalog edi
 - **Batch** your catalog changes, then polish once at the end of a PR.
 - Run `npm run polish` (the dry run) to see how many rewrites you invalidated.
 - For a fix that should touch only a few listings, filter **after** the random draw, as the like-new wear rule in `generate.ts` does: "a like-new listing can't openly admit visible wear".
+- **New brands or spec options go in `more-*.ts`**, not the `group-*.ts` files: the growth step is the only thing that draws from them, so the base 900 listings and their rewrites stay valid. Within a kind of product, families share the kind's listings by their `weight`.
+- Placeholders in defect facts: `{78-86}` and `{0.5-0.75}` ranges, a lone `{60}`, and `{Verizon|AT&T}` word choices. `npm run validate` fails if any is left unfilled.
 - To add listings or sellers without disturbing the existing ones, add a step at the **end** of `main()` (after the sold comps), as the top-up, personality and growth steps do. A step that may change often should use its own random source (`rngFor(key)`), as the personality step does, so tweaking it never reshuffles the listings generated after it.
 
 Size knobs (environment variables for `npm run generate`): `TOTAL` (base listings, 900; changing it reshuffles everything), `MIN_PER_FAMILY` (5), `GROW_TO` (final size, 4,996) and `GROW_PLAN` (the market size new sellers are planned for, 5,000). Changing only `GROW_TO` adds or removes listings at the end and leaves the rest alone; changing `GROW_PLAN` reshuffles every grown listing.
@@ -66,7 +68,7 @@ Size knobs (environment variables for `npm run generate`): `TOTAL` (base listing
    - Let code act on it: wary sellers raise their floor 5–10% when it's above 0.7, and hostile sellers stop replying.
    - Sellers never ask "are you a bot?"; they judge only by writing style.
    - Show the score in `/lab`.
-2. ~~**Thin categories.**~~ Done: every family has 5+ listings for sale and every validate scenario hits the 60-candidate cap. What's still thin is **variety**: 114 product types, about 43 copies each. Add families (cheaper everyday items especially) and vary titles.
+2. ~~**Thin categories.**~~ Done: every family has 5+ listings for sale and every validate scenario hits the 60-candidate cap. Brands are now varied too (246 families, 2–5 brands per kind). Still to do: cheaper everyday items (lamps, textbooks, clothing) as new kinds, and more varied titles (3,741 distinct of 4,996).
 3. **More trap types**, for example a bundle that's missing a piece, a "price firm" seller who actually isn't (done: `bluffer`), a listing whose title and specs disagree, or a seller who goes quiet. Add each to a seed or generator rule and to `validate.ts`.
 4. **Seller realism**: response delays, sellers who mention another interested buyer (truthfully, when one exists; `competitive` currently claims it regardless), sellers who change pickup windows (partly done: `flaky`).
 5. **Coordinate with images**: the images person needs each listing's family, variant and condition. See `docs/roles/images.md`.
