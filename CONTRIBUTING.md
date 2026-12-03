@@ -78,13 +78,22 @@ Rules:
 
 - `data/*.json` is produced by `npm run generate`. **Never edit it by hand and never hand-merge it.** On a merge conflict in `data/`, take either side, then run `npm run generate` and commit the result.
 - Only the data person (or the images person, for `data/images.json`) regenerates in a PR. Others shouldn't commit changes to `data/`.
-- Description rewrites (`data/polished.json`) cost money (about $2.60 for all of them). See `docs/roles/data.md` before changing the catalog.
+- Description rewrites (`data/polished.json`) cost money (about $0.003 each, about $15 for all 4,946). See `docs/roles/data.md` before changing the catalog.
 
 ## Spending
 
-The Parley key is shared. Rough costs: a full Scout run is about $0.02, an intake call is about $0.0015, re-polishing every description is about $2.60. Before anything over about $1 (a full re-polish, a batch eval, image generation), say so in the group chat first.
+The Parley key is shared. Rough costs: a full Scout run is about $0.02, an intake call is about $0.0015, re-polishing every description is about $15. Before anything over about $1 (a full re-polish, a batch eval, image generation), say so in the group chat first.
 
-## Known exposure
+## Security
 
-- Anyone with a deployment URL can run Scout and spend the Parley key. There's no login or rate limit yet; see the agent backlog.
-- `/lab` shows every seller's secret floor and hidden facts. That's intended for testing, but it means the deployed site is a test tool, not a real market.
+- **No sign-in.** The site is open to anyone with the URL. Chats and purchases live in each visitor's own browser (localStorage), so different browsers never share them, though people sharing one browser do.
+- **Seller lab.** `/lab` needs `LAB_PASSWORD`, because it shows every seller's floor and hidden facts. Only give it to the team.
+  - Unlocking lasts 8 hours in that browser (a signed cookie: `lib/auth.ts`, `proxy.ts`).
+  - On Vercel, a missing `LAB_PASSWORD` keeps the lab locked (it fails closed). Locally, without it, the lab is open.
+  - Changing `LAB_PASSWORD` (or `SESSION_SECRET`) re-locks it for everyone.
+- **Key protection** (`lib/ratelimit.ts`). Since there are no users, limits are per network (IP address):
+  - 20 Scout requests and 60 manual seller messages per hour
+  - a daily AI budget of $5 for the whole site
+  - 10 lab-passcode attempts per 15 minutes
+  - All of these can be tuned with env vars (see `.env.example`).
+- **Upstash Redis** holds the counts, so they're shared by every Vercel instance and survive restarts. Locally, without the Redis env vars, counts live in memory, which is fine for development. To use the real store locally, run `npx vercel env pull .env.local`.

@@ -29,7 +29,27 @@ for (const l of listings) {
   if (!families.has(l.family)) err(`${l.id}: unknown family ${l.family}`);
   if (!l.pickup && !l.ship) err(`${l.id}: neither pickup nor ship`);
   if (!(l.price > 0)) err(`${l.id}: bad price`);
+  const text = [l.title, l.description, ...(s?.hidden ?? [])].join(" ");
+  if (/\{[^}]*\}/.test(text)) err(`${l.id}: unfilled placeholder: ${text.match(/\{[^}]*\}/)![0]}`);
 }
+
+// Brand variety: how many brands each kind of product comes in.
+const famByKey = new Map((catalog as unknown as MarketFamily[]).map((f) => [f.key, f]));
+const brandsByKind = new Map<string, Set<string>>();
+for (const l of listings) {
+  const f = famByKey.get(l.family);
+  if (!f) continue;
+  if (!brandsByKind.has(f.kind)) brandsByKind.set(f.kind, new Set());
+  brandsByKind.get(f.kind)!.add(f.brand);
+}
+const single = [...brandsByKind].filter(([, b]) => b.size < 2).map(([k]) => k);
+console.log(`Brand variety: ${brandsByKind.size} kinds, ${single.length} with a single brand${single.length ? ` (${single.join(", ")})` : ""}.`);
+const perFamily = new Map<string, number>();
+for (const l of listings) perFamily.set(l.family, (perFamily.get(l.family) ?? 0) + 1);
+const counts = [...perFamily.values()].sort((a, b) => a - b);
+const most = [...perFamily].sort((a, b) => b[1] - a[1])[0];
+console.log(`Listings per product: ${counts[0]} to ${counts[counts.length - 1]} (median ${counts[counts.length >> 1]}; most: ${most[0]}).`);
+console.log(`Distinct titles: ${new Set(listings.map((l) => l.title)).size} of ${listings.length}.\n`);
 
 // Each test scenario should have real choices, and at least one trap among them.
 const scenarios: { name: string; query: string; max: number; town?: string }[] = [

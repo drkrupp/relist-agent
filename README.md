@@ -2,7 +2,7 @@
 
 Two things in one Next.js app, ready to import into Vercel:
 
-1. **Relist**: an eBay-style test marketplace with **900 listings** from 238 sellers in 12 categories across 40 Greater Boston towns: search, filters, listing pages, offers, messages and purchases. Every seller is **simulated by a language model with private terms**: the lowest price they'll accept, a negotiation style (flexible, firm, motivated, touchy, pro reseller, scammer), facts about the item they only admit if asked, pickup windows, and sometimes "already sold".
+1. **Relist**: an eBay-style test marketplace with **4,996 listings** from 1,282 sellers in 12 categories across 40 Greater Boston towns: search, filters, listing pages, offers, messages and purchases. Every seller is **simulated by a language model with private terms**: the lowest price they'll accept, a negotiation style (flexible, firm, motivated, touchy, haggler, sentimental, competitive, hesitant, bluffer, researcher, chatty, flaky, pro reseller, scammer), facts about the item they only admit if asked, pickup windows, and sometimes "already sold".
 2. **Scout**: a buyer agent. You describe what you want in one message, in your own words. An intake step extracts the brief (item, budget, condition, location, pickup or shipping, must-haves), shows it to you, and asks if the item or budget is missing. Scout then searches the listings (RAG), checks prices against recent sales, questions and negotiates with sellers, and presents up to three options. **It never buys**: you confirm.
 
 It follows the structure of the sales-agent homework, with the roles flipped. There the agent sells to simulated customers; here it buys from simulated sellers.
@@ -24,7 +24,11 @@ See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the four roles (market & data, ag
 
 1. Push this repo to GitHub.
 2. In Vercel: **Add New → Project → Import** the repo. The framework is detected as Next.js; keep the defaults.
-3. Under **Environment Variables**, add `PARLEY_API_KEY` with your MIT Parley key (from https://platform.parley.mit.edu). Optional overrides are in `.env.example`.
+3. Under **Environment Variables**, add these for **Production and Preview**:
+   - `PARLEY_API_KEY`: your MIT Parley key (from https://platform.parley.mit.edu).
+   - `LAB_PASSWORD`: a separate passcode for the Seller lab, for the team only.
+   - Optional: `SESSION_SECRET` (a long random string), `DAILY_BUDGET_USD` (default 5), `RATE_AGENT_PER_HOUR` (per IP, default 20), `RATE_SELLER_PER_HOUR` (per IP, default 60). Other overrides are in `.env.example`.
+   - **Recommended: Upstash for Redis.** In **Storage** (or **Marketplace**), add **Upstash for Redis** (free tier) and connect it to this project, for Production and Preview. It sets `KV_REST_API_URL` and `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`), and the app uses whichever it finds. It stores the rate-limit counts and the daily spend. Without it, each server instance counts separately, so the limits are only approximate.
 4. Deploy. The agent route streams for up to 300 s (`maxDuration`); Vercel's default Fluid compute allows this on all plans.
 
 No database is needed. Listings are static data in the repo, and conversations, purchases and the agent session live in your browser's localStorage. Use **Messages → Reset test data** to start fresh.
@@ -47,7 +51,7 @@ npm run dev                  # http://localhost:3000
 
 The listings are generated, not hand-written. Everything lives in `scripts/gen/`.
 
-- **Catalog**: `catalog/` holds 114 product families. Each family has retail and used prices, spec axes that change its value, extras, a defect pool and selling points.
+- **Catalog**: `catalog/` holds 246 product families from 2–6 brands per kind of product: the original 114 (`group-*.ts`, `example.ts`) and 132 more (`more-*.ts`), plus extra spec options for 65 of the originals. The original 900 listings draw only from the original 114; the grown listings draw from all of them. Each family has retail and used prices, spec axes that change its value, extras, a defect pool and selling points.
 - **Generator**: `generate.ts` is seeded and deterministic. For every listing it draws:
   - a condition, specs and extras
   - disclosed and hidden defects
@@ -56,13 +60,14 @@ The listings are generated, not hand-written. Everything lives in `scripts/gen/`
   - pickup and shipping options
   - a description style (thorough, terse or sloppy)
 - **Hand-made traps**: the 54 original trap listings are always included (`seed-*.ts`).
+- **Layers on top**, each drawn after the base so it never changes an existing listing: thin product families are topped up to at least 5 listings for sale (`MIN_PER_FAMILY`) and each family stops at its own limit of 18–30 listings (`MAX_PER_FAMILY` with `CAP_FLOOR`, half random and half popularity; the rest go to other brands and models of the same kind), about half of the flexible, firm and touchy casual sellers get one of eight extra personalities (haggler, sentimental, competitive, hesitant, bluffer, researcher, chatty, flaky), skipped where a listing's text says otherwise, and the market grows to `GROW_TO` listings (default 4,996) with new sellers in the same proportions.
 - **Sellers**: each has a writing voice and an `aiAttitude` (indifferent, wary, hostile or friendly) for the roadmap's Phase 2.
 
 | Command | What it does |
 | --- | --- |
 | `npm run generate` | Rebuild `data/*.json`. |
 | `npm run validate` | Check invariants and how well each test scenario is covered. |
-| `npm run polish` | Rewrite the descriptions in each seller's voice with GPT through Parley (default `gpt-6-sol`, about $2.60 for all of them; `--model gpt-5.4-mini` is cheaper but stiffer). Run it without flags for a dry run and cost estimate, then `-- --yes` to start. It uses `PARLEY_API_KEY` from `.env.local` and is safe to interrupt and re-run. Run `npm run generate` again afterwards. |
+| `npm run polish` | Rewrite the descriptions in each seller's voice with GPT through Parley (default `gpt-6-sol`, about $0.003 per description, so about $15 for all 4,946; `--model gpt-5.4-mini` is cheaper but stiffer). Run it without flags for a dry run and cost estimate, then `-- --yes` to start. It uses `PARLEY_API_KEY` from `.env.local` and is safe to interrupt and re-run. Run `npm run generate` again afterwards. |
 
 Only server code imports the data (`import "server-only"`), so sellers' floors and hidden facts never reach the browser. `/lab` shows them for testing.
 

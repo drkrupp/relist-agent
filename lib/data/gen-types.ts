@@ -1,7 +1,24 @@
 // Shapes of the generated data files in /data. Shared by the generator
-// (scripts/gen) and the app. No runtime code here.
+// (scripts/gen) and the app. No runtime code here apart from the STYLES list.
 
-export type Style = "flexible" | "firm" | "motivated" | "touchy" | "reseller" | "scammer";
+export type Style =
+  | "flexible"
+  | "firm"
+  | "motivated"
+  | "touchy"
+  | "reseller"
+  | "scammer"
+  | "haggler"
+  | "sentimental"
+  | "competitive"
+  | "hesitant"
+  | "bluffer"
+  | "researcher"
+  | "chatty"
+  | "flaky";
+
+/** Every style, in display order (the /lab filter uses this list). */
+export const STYLES: readonly Style[] = ["flexible", "firm", "motivated", "touchy", "haggler", "sentimental", "competitive", "hesitant", "bluffer", "researcher", "chatty", "flaky", "reseller", "scammer"];
 export type AiAttitude = "indifferent" | "wary" | "hostile" | "friendly";
 
 /** data/secrets.json -> listings[id]: what only the seller knows. */

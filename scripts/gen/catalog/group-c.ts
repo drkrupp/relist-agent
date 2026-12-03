@@ -257,7 +257,7 @@ export const GROUP_C: FamilyDef[] = [
       { id: "arm-pad-crack", fact: "The armrest pads have small cracks.", impact: 0.04, conditions: ["good", "fair"], ask: "armrest condition" },
       { id: "foam-flat", fact: "The seat foam has flattened a bit from {2-3} years of daily use.", impact: 0.06, conditions: ["good", "fair"], ask: "cushion firmness" },
       { id: "gas-sink", fact: "The gas lift slowly sinks over a few hours.", impact: 0.18, conditions: ["fair", "good"], ask: "does the height hold", dealbreaker: "not_working" },
-      { id: "wrong-size", fact: "It is the size listed; I am {5'6\"-5'10\"} and found it comfortable.", impact: 0.02, conditions: ["like_new", "good"], ask: "what height is it good for" },
+      { id: "wrong-size", fact: "It is the size listed; I am {5'6\"|5'7\"|5'8\"|5'9\"|5'10\"} and found it comfortable.", impact: 0.02, conditions: ["like_new", "good"], ask: "what height is it good for" },
       { id: "pet-hair", fact: "There are some pet hairs in the seams, and the seller has a dog.", impact: 0.03, conditions: ["like_new", "good", "fair"], ask: "pet hair or odor" },
       { id: "missing-pillows", fact: "The magnetic head pillow is missing.", impact: 0.04, conditions: ["good", "fair"], ask: "what's included", dealbreaker: "misleading_bundle" },
       { id: "caster-squeak", fact: "The recline mechanism squeaks.", impact: 0.04, conditions: ["good", "fair"], ask: "noises" },
