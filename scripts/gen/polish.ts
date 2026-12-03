@@ -1,30 +1,38 @@
 // Rewrites the generated (template) listing descriptions in each seller's own
-// voice with Claude Sonnet, through the Message Batches API (50% price).
+// voice with a GPT model through Parley (the same gateway the app uses).
 // Results go to data/polished.json, an overlay the generator applies on every
-// run for listings whose draft hasn't changed.
+// run for listings whose draft hasn't changed. Progress is saved as it goes, so
+// an interrupted run picks up where it stopped.
 //
-//   npm run polish                  # dry run: counts listings, estimates cost
-//   npm run polish -- --yes         # submit the batch, wait, collect, apply
-//   npm run polish -- --resume ID   # collect a batch submitted earlier
-//   npm run polish -- --yes --limit 20   # try a small batch first
+//   npm run polish                          # dry run: counts listings, estimates cost
+//   npm run polish -- --yes                 # rewrite everything not yet polished
+//   npm run polish -- --yes --limit 20      # try a few first
+//   npm run polish -- --yes --model gpt-6-sol --concurrency 8
 //
-// Credentials: `ant auth login`, or set ANTHROPIC_API_KEY.
-// Note: server-side refusal fallbacks are not available in batches; a refused
-// or invalid rewrite simply keeps the template draft.
+// Needs PARLEY_API_KEY (from .env.local or the environment).
 
-import Anthropic from "@anthropic-ai/sdk";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import type { SecretsFile } from "../../lib/data/gen-types";
+import { addUsage, createResponse, emptyUsage, outputText } from "../../lib/llm";
 import type { Listing } from "../../lib/types";
 import { hashText, type PolishedFile } from "./polish-overlay";
 
-const MODEL = "claude-sonnet-5-5";
-const PRICE_IN = 2.0 / 1e6 / 2; // batch = 50% of $2 / MTok
-const PRICE_OUT = 10.0 / 1e6 / 2; // batch = 50% of $10 / MTok
+try {
+  process.loadEnvFile(".env.local");
+} catch {}
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
 const opt = (name: string) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+
+const MODEL = opt("--model") ?? process.env.POLISH_MODEL ?? "gpt-5.4-mini";
+const CONCURRENCY = Number(opt("--concurrency") ?? 6);
+// USD / MTok for the estimate (same table as lib/llm.ts)
+const PRICES: Record<string, [number, number]> = {
+  "gpt-5.4-mini": [0.75, 4.5],
+  "gpt-6-luna": [0.1, 0.5],
+  "gpt-6-sol": [2.0, 10.0],
+};
 
 const SYSTEM = `You rewrite secondhand-marketplace listing descriptions so they read like a real person (or shop) wrote them.
 
@@ -37,17 +45,22 @@ Hard rules:
 - Keep roughly the draft's length (it can be a little shorter or longer). Terse drafts stay terse.
 - If the draft is lowercase or sloppy, keep it casual and lowercase; small typos are fine. Otherwise write normally.
 - No emojis unless the voice calls for them. No hashtags. No sign-off unless the draft has one.
-- Output only the rewritten description.`;
+- Vary sentence structure; don't open with "Selling my" every time.`;
 
-const SCHEMA = {
-  type: "object",
-  properties: { description: { type: "string" } },
-  required: ["description"],
-  additionalProperties: false,
-} as const;
+const FORMAT = {
+  type: "json_schema",
+  name: "rewrite",
+  strict: true,
+  schema: {
+    type: "object",
+    additionalProperties: false,
+    required: ["description"],
+    properties: { description: { type: "string" } },
+  },
+};
 
 function numbers(s: string): string[] {
-  return (s.match(/\d+(?:\.\d+)?/g) ?? []).sort();
+  return s.match(/\d+(?:\.\d+)?/g) ?? [];
 }
 
 /** A rewrite is accepted only if it keeps every number from the draft. */
@@ -69,88 +82,79 @@ async function main() {
   const limit = Number(opt("--limit") ?? 0);
   if (limit) todo = todo.slice(0, limit);
 
-  const client = new Anthropic();
-  let batchId = opt("--resume");
-
-  if (!batchId) {
-    const estIn = todo.reduce((n, l) => n + (SYSTEM.length + drafts[l.id].length + 200) / 4, 0);
-    const estOut = todo.reduce((n, l) => n + drafts[l.id].length / 4 + 400, 0); // + some thinking
-    console.log(`${todo.length} descriptions to rewrite with ${MODEL} (batch).`);
-    console.log(`Estimated cost: ~$${(estIn * PRICE_IN + estOut * PRICE_OUT).toFixed(2)}`);
-    if (!todo.length) return;
-    if (!flag("--yes")) {
-      console.log("Dry run. Re-run with --yes to submit.");
-      return;
-    }
-    const batch = await client.messages.batches.create({
-      requests: todo.map((l) => ({
-        custom_id: l.id,
-        params: {
-          model: MODEL,
-          max_tokens: 4000,
-          system: SYSTEM,
-          output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
-          messages: [
-            {
-              role: "user" as const,
-              content: `Seller voice: ${secrets.sellers[l.sellerId]?.voice ?? "friendly"}\nItem: ${l.title}\n\nDraft:\n${drafts[l.id]}`,
-            },
-          ],
-        },
-      })),
-    } as any);
-    batchId = batch.id;
-    writeFileSync("data/.polish-batch", batchId + "\n");
-    console.log(`Submitted batch ${batchId}. Waiting (most batches finish within an hour)…`);
+  const [pin, pout] = PRICES[MODEL] ?? [2, 10];
+  const estIn = todo.reduce((n, l) => n + (SYSTEM.length + drafts[l.id].length + 200) / 4, 0);
+  const estOut = todo.reduce((n, l) => n + drafts[l.id].length / 4 + 150, 0);
+  console.log(`${todo.length} descriptions to rewrite with ${MODEL}.`);
+  console.log(`Estimated cost: ~$${((estIn * pin + estOut * pout) / 1e6).toFixed(2)}`);
+  if (!todo.length) return;
+  if (!flag("--yes")) {
+    console.log("Dry run. Re-run with --yes to start.");
+    return;
+  }
+  if (!process.env.PARLEY_API_KEY && !process.env.OPENAI_API_KEY) {
+    console.error("Set PARLEY_API_KEY (in .env.local or the environment) first.");
+    process.exit(1);
   }
 
-  for (;;) {
-    const b = await client.messages.batches.retrieve(batchId);
-    const c = b.request_counts;
-    console.log(`${b.processing_status}: ${c.succeeded} ok, ${c.errored} errored, ${c.processing} processing`);
-    if (b.processing_status === "ended") break;
-    await new Promise((r) => setTimeout(r, 60_000));
-  }
-
+  const usage = emptyUsage();
   let ok = 0;
   let rejected = 0;
   let failed = 0;
-  let inTok = 0;
-  let outTok = 0;
-  for await (const r of await client.messages.batches.results(batchId)) {
-    const draft = drafts[r.custom_id];
-    if (r.result.type !== "succeeded" || !draft) {
-      failed++;
-      continue;
-    }
-    const msg = r.result.message;
-    inTok += msg.usage.input_tokens;
-    outTok += msg.usage.output_tokens;
-    if (msg.stop_reason === "refusal") {
-      failed++;
-      continue;
-    }
-    const text = msg.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
-    let description = "";
+  let done = 0;
+  let fatal: unknown = null;
+  const save = () => writeFileSync(overlayPath, JSON.stringify(overlay) + "\n");
+
+  async function polishOne(l: Listing) {
+    const draft = drafts[l.id];
     try {
-      description = (JSON.parse(text) as { description: string }).description.trim();
-    } catch {
+      const r = await createResponse({
+        model: MODEL,
+        store: false,
+        instructions: SYSTEM,
+        input: [
+          {
+            role: "user",
+            content: `Seller voice: ${secrets.sellers[l.sellerId]?.voice ?? "friendly"}\nItem: ${l.title}\n\nDraft:\n${draft}`,
+          },
+        ],
+        text: { format: FORMAT },
+        ...(MODEL.startsWith("gpt-5") ? { reasoning: { effort: "low" } } : {}),
+      });
+      addUsage(usage, MODEL, r.usage);
+      const description = (JSON.parse(outputText(r)) as { description: string }).description.trim();
+      if (acceptable(draft, description)) {
+        overlay[l.id] = { draftHash: hashText(draft), text: description };
+        ok++;
+      } else rejected++;
+    } catch (e: any) {
       failed++;
-      continue;
+      // a bad key will fail every request: stop instead of burning through the list
+      if (/rejected the key|No API key/.test(e?.message ?? "")) fatal = e;
     }
-    if (!acceptable(draft, description)) {
-      rejected++;
-      continue;
+    done++;
+    if (done % 25 === 0 || done === todo.length) {
+      save();
+      console.log(`${done}/${todo.length}  ok ${ok}, rejected ${rejected}, failed ${failed}  ~$${usage.usd.toFixed(2)}`);
     }
-    overlay[r.custom_id] = { draftHash: hashText(draft), text: description };
-    ok++;
   }
-  writeFileSync(overlayPath, JSON.stringify(overlay, null, 0) + "\n");
-  console.log(`Polished ${ok}; rejected ${rejected} (lost a number); failed ${failed}. Actual cost ~$${(inTok * PRICE_IN + outTok * PRICE_OUT).toFixed(2)}.`);
+
+  const queue = [...todo];
+  await Promise.all(
+    Array.from({ length: Math.max(1, CONCURRENCY) }, async () => {
+      while (queue.length && !fatal) await polishOne(queue.shift()!);
+    }),
+  );
+  save();
+  if (fatal) {
+    console.error(String((fatal as Error).message ?? fatal));
+    process.exit(1);
+  }
+  console.log(`Polished ${ok}; rejected ${rejected} (lost a number); failed ${failed}. Cost ~$${usage.usd.toFixed(2)}.`);
   console.log("Now run: npm run generate   (applies data/polished.json)");
 }
 
 main().catch((e) => {
-  console.error(e instanceof Anthropic.AuthenticationError ? "No valid credentials: run `ant auth login` or set ANTHROPIC_API_KEY." : e);
+  console.error(e);
   process.exit(1);
 });

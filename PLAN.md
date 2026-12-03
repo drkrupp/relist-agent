@@ -8,7 +8,7 @@ Goal: a market big and varied enough that the agent has to search, compare and j
 
 Result: 900 listings (the 54 hand-made trap listings plus 846 generated), 238 sellers, 114 product families in 12 categories, 1,216 sold comps, 14 scams and 25 already-sold listings.
 
-**Generator** (`scripts/gen/generate.ts`): seeded and deterministic, so the data is identical for everyone. Descriptions come from templates and can then be **rewritten by Claude Sonnet** (`scripts/gen/polish.ts`, Batches API, about $2 for all of them). The rewrites go into an overlay, `data/polished.json`. A rewrite applies only while its draft is unchanged, and any rewrite that drops a number from its draft is rejected.
+**Generator** (`scripts/gen/generate.ts`): seeded and deterministic, so the data is identical for everyone. Descriptions come from templates and can then be **rewritten by GPT through Parley** (`scripts/gen/polish.ts`, `gpt-5.4-mini` by default, about $1 for all of them). The rewrites go into an overlay, `data/polished.json`. A rewrite applies only while its draft is unchanged, and any rewrite that drops a number from its draft is rejected.
 
 Output is committed JSON:
 
@@ -20,7 +20,7 @@ Commands:
 
 - `npm run generate` rebuilds the data.
 - `npm run validate` checks invariants and how well each test scenario is covered.
-- `npm run polish` gives a dry-run cost estimate. `npm run polish -- --yes` submits the batch. Run `npm run generate` again afterwards to apply the rewrites.
+- `npm run polish` gives a dry-run cost estimate. `npm run polish -- --yes` runs the rewrites (it can be interrupted and resumed). Run `npm run generate` again afterwards to apply the rewrites.
 
 The design notes below are kept for reference.
 
