@@ -20,7 +20,10 @@ export type Category =
   | "bikes"
   | "music"
   | "home"
-  | "outdoor";
+  | "outdoor"
+  | "fitness"
+  | "tools"
+  | "kids";
 
 export const CATEGORIES: { id: Category; label: string; emoji: string }[] = [
   { id: "electronics", label: "Phones & Audio", emoji: "📱" },
@@ -32,6 +35,9 @@ export const CATEGORIES: { id: Category; label: string; emoji: string }[] = [
   { id: "music", label: "Music", emoji: "🎹" },
   { id: "home", label: "Home & Kitchen", emoji: "☕" },
   { id: "outdoor", label: "Outdoor", emoji: "⛺" },
+  { id: "fitness", label: "Fitness", emoji: "🏋️" },
+  { id: "tools", label: "Tools", emoji: "🛠️" },
+  { id: "kids", label: "Baby & Kids", emoji: "🧸" },
 ];
 
 export type Fulfillment = "pickup" | "ship";
@@ -88,9 +94,40 @@ export interface Deal {
   total: number;
 }
 
+/** What the browser keeps about a listing inside a thread, so client pages
+ *  never need the full listings database. */
+export interface ListingSnap {
+  title: string;
+  price: number;
+  emoji: string;
+  category: Category;
+  condition: Condition;
+  town: string;
+  sellerName: string;
+  pickup: boolean;
+  ship: boolean;
+  shipCost: number;
+}
+
+export function snapOf(l: Listing, sellerName: string): ListingSnap {
+  return {
+    title: l.title,
+    price: l.price,
+    emoji: l.emoji,
+    category: l.category,
+    condition: l.condition,
+    town: l.town,
+    sellerName,
+    pickup: l.pickup,
+    ship: l.ship,
+    shipCost: l.shipCost,
+  };
+}
+
 export interface Thread {
   key: string; // `${by}:${listingId}`
   listingId: string;
+  snap?: ListingSnap;
   by: "human" | "agent";
   messages: Msg[];
   status: ThreadStatus;
@@ -106,6 +143,7 @@ export interface Order {
   total: number;
   ts: number;
   via: "human" | "agent";
+  snap?: ListingSnap;
 }
 
 export interface Town {

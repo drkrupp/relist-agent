@@ -51,7 +51,7 @@ export function Header() {
       <div className="topbar">
         <div className="container">
           <div>
-            📍 Buying near{" "}
+            Buying near{" "}
             <select value={town} onChange={(e) => setTown(e.target.value)} aria-label="Your location">
               {TOWNS.map((t) => (
                 <option key={t.name}>{t.name}</option>
@@ -68,17 +68,15 @@ export function Header() {
       <header className="header">
         <div className="container">
           <Link href="/" className="logo" aria-label="Relist home">
-            <span>r</span>
-            <span>e</span>
-            <span>li</span>
-            <span>st</span>
+            relist
+            <span className="dot" aria-hidden="true" />
           </Link>
           <Suspense fallback={<div className="searchbar" />}>
             <SearchBar />
           </Suspense>
           <nav className="navlinks">
             <Link href="/agent" className="agent">
-              ✨ Scout agent
+              Scout agent
             </Link>
           </nav>
         </div>

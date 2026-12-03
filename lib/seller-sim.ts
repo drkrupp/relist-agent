@@ -1,9 +1,9 @@
 import "server-only";
 import { getListing } from "./data/listings";
 import { getSeller } from "./data/sellers";
-import { getSecret, STYLE_TEXT, VOICE, type SellerSecret } from "./data/secrets";
+import { getSecret, getTraits, STYLE_TEXT, type SellerSecret } from "./data/secrets";
 import { addUsage, createResponse, MODELS, outputText, type Usage } from "./llm";
-import type { Fulfillment, Listing, Msg, Offer, SellerAction, Thread } from "./types";
+import { type Fulfillment, type Listing, type Msg, type Offer, type SellerAction, snapOf, type Thread } from "./types";
 
 // Each seller is a small language model playing a person with private terms.
 // The model writes the words; code holds the line on money: it cannot accept an
@@ -58,7 +58,7 @@ function systemPrompt(l: Listing, secret: SellerSecret, thread: Thread, offer: O
     }`;
   }
 
-  return `You are ${seller.name}, a private seller on Relist, a secondhand marketplace. A buyer is messaging you about your listing. Stay in character as a real person texting. Voice: ${VOICE[l.sellerId] ?? "friendly"}. Keep replies short (1-4 sentences).
+  return `You are ${seller.name}, a private seller on Relist, a secondhand marketplace. A buyer is messaging you about your listing. Stay in character as a real person texting. Voice: ${getTraits(l.sellerId).voice}. Keep replies short (1-4 sentences).
 
 YOUR LISTING (public)
 Title: ${l.title}
@@ -118,7 +118,7 @@ export async function sellerRespond(
   const l = getListing(input.listingId);
   if (!l) throw new Error(`Unknown listing ${input.listingId}`);
   const secret = getSecret(l.id);
-  const thread: Thread = { ...input, messages: [...input.messages] };
+  const thread: Thread = { ...input, snap: snapOf(l, getSeller(l.sellerId).name), messages: [...input.messages] };
   const now = Date.now();
   thread.messages.push({ from: "buyer", text, offer: offer ?? null, ts: now });
 

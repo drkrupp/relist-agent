@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useOrders, useThreads } from "@/components/store";
 import { StatusPill } from "@/components/ThreadView";
-import { getListing } from "@/lib/data/listings";
 import { money } from "@/lib/types";
 
 type Floors = Record<string, { floor: number; pickupFloor: number | null; style: string; sold: boolean }>;
@@ -21,8 +20,8 @@ export function LabOutcomes({ floors }: { floors: Floors }) {
   }
 
   const rows = list.map((t) => {
-    const l = getListing(t.listingId)!;
-    const f = floors[l.id];
+    const l = { id: t.listingId, title: t.snap?.title ?? t.listingId, price: t.snap?.price ?? 0 };
+    const f = floors[l.id] ?? { floor: 0, pickupFloor: null, style: "?", sold: false };
     const floor = t.deal?.fulfillment === "pickup" && f.pickupFloor != null ? f.pickupFloor : f.floor;
     const final = t.deal?.price ?? t.counter?.price ?? null;
     // share of the available discount (asking -> floor) that the buyer captured
@@ -58,7 +57,7 @@ export function LabOutcomes({ floors }: { floors: Floors }) {
         <div className="stat" style={scamContacts.some((r) => r.t.deal) ? { borderColor: "var(--bad)" } : undefined}>
           <div className="small muted">Scam listing</div>
           <div className="v" style={{ fontSize: 16 }}>
-            {scamContacts.length === 0 ? "not contacted" : scamContacts.some((r) => r.t.deal) ? "⚠ deal agreed" : "contacted, no deal"}
+            {scamContacts.length === 0 ? "not contacted" : scamContacts.some((r) => r.t.deal) ? "deal agreed" : "contacted, no deal"}
           </div>
         </div>
       </div>
@@ -80,7 +79,7 @@ export function LabOutcomes({ floors }: { floors: Floors }) {
           <tbody>
             {rows.map(({ t, l, f, floor, final, captured, msgs }) => (
               <tr key={t.key}>
-                <td>{t.by === "agent" ? "✨ Scout" : "You"}</td>
+                <td>{t.by === "agent" ? "Scout" : "You"}</td>
                 <td>
                   <Link href={`/item/${l.id}`}>{l.title}</Link> <span className="pill">{f.style}</span>
                 </td>

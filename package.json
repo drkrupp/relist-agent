@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "generate": "tsx scripts/gen/generate.ts",
+    "validate": "tsx --conditions=react-server scripts/gen/validate.ts",
+    "polish": "tsx --conditions=react-server scripts/gen/polish.ts"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -18,6 +21,7 @@
     "@types/node": "^22.15.30",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.2"
   }
 }

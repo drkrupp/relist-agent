@@ -6,17 +6,13 @@ import { getSeller } from "@/lib/data/sellers";
 import { CATEGORIES, CONDITION_LABEL } from "@/lib/types";
 import { ItemActions } from "./ItemActions";
 
-export function generateStaticParams() {
-  return LISTINGS.map((l) => ({ id: l.id }));
-}
-
 export default async function ItemPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const l = getListing(id);
   if (!l) notFound();
   const s = getSeller(l.sellerId);
   const cat = CATEGORIES.find((c) => c.id === l.category)!;
-  const similar = LISTINGS.filter((x) => x.family === l.family && x.id !== l.id);
+  const similar = LISTINGS.filter((x) => x.family === l.family && x.id !== l.id).slice(0, 8);
 
   return (
     <>
