@@ -69,7 +69,7 @@ Only server code imports the data (`import "server-only"`), so sellers' floors a
 
 The photos are **stock photos of the product, never of the item being sold** — there is no photo of the Aeron with the torn mesh. Every one is labelled as such in the UI. That is deliberate: the real condition of an item lives only in its description, its specs and what the seller admits when asked, which is what the agent is being tested on. An unlabelled pristine photo would be a trap nobody designed.
 
-Where the search finds nothing good enough, the family keeps the lettered tile. Fix a bad pick in `scripts/gen/image-overrides.ts` and re-run with `--refresh`.
+All 114 families have a photo, so all 900 listings show one; the lettered tile remains as the loading and error state, and as the fallback for any family that loses its photo. Roughly half are photos of the exact product and half are honest stand-ins of the right kind of thing — the credits page and the listing page both say which. Fix a bad pick in `scripts/gen/image-overrides.ts`, then re-run just that family with `npm run images -- --yes --only <family-key>`.
 
 See `PLAN.md` for the roadmap.
 

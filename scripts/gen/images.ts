@@ -17,7 +17,7 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import type { ImageRef, ImagesFile, MarketFamily } from "../../lib/data/gen-types";
-import { CREDIT_OVERRIDES, IMAGE_OVERRIDES } from "./image-overrides";
+import { CATEGORY_OVERRIDES, CREDIT_OVERRIDES, IMAGE_OVERRIDES } from "./image-overrides";
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
@@ -257,7 +257,7 @@ async function resolveCommonsFile(name: string): Promise<Candidate | null> {
 
 let spent = 0;
 
-async function download(url: string, destNoExt: string): Promise<{ file: string; bytes: number } | null> {
+async function download(url: string, destNoExt: string, shrunk = false): Promise<{ file: string; bytes: number } | null> {
   try {
     const res = await fetch(url, { headers: { "User-Agent": UA } });
     if (!res.ok) return null;
@@ -265,6 +265,12 @@ async function download(url: string, destNoExt: string): Promise<{ file: string;
     const ext = type.includes("png") ? "png" : type.includes("webp") ? "webp" : type.includes("jpeg") || type.includes("jpg") ? "jpg" : null;
     if (!ext) return null;
     const buf = Buffer.from(await res.arrayBuffer());
+    // A cut-out PNG on white can be several hundred KB at 500px. Rather than
+    // lose the best photo of a product to the size cap, ask Wikimedia's thumbnailer
+    // for a narrower one — it is still sharp at the sizes we display.
+    if (buf.length > MAX_BYTES && !shrunk && url.includes(`/${THUMB_WIDTH}px-`)) {
+      return download(url.replace(`/${THUMB_WIDTH}px-`, "/320px-"), destNoExt, true);
+    }
     if (buf.length > MAX_BYTES || buf.length < 2000) return null;
     if (spent + buf.length > TOTAL_BUDGET) throw new Error("budget");
     mkdirSync(OUT_DIR, { recursive: true });
@@ -363,6 +369,7 @@ async function main() {
   let product = 0;
   let category = 0;
   let none = 0;
+  const overrideFailures: string[] = [];
 
   for (const [i, f] of todo.entries()) {
     const override = IMAGE_OVERRIDES[f.key];
@@ -378,6 +385,7 @@ async function main() {
 
     if (override) {
       const credit = CREDIT_OVERRIDES[f.key];
+      const overrideMatch: "product" | "category" = CATEGORY_OVERRIDES.has(f.key) ? "category" : "product";
       for (const entry of override.slice(0, PER_FAMILY)) {
         // "commons:Steam Deck (front).png" carries its own licence and author;
         // a bare URL needs CREDIT_OVERRIDES to supply them.
@@ -394,14 +402,14 @@ async function main() {
           licenseUrl: credit?.licenseUrl ?? "",
         };
         if (dry) {
-          picked.push({ file: "(dry run)", match: "product", source: meta.source, creator: meta.creator, license: meta.license, licenseUrl: meta.licenseUrl, attribution: "" });
+          picked.push({ file: "(dry run)", match: overrideMatch, source: meta.source, creator: meta.creator, license: meta.license, licenseUrl: meta.licenseUrl, attribution: "" });
           continue;
         }
         const got = await download(url, `${OUT_DIR}/${f.key}-${picked.length + 1}`);
         if (!got) continue;
         picked.push({
           file: `/products/${got.file.split("/").pop()}`,
-          match: "product",
+          match: overrideMatch,
           source: meta.source,
           creator: meta.creator,
           license: meta.license,
@@ -445,11 +453,22 @@ async function main() {
     }
 
     if (!picked.length) {
+      if (override) {
+        // A hand-picked image failing is a problem to fix, not a decision.
+        // Leave the family undecided so the next run retries it.
+        console.log(`  ${f.key.padEnd(24)} OVERRIDE FAILED - left undecided, re-run --only ${f.key}`);
+        overrideFailures.push(f.key);
+        continue;
+      }
       none++;
       manifest[f.key] = [];
       console.log(`  ${f.key.padEnd(24)} download failed -> text tile`);
     } else {
-      if (override) product++; // hand-picked entries bypass the search counters
+      if (override) {
+        // hand-picked entries bypass the search counters
+        if (CATEGORY_OVERRIDES.has(f.key)) category++;
+        else product++;
+      }
       manifest[f.key] = picked;
       const tag = picked[0].match === "product" ? "product" : "category";
       console.log(`  ${f.key.padEnd(24)} ${String(picked.length).padStart(2)} ${tag.padEnd(8)} ${picked[0].license.slice(0, 18).padEnd(18)} ${picked[0].source.slice(0, 54)}`);
@@ -462,6 +481,10 @@ async function main() {
   console.log(
     `\nexact product photo: ${product}   category photo: ${category}   text tile: ${none}   ${(spent / 1024 / 1024).toFixed(1)} MB written`,
   );
+  if (overrideFailures.length) {
+    console.log(`\n${overrideFailures.length} hand-picked override(s) could not be fetched: ${overrideFailures.join(", ")}`);
+    console.log(`Usually a transient Commons error. Retry: npm run images -- --yes --only ${overrideFailures.join(",")}`);
+  }
   if (openverse.off) {
     console.log(
       "\nNote: Openverse hit its anonymous quota (100/min, 1000/day) and was switched off for this run.\n" +

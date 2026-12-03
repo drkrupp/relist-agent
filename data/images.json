@@ -70,7 +70,17 @@
    "attribution": "SimonWaldherr (CC BY-SA 4.0)"
   }
  ],
- "iphone-13-mini": [],
+ "iphone-13-mini": [
+  {
+   "file": "/products/iphone-13-mini-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:IPhone_13_mini_display.jpg",
+   "creator": "茅野ふたば",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "茅野ふたば (CC BY-SA 4.0)"
+  }
+ ],
  "iphone-13-pro": [
   {
    "file": "/products/iphone-13-pro-1.jpg",
@@ -382,7 +392,26 @@
    "attribution": "ZLEA (CC BY-SA 4.0)"
   }
  ],
- "gopro-11": [],
+ "gopro-11": [
+  {
+   "file": "/products/gopro-11-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:GoPro_Hero_8_Black_and_Hero_11_Black.JPG",
+   "creator": "Benlisquare",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Benlisquare (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/gopro-11-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:GoPro_Hero_(8009036215).jpg",
+   "creator": "umgeSEHen.eu from Berlin, Deutschland",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "umgeSEHen.eu from Berlin, Deutschland (CC BY 2.0)"
+  }
+ ],
  "macbook-air-m2": [
   {
    "file": "/products/macbook-air-m2-1.jpg",
@@ -437,7 +466,7 @@
  "macbook-pro-2019": [
   {
    "file": "/products/macbook-pro-2019-1.jpg",
-   "match": "product",
+   "match": "category",
    "source": "https://commons.wikimedia.org/wiki/File:Apple_MacBook_Pro_15%22_(2017).jpg",
    "creator": "iMahesh",
    "license": "CC BY-SA 4.0",
@@ -446,7 +475,7 @@
   },
   {
    "file": "/products/macbook-pro-2019-2.jpg",
-   "match": "product",
+   "match": "category",
    "source": "https://commons.wikimedia.org/wiki/File:Late_2016_MacBook_Pro.jpg",
    "creator": "Sonicdrewdriver",
    "license": "CC BY-SA 4.0",
@@ -494,8 +523,46 @@
    "attribution": "Tinh tế Photo (CC0)"
   }
  ],
- "monitor-u2720q": [],
- "lg-27uk850": [],
+ "monitor-u2720q": [
+  {
+   "file": "/products/monitor-u2720q-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Computer_monitor.jpg",
+   "creator": "Zzubnik",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "Zzubnik (Public domain)"
+  },
+  {
+   "file": "/products/monitor-u2720q-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Computer_monitors.JPG",
+   "creator": "Lennybird",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Lennybird (CC BY-SA 3.0)"
+  }
+ ],
+ "lg-27uk850": [
+  {
+   "file": "/products/lg-27uk850-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:LG_UltraWide_monitors.jpg",
+   "creator": "LG전자",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "LG전자 (CC BY 2.0)"
+  },
+  {
+   "file": "/products/lg-27uk850-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:LG_19M35A-B.jpg",
+   "creator": "Juandev",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Juandev (CC BY-SA 4.0)"
+  }
+ ],
  "sony-a6400": [
   {
    "file": "/products/sony-a6400-1.jpg",
@@ -830,7 +897,7 @@
  "nespresso-vertuo": [
   {
    "file": "/products/nespresso-vertuo-1.jpg",
-   "match": "product",
+   "match": "category",
    "source": "https://commons.wikimedia.org/wiki/File:Machine_Nespresso_professionnelle_-10.JPG",
    "creator": "Thesupermat",
    "license": "CC BY-SA 3.0",
@@ -841,7 +908,7 @@
  "kitchenaid-artisan": [
   {
    "file": "/products/kitchenaid-artisan-1.jpg",
-   "match": "product",
+   "match": "category",
    "source": "https://commons.wikimedia.org/wiki/File:KitchenAid_Stand_Mixer.jpg",
    "creator": "Cmh at English Wikipedia",
    "license": "CC BY-SA 3.0",
@@ -850,7 +917,7 @@
   },
   {
    "file": "/products/kitchenaid-artisan-2.jpg",
-   "match": "product",
+   "match": "category",
    "source": "https://commons.wikimedia.org/wiki/File:Green_Apple_KitchenAid.jpg",
    "creator": "Amy",
    "license": "CC BY-SA 2.0",
@@ -921,7 +988,7 @@
  "le-creuset-dutch-oven": [
   {
    "file": "/products/le-creuset-dutch-oven-1.jpg",
-   "match": "product",
+   "match": "category",
    "source": "https://commons.wikimedia.org/wiki/File:Le_Creuset_Enamel_Cast_Iron_Cookware.jpg",
    "creator": "Fowler&amp;fowler",
    "license": "CC BY-SA 3.0",
@@ -991,7 +1058,26 @@
    "attribution": "Robert Wetzlmayr (CC BY-SA 4.0)"
   }
  ],
- "lg-c2-oled-55": [],
+ "lg-c2-oled-55": [
+  {
+   "file": "/products/lg-c2-oled-55-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:IFA_2012_LG%EC%A0%84%EC%9E%90_OLED_TV_(1).jpg",
+   "creator": "LG전자",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "LG전자 (CC BY 2.0)"
+  },
+  {
+   "file": "/products/lg-c2-oled-55-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:LG%EC%A0%84%EC%9E%90,_%EA%B9%9C%EB%B9%A1%EC%9E%84_%EC%97%86%EB%8A%94_55%EC%9D%B8%EC%B9%98_3D_OLED_TV_%EA%B3%B5%EA%B0%9C(2).jpg",
+   "creator": "LG전자",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "LG전자 (CC BY 2.0)"
+  }
+ ],
  "aeron-remastered": [
   {
    "file": "/products/aeron-remastered-1.jpg",
@@ -1585,21 +1671,21 @@
  "brompton-c": [
   {
    "file": "/products/brompton-c-1.jpg",
-   "match": "product",
-   "source": "https://www.flickr.com/photos/133712032@N06/51863820700",
-   "creator": "www.velo-radsport.de",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-   "attribution": "www.velo-radsport.de (CC BY-SA 2.0)"
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Brompton,_Velo_24,_Berlin_(VB243556).jpg",
+   "creator": "Matti Blume",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+   "attribution": "Matti Blume (CC BY-SA 4.0)"
   },
   {
    "file": "/products/brompton-c-2.jpg",
-   "match": "product",
-   "source": "https://www.flickr.com/photos/78404784@N07/14374667563",
-   "creator": "wltmauc",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-   "attribution": "wltmauc (CC BY-SA 2.0)"
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Brompton_bicycle_folded.jpg",
+   "creator": "Guy Chapman",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "Guy Chapman (Public domain)"
   }
  ],
  "radcity-5": [
@@ -1684,7 +1770,26 @@
    "attribution": "yugenro (CC BY-SA 2.0)"
   }
  ],
- "kawai-es120": [],
+ "kawai-es120": [
+  {
+   "file": "/products/kawai-es120-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:KAWAI,_Digital_Piano,_Concert_Artist_CA95,.jpg",
+   "creator": "Mj-bird",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Mj-bird (CC BY-SA 3.0)"
+  },
+  {
+   "file": "/products/kawai-es120-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Kawai_mp9000.jpg",
+   "creator": "Eurotuber",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "Eurotuber (Public domain)"
+  }
+ ],
  "casio-cdp-s160": [
   {
    "file": "/products/casio-cdp-s160-1.jpg",
@@ -1725,32 +1830,51 @@
    "attribution": "Martin Taylor (CC BY-SA 2.0)"
   }
  ],
- "squier-cv-60s": [],
- "martin-d15m": [
+ "squier-cv-60s": [
   {
-   "file": "/products/martin-d15m-1.jpg",
+   "file": "/products/squier-cv-60s-1.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Man_playing_an_acoustic_brazilian_guitar_(Viol%C3%A3o)_on_Marco_Zero_Square,_Refice,_Pernambuco,_Brazil.jpg",
-   "creator": "Wilfredo Rodríguez (Wilfredor)",
-   "license": "CC0",
-   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "attribution": "Wilfredo Rodríguez (Wilfredor) (CC0)"
+   "source": "https://commons.wikimedia.org/wiki/File:Squier_Fender_Stratocaster.jpg",
+   "creator": "Elmschrat",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Elmschrat (CC BY-SA 4.0)"
   },
   {
-   "file": "/products/martin-d15m-2.jpg",
+   "file": "/products/squier-cv-60s-2.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:00_Walden_Acoustic_Guitar_D310e_headstock.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Squier_Fender_Stratocaster_guitar.jpg",
    "creator": "Elmschrat",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "attribution": "Elmschrat (CC BY-SA 4.0)"
   }
  ],
+ "martin-d15m": [
+  {
+   "file": "/products/martin-d15m-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Matao_MW-401_Dreadnought_acoustic_01.jpg",
+   "creator": "Kirkwood123",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Kirkwood123 (CC BY-SA 3.0)"
+  },
+  {
+   "file": "/products/martin-d15m-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Ervin-Somogyi-Modified-Dreadnought.jpg",
+   "creator": "Ervinsomogyi",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Ervinsomogyi (CC BY-SA 3.0)"
+  }
+ ],
  "yamaha-fg800": [
   {
    "file": "/products/yamaha-fg800-1.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Aria_acoustic_guitar_type_aw_77_rsb_bridge.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:00_Walden_D640T_acoustic_guitar.jpg",
    "creator": "Elmschrat",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -1759,11 +1883,11 @@
   {
    "file": "/products/yamaha-fg800-2.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:H%C3%B6fner_12_string_acoustic_guitar.jpg",
-   "creator": "Elmschrat",
+   "source": "https://commons.wikimedia.org/wiki/File:Standar_Acoustic_Guitar_(6_stringed).jpg",
+   "creator": "Ashish Kamathi",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "attribution": "Elmschrat (CC BY-SA 4.0)"
+   "attribution": "Ashish Kamathi (CC BY-SA 4.0)"
   }
  ],
  "boss-katana-50": [
