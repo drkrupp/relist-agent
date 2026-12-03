@@ -15,7 +15,7 @@
 // Needs no API key and spends no tokens. Families with no acceptable photo keep
 // the text tile that components/ItemImage.tsx already draws.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import type { ImageRef, ImagesFile, MarketFamily } from "../../lib/data/gen-types";
 import { CATEGORY_OVERRIDES, CREDIT_OVERRIDES, IMAGE_OVERRIDES } from "./image-overrides";
 
@@ -29,7 +29,8 @@ const MANIFEST = "data/images.json";
 const SHEET = "public/_contact-sheet.html";
 const PER_FAMILY = Number(opt("--per-family") ?? 2);
 const MAX_BYTES = 200 * 1024; // per image; PNG product shots on white run large
-const TOTAL_BUDGET = 20 * 1024 * 1024; // stop rather than bloat the repo
+const TOTAL_BUDGET = 45 * 1024 * 1024; // whole folder, not just this run; docs/roles/images.md says move to
+//                                      // Vercel Blob above ~55 MB, so stop short of that rather than bloat the repo
 const THUMB_WIDTH = 500; // displayed at 200-320px; 500 covers retina without bloating the repo
 // Wikimedia asks for a descriptive User-Agent; Openverse is happy with one too.
 const UA = "RelistImageFetch/1.0 (course project; secondhand-marketplace test data)";
@@ -87,11 +88,38 @@ const NOT_A_PRODUCT_SHOT = [
   "mapillary", "wallpaper", "screenshot", "screen shot", "logo", "icon", "wordmark",
   "map of", "diagram", "chart", "poster", "box art", "advertisement", "billboard",
   "street view", "panorama", "aerial",
+  // drawings, not photographs: "(PSF)" marks the pdclipart line art Commons is
+  // full of, and a vector sticker of a handheld console is not a product shot.
+  "illustration", "vector", "infographic", "clipart", "clip art", "(psf)", "sketch",
 ];
+
+/** A photo whose own title says the thing is broken. The marketplace's whole
+ *  design is that a listing's condition lives in its text and the seller's
+ *  answers, not in a picture: a cracked screen on a stock photo would be a
+ *  defect nobody wrote, contradicting the description and the hidden facts. */
+const DAMAGED = /\bbroken\b|\bdamaged\b|\bcracked\b|\bsmashed\b|\brepair\b|\bfaulty\b|\bdefect|\bfor parts\b/i;
+
+/** Museum catalogue photographs. Commons holds thousands, and because they are
+ *  clean studio shots of a named object they beat real product photos on every
+ *  text score — which is how a Metropolitan Museum settee ended up illustrating
+ *  a West Elm sofa, and a Bashkortostan National Museum sled a baby stroller.
+ *  The object is the right *kind*, two centuries out. */
+const MUSEUM_PIECE = /\bmuseum\b|\bmusée\b|\bmuseo\b|\bantique\b|\bvintage\b|\b1[6-9]\d\d\b|\bcentury\b|\bpalace\b|\bmanor\b/i;
+/** Case-sensitive: "Sofa MET DP171097.jpg" is a Metropolitan Museum accession
+ *  photo, while a lowercase "met" is just Dutch for "with". */
+const MET_ACCESSION = /\bMET\b/;
+
+/** Software named after the thing it is not: Blender the 3D suite answers a
+ *  search for a kitchen blender, GIMP for a camera, and so on. */
+const SOFTWARE_VERSION = /\b\d+\.\d+\b.*\b(ui|gui|interface|release|beta)\b|^blender[ _]\d/i;
 
 function isProductShot(title: string): boolean {
   const t = title.toLowerCase();
-  return !NOT_A_PRODUCT_SHOT.some((w) => t.includes(w));
+  if (NOT_A_PRODUCT_SHOT.some((w) => t.includes(w))) return false;
+  if (MUSEUM_PIECE.test(title) || MET_ACCESSION.test(title)) return false;
+  if (DAMAGED.test(title)) return false;
+  if (SOFTWARE_VERSION.test(title)) return false;
+  return true;
 }
 
 /** CC0, public domain, CC BY and CC BY-SA only: no NC, no ND. */
@@ -255,7 +283,12 @@ async function resolveCommonsFile(name: string): Promise<Candidate | null> {
 
 // ------------------------------------------------------------------ download
 
-let spent = 0;
+// Counts what is already in public/products/ as well as this run, so the cap is
+// on the folder the repo carries, not on how many times the script was run.
+let spent = existsSync(OUT_DIR)
+  ? readdirSync(OUT_DIR).reduce((n, f) => n + statSync(`${OUT_DIR}/${f}`).size, 0)
+  : 0;
+const spentAtStart = spent;
 
 async function download(url: string, destNoExt: string, shrunk = false): Promise<{ file: string; bytes: number } | null> {
   try {
@@ -274,6 +307,16 @@ async function download(url: string, destNoExt: string, shrunk = false): Promise
     if (buf.length > MAX_BYTES || buf.length < 2000) return null;
     if (spent + buf.length > TOTAL_BUDGET) throw new Error("budget");
     mkdirSync(OUT_DIR, { recursive: true });
+    // On --refresh this slot may already hold a file, possibly under a different
+    // extension. Drop it first, so the folder keeps no orphans and the budget
+    // counts what is actually on disk.
+    for (const e of ["jpg", "png", "webp"]) {
+      const old = `${destNoExt}.${e}`;
+      if (existsSync(old)) {
+        spent -= statSync(old).size;
+        rmSync(old);
+      }
+    }
     writeFileSync(`${destNoExt}.${ext}`, buf);
     spent += buf.length;
     return { file: `${destNoExt}.${ext}`, bytes: buf.length };
@@ -371,6 +414,18 @@ async function main() {
   let none = 0;
   const overrideFailures: string[] = [];
 
+  // Many families share a kind — five laptops, four cordless drills — and the
+  // category search answers all of them with the same two or three best-known
+  // Commons files. A grid of listings then looks like one photo pasted in a
+  // row. So a photo another family has already taken goes to the back of the
+  // queue; it is still used if nothing else qualifies, because a repeated photo
+  // beats a text tile.
+  const taken = new Set<string>();
+  for (const [key, refs] of Object.entries(manifest)) {
+    if (todo.some((t) => t.key === key)) continue; // being re-decided this run
+    for (const r of refs) taken.add(r.source);
+  }
+
   for (const [i, f] of todo.entries()) {
     const override = IMAGE_OVERRIDES[f.key];
     let picked: ImageRef[] = [];
@@ -426,16 +481,18 @@ async function main() {
         if (!dry) save();
         continue;
       }
-      let n = 0;
-      for (const c of found.list) {
+      const fresh = found.list.filter((c) => !taken.has(c.source));
+      const reused = found.list.filter((c) => taken.has(c.source));
+      for (const c of [...fresh, ...reused]) {
         if (picked.length >= PER_FAMILY) break;
-        n++;
         if (dry) {
+          taken.add(c.source);
           picked.push({ file: "(dry run)", match: found.match, source: c.source, creator: c.creator, license: c.license, licenseUrl: c.licenseUrl, attribution: creditLine(c) });
           continue;
         }
         const got = await download(c.url, `${OUT_DIR}/${f.key}-${picked.length + 1}`);
         if (!got) continue;
+        taken.add(c.source);
         picked.push({
           file: `/products/${got.file.split("/").pop()}`,
           match: found.match,
@@ -474,12 +531,26 @@ async function main() {
       console.log(`  ${f.key.padEnd(24)} ${String(picked.length).padStart(2)} ${tag.padEnd(8)} ${picked[0].license.slice(0, 18).padEnd(18)} ${picked[0].source.slice(0, 54)}`);
     }
     if (!dry) save();
-    if ((i + 1) % 20 === 0) console.log(`  … ${i + 1}/${todo.length}  (${(spent / 1024 / 1024).toFixed(1)} MB)`);
+    if ((i + 1) % 20 === 0) console.log(`  … ${i + 1}/${todo.length}  (+${((spent - spentAtStart) / 1024 / 1024).toFixed(1)} MB, ${(spent / 1024 / 1024).toFixed(1)} MB total)`);
   }
 
   if (!dry) save();
+
+  // A family that drops to one photo, or to a text tile, leaves its old files
+  // behind. The manifest is the whole catalog on every run, so anything in
+  // public/products/ it does not name is no longer in use.
+  if (!dry && existsSync(OUT_DIR)) {
+    const used = new Set(Object.values(manifest).flat().map((r) => r.file.replace("/products/", "")));
+    const orphans = readdirSync(OUT_DIR).filter((f) => !used.has(f));
+    for (const f of orphans) {
+      spent -= statSync(`${OUT_DIR}/${f}`).size;
+      rmSync(`${OUT_DIR}/${f}`);
+    }
+    if (orphans.length) console.log(`removed ${orphans.length} file(s) no longer used`);
+  }
+
   console.log(
-    `\nexact product photo: ${product}   category photo: ${category}   text tile: ${none}   ${(spent / 1024 / 1024).toFixed(1)} MB written`,
+    `\nexact product photo: ${product}   category photo: ${category}   text tile: ${none}   ${((spent - spentAtStart) / 1024 / 1024).toFixed(1)} MB written, ${(spent / 1024 / 1024).toFixed(1)} MB in public/products (budget ${(TOTAL_BUDGET / 1024 / 1024).toFixed(0)} MB)`,
   );
   if (overrideFailures.length) {
     console.log(`\n${overrideFailures.length} hand-picked override(s) could not be fetched: ${overrideFailures.join(", ")}`);

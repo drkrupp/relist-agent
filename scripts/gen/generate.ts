@@ -863,8 +863,8 @@ function main() {
     }
   }
 
-  // Product photos (input: npm run images). Each family has up to three stock
-  // photos; pick one per listing by a hash of its id, so the ~8 listings in a
+  // Product photos (input: npm run images). Each family has a couple of stock
+  // photos; pick one per listing by a hash of its id, so the ~20 listings in a
   // family don't all show the same frame and the choice stays reproducible.
   const imagesPath = `${OUT}/images.json`;
   const images: ImagesFile = existsSync(imagesPath) ? JSON.parse(readFileSync(imagesPath, "utf8")) : {};
@@ -891,7 +891,7 @@ function main() {
   console.log(`${listings.length} listings (${SEED_LISTINGS.length} seeds, ${toppedUp} added to thin families, ${listings.length - grownFrom} from growing), ${outSellers.length} sellers, ${growthFamilies.length} families, ${sold.length} sold comps`);
   console.log("by category:", byCat);
   console.log(`polished descriptions applied: ${polished}/${Object.keys(drafts).length}`);
-  console.log(`stock photos applied: ${withPhoto}/${listings.length} listings, ${Object.values(images).filter((v) => v.length).length}/${families.length} families`);
+  console.log(`stock photos applied: ${withPhoto}/${listings.length} listings, ${Object.values(images).filter((v) => v.length).length}/${growthFamilies.length} families`);
   console.log("scams:", Object.values(secrets.listings).filter((s) => s.style === "scammer").length, " sold:", Object.values(secrets.listings).filter((s) => s.sold).length);
 }
 

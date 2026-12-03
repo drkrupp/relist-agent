@@ -85,7 +85,7 @@
   {
    "file": "/products/iphone-13-pro-1.jpg",
    "match": "product",
-   "source": "https://commons.wikimedia.org/wiki/File:Apple_iPhone_13_Pro_on_MacBook_Pro_03.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_iPhone_13_Pro_on_MacBook_Pro_02.jpg",
    "creator": "SimonWaldherr",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -94,7 +94,7 @@
   {
    "file": "/products/iphone-13-pro-2.jpg",
    "match": "product",
-   "source": "https://commons.wikimedia.org/wiki/File:Apple_iPhone_13_Pro_on_MacBook_Pro_01.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_iPhone_13_Pro_on_MacBook_Pro_04.jpg",
    "creator": "SimonWaldherr",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -186,10 +186,10 @@
    "file": "/products/sony-xm4-1.jpg",
    "match": "category",
    "source": "https://commons.wikimedia.org/wiki/File:Headphones_1.jpg",
-   "creator": "No machine-readable author provided. PJ assumed (based on copyright claims).",
+   "creator": "PJ",
    "license": "CC BY-SA 3.0",
    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "attribution": "No machine-readable author provided. PJ assumed (based on copyright claims). (CC BY-SA 3.0)"
+   "attribution": "PJ (CC BY-SA 3.0)"
   },
   {
    "file": "/products/sony-xm4-2.jpg",
@@ -205,20 +205,20 @@
   {
    "file": "/products/sony-xm5-1.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Headphones_1.jpg",
-   "creator": "No machine-readable author provided. PJ assumed (based on copyright claims).",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "attribution": "No machine-readable author provided. PJ assumed (based on copyright claims). (CC BY-SA 3.0)"
+   "source": "https://commons.wikimedia.org/wiki/File:Headphones_on_wood_in_black_and_white_(Unsplash).jpg",
+   "creator": "Corey Blaz blazphoto",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Corey Blaz blazphoto (CC0)"
   },
   {
    "file": "/products/sony-xm5-2.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Headphones_on_white_background.jpg",
-   "creator": "Sprinno",
-   "license": "CC0",
-   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "attribution": "Sprinno (CC0)"
+   "source": "https://commons.wikimedia.org/wiki/File:Headphones_3.jpg",
+   "creator": "Akb48akb",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Akb48akb (CC BY-SA 3.0)"
   }
  ],
  "airpods-pro-2": [
@@ -305,11 +305,11 @@
   {
    "file": "/products/kindle-pw-sig-2.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:EBook_Reader_Tolino_Vision_-_Frontansicht.jpg",
-   "creator": "http://www.ebook-reader-vergleich.de",
-   "license": "CC BY-SA 3.0 de",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-   "attribution": "http://www.ebook-reader-vergleich.de (CC BY-SA 3.0 de)"
+   "source": "https://commons.wikimedia.org/wiki/File:E-Reader_%2B.jpg",
+   "creator": "Manuel Sagra",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Manuel Sagra (CC BY 2.0)"
   }
  ],
  "ipad-9th": [
@@ -745,36 +745,18 @@
  ],
  "xbox-series-x": [
   {
-   "file": "/products/xbox-series-x-1.png",
+   "file": "/products/xbox-series-x-1.jpg",
    "match": "product",
-   "source": "https://commons.wikimedia.org/wiki/File:Xbox_Series_X.png",
-   "creator": "Emrekozan00",
+   "source": "https://commons.wikimedia.org/wiki/File:Xbox_Series_X_2.jpg",
+   "creator": "Der. Bellemer",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "attribution": "Emrekozan00 (CC BY-SA 4.0)"
-  },
-  {
-   "file": "/products/xbox-series-x-2.png",
-   "match": "product",
-   "source": "https://commons.wikimedia.org/wiki/File:X_Xbox_Series_X_S_black.png",
-   "creator": "Microsoft",
-   "license": "Public domain",
-   "licenseUrl": "",
-   "attribution": "Microsoft (Public domain)"
+   "attribution": "Der. Bellemer (CC BY-SA 4.0)"
   }
  ],
  "xbox-series-s": [
   {
-   "file": "/products/xbox-series-s-1.png",
-   "match": "product",
-   "source": "https://commons.wikimedia.org/wiki/File:Xbox_Series_S.png",
-   "creator": "Emrekozan00",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "attribution": "Emrekozan00 (CC BY-SA 4.0)"
-  },
-  {
-   "file": "/products/xbox-series-s-2.jpg",
+   "file": "/products/xbox-series-s-1.jpg",
    "match": "product",
    "source": "https://commons.wikimedia.org/wiki/File:Xbox_Series_X%E3%81%A8Series_S.jpg",
    "creator": "Kyu3a",
@@ -1199,20 +1181,11 @@
   {
    "file": "/products/westelm-harmony-1.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Sofa_MET_1999.396.jpg",
-   "creator": "John Henry Belter",
-   "license": "CC0",
-   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "attribution": "John Henry Belter (CC0)"
-  },
-  {
-   "file": "/products/westelm-harmony-2.jpg",
-   "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Sofa_MET_DP171097.jpg",
-   "creator": "Duncan Phyfe",
-   "license": "CC0",
-   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "attribution": "Duncan Phyfe (CC0)"
+   "source": "https://commons.wikimedia.org/wiki/File:Sofa,_Couch,_Studio,_Rostov-on-Don,_Russia.jpg",
+   "creator": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "Vyacheslav Argenberg (CC BY 4.0)"
   }
  ],
  "ikea-kivik": [
@@ -1239,20 +1212,11 @@
   {
    "file": "/products/article-sven-1.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Sofa_MET_1999.396.jpg",
-   "creator": "John Henry Belter",
-   "license": "CC0",
-   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "attribution": "John Henry Belter (CC0)"
-  },
-  {
-   "file": "/products/article-sven-2.jpg",
-   "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Sofa_MET_DP171097.jpg",
-   "creator": "Duncan Phyfe",
-   "license": "CC0",
-   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "attribution": "Duncan Phyfe (CC0)"
+   "source": "https://commons.wikimedia.org/wiki/File:Sofa,_Couch,_Studio,_Rostov-on-Don,_Russia.jpg",
+   "creator": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "Vyacheslav Argenberg (CC BY 4.0)"
   }
  ],
  "kallax-4x4": [
@@ -1299,20 +1263,20 @@
   {
    "file": "/products/oak-dining-set-1.jpg",
    "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Dining_set_Massons.jpg",
+   "creator": "Alexandre Prévot",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution": "Alexandre Prévot (CC BY-SA 2.0)"
+  },
+  {
+   "file": "/products/oak-dining-set-2.jpg",
+   "match": "category",
    "source": "https://commons.wikimedia.org/wiki/File:The_Dining_Set_Up_-_panoramio.jpg",
    "creator": "bahniuk",
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "attribution": "bahniuk (CC BY 3.0)"
-  },
-  {
-   "file": "/products/oak-dining-set-2.jpg",
-   "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:The_dining_hall_set_for_dinner,_New_College_-_geograph.org.uk_-_2071441.jpg",
-   "creator": "Nick Smith",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "attribution": "Nick Smith (CC BY-SA 2.0)"
   }
  ],
  "queen-platform-bed": [
@@ -1339,62 +1303,43 @@
   {
    "file": "/products/rei-halfdome-2-1.jpg",
    "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Tent_as_decoration_at_a_Haldi_ceremony_in_South_India_02.jpg",
+   "creator": "Kritzolina",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Kritzolina (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/rei-halfdome-2-2.jpg",
+   "match": "category",
    "source": "https://commons.wikimedia.org/wiki/File:A_tent_on_a_bed.jpg",
    "creator": "Slyronit",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "attribution": "Slyronit (CC BY-SA 4.0)"
-  },
-  {
-   "file": "/products/rei-halfdome-2-2.jpg",
-   "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Tent_13.jpg",
-   "creator": "Gannu03",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "attribution": "Gannu03 (CC BY-SA 4.0)"
   }
  ],
  "yeti-tundra-45": [
   {
    "file": "/products/yeti-tundra-45-1.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Cooler,_2700-2200_BC,_AM_of_Nafplio,_202074.jpg",
-   "creator": "Zde",
+   "source": "https://commons.wikimedia.org/wiki/File:Malleys_Esky-2.jpg",
+   "creator": "Tangerineduel",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "attribution": "Zde (CC BY-SA 4.0)"
+   "attribution": "Tangerineduel (CC BY-SA 4.0)"
   },
   {
    "file": "/products/yeti-tundra-45-2.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:A_cooler_of_cooked_rice_and_meat.jpg",
-   "creator": "Akum20",
-   "license": "CC0",
-   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "attribution": "Akum20 (CC0)"
-  }
- ],
- "pelican-sentinel": [
-  {
-   "file": "/products/pelican-sentinel-1.jpg",
-   "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Kayak_robson.jpg",
-   "creator": "0x010C",
+   "source": "https://commons.wikimedia.org/wiki/File:Malleys_Esky-1.jpg",
+   "creator": "Tangerineduel",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "attribution": "0x010C (CC BY-SA 4.0)"
-  },
-  {
-   "file": "/products/pelican-sentinel-2.jpg",
-   "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Kayak_2018_Dortmund.jpg",
-   "creator": "Joel1272",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "attribution": "Joel1272 (CC BY-SA 4.0)"
+   "attribution": "Tangerineduel (CC BY-SA 4.0)"
   }
  ],
+ "pelican-sentinel": [],
  "weber-spirit-e310": [
   {
    "file": "/products/weber-spirit-e310-1.jpg",
@@ -1408,11 +1353,11 @@
   {
    "file": "/products/weber-spirit-e310-2.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Propane_Gas_Grill.jpg",
-   "creator": "Owen Kelly, aka Lightfusegetaway at en.wikipedia",
-   "license": "CC BY 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-   "attribution": "Owen Kelly, aka Lightfusegetaway at en.wikipedia (CC BY 3.0)"
+   "source": "https://commons.wikimedia.org/wiki/File:Propane_gas_grill_in_the_snow.jpeg",
+   "creator": "Ævar Arnfjörð Bjarmason",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "Ævar Arnfjörð Bjarmason (Public domain)"
   }
  ],
  "osprey-atmos-65": [
@@ -1430,20 +1375,20 @@
   {
    "file": "/products/peloton-bike-1.jpg",
    "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Peloton_Bike.jpg",
+   "creator": "SpartyZag",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "SpartyZag (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/peloton-bike-2.jpg",
+   "match": "product",
    "source": "https://commons.wikimedia.org/wiki/File:Team_Visma_Lease_A_Bike_in_the_front_of_the_peloton_of_Itzulia_Basque_Country_stage_2.jpg",
    "creator": "Hugo LUC",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "attribution": "Hugo LUC (CC BY-SA 4.0)"
-  },
-  {
-   "file": "/products/peloton-bike-2.jpg",
-   "match": "product",
-   "source": "https://commons.wikimedia.org/wiki/File:Falcon_track_bike_Coventry_Transport_Museum.jpg",
-   "creator": "...some guy",
-   "license": "CC BY 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-   "attribution": "...some guy (CC BY 2.0)"
   }
  ],
  "concept2-rowerg": [
@@ -1479,38 +1424,38 @@
  ],
  "nordictrack-t65": [
   {
-   "file": "/products/nordictrack-t65-1.png",
-   "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Treadmill_Machine_(PSF).png",
-   "creator": "Pearson Scott Foresman",
-   "license": "Public domain",
-   "licenseUrl": "",
-   "attribution": "Pearson Scott Foresman (Public domain)"
-  },
-  {
-   "file": "/products/nordictrack-t65-2.jpg",
+   "file": "/products/nordictrack-t65-1.jpg",
    "match": "category",
    "source": "https://commons.wikimedia.org/wiki/File:Treadmill_from_Viking_Sport,_folded.jpg",
    "creator": "W.carter",
    "license": "CC BY 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
    "attribution": "W.carter (CC BY 4.0)"
+  },
+  {
+   "file": "/products/nordictrack-t65-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Abstract_Perspective_of_a_Treadmill_2.jpg",
+   "creator": "Larry D. Moore",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "Larry D. Moore (CC BY 4.0)"
   }
  ],
  "rogue-r3-rack": [
   {
    "file": "/products/rogue-r3-rack-1.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Kettlebell_Front_Squat_4_Full.jpg",
-   "creator": "Taco fleur",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "attribution": "Taco fleur (CC BY-SA 4.0)"
+   "source": "https://commons.wikimedia.org/wiki/File:Squat_rack_-_geograph.org.uk_-_4106528.jpg",
+   "creator": "Fernweh",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution": "Fernweh (CC BY-SA 2.0)"
   },
   {
    "file": "/products/rogue-r3-rack-2.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Kettlebell_Front_Squat_1.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Kettlebell_Front_Squat_4_Full.jpg",
    "creator": "Taco fleur",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -1520,21 +1465,12 @@
  "theragun-prime": [
   {
    "file": "/products/theragun-prime-1.jpg",
-   "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Physion_Massage_Gun.jpg",
-   "creator": "Tracey98",
-   "license": "CC BY 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-   "attribution": "Tracey98 (CC BY 4.0)"
-  },
-  {
-   "file": "/products/theragun-prime-2.jpg",
-   "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Using_a_percution_massage_gun_to_do_a_foot_massage.jpg",
-   "creator": "Best For My Feet",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "attribution": "Best For My Feet (CC BY-SA 3.0)"
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Theragun_(51818229810).jpg",
+   "creator": "ajay_suresh",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "ajay_suresh (CC BY 2.0)"
   }
  ],
  "trek-domane-al3": [
@@ -1546,46 +1482,55 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "attribution": "friedjof (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/trek-domane-al3-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Bike_lane,_Huntingdon_Road_-_geograph.org.uk_-_4502339.jpg",
+   "creator": "Hugh Venables",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution": "Hugh Venables (CC BY-SA 2.0)"
   }
  ],
  "trek-domane-sl5": [
   {
    "file": "/products/trek-domane-sl5-1.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Road_Bike_Frame_Giovanni.jpg",
-   "creator": "friedjof",
+   "source": "https://commons.wikimedia.org/wiki/File:Battaglin_road_bike_in_blue_hour.jpg",
+   "creator": "Blue Lens",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "attribution": "friedjof (CC BY-SA 4.0)"
+   "attribution": "Blue Lens (CC BY-SA 4.0)"
   },
   {
    "file": "/products/trek-domane-sl5-2.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Bike_lane,_Huntingdon_Road_-_geograph.org.uk_-_4502339.jpg",
-   "creator": "Hugh Venables",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "attribution": "Hugh Venables (CC BY-SA 2.0)"
+   "source": "https://commons.wikimedia.org/wiki/File:CH.ZH.Affoltern-am-Albis_2024-03-30_road-bike-racing_2727.jpg",
+   "creator": "Roy Egloff",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Roy Egloff (CC BY-SA 4.0)"
   }
  ],
  "specialized-allez": [
   {
    "file": "/products/specialized-allez-1.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Road_Bike_Frame_Giovanni.jpg",
-   "creator": "friedjof",
+   "source": "https://commons.wikimedia.org/wiki/File:CH.ZH.Affoltern-am-Albis_2024-03-30_road-bike-racing.jpg",
+   "creator": "Roy Egloff",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "attribution": "friedjof (CC BY-SA 4.0)"
+   "attribution": "Roy Egloff (CC BY-SA 4.0)"
   },
   {
    "file": "/products/specialized-allez-2.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Bike_lane,_Huntingdon_Road_-_geograph.org.uk_-_4502339.jpg",
-   "creator": "Hugh Venables",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "attribution": "Hugh Venables (CC BY-SA 2.0)"
+   "source": "https://commons.wikimedia.org/wiki/File:Bike_Lane_Painted_Buffer.jpg",
+   "creator": "Hannah.Ferrier",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "Hannah.Ferrier (CC BY 4.0)"
   }
  ],
  "cannondale-synapse": [
@@ -1632,27 +1577,27 @@
   {
    "file": "/products/trek-fx2-1.jpg",
    "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Carrera_hybrid_bike.jpg",
+   "creator": "Phil Campbell from Midlands, England",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Phil Campbell from Midlands, England (CC BY 2.0)"
+  },
+  {
+   "file": "/products/trek-fx2-2.jpg",
+   "match": "category",
    "source": "https://commons.wikimedia.org/wiki/File:Bike_refelector_safety_flash.JPG",
    "creator": "Unknown",
    "license": "CC BY-SA 3.0",
    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
    "attribution": "Unknown (CC BY-SA 3.0)"
-  },
-  {
-   "file": "/products/trek-fx2-2.jpg",
-   "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Hybrid-bicycle-1.jpg",
-   "creator": "The original uploader was Icd at English Wikipedia.",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "attribution": "The original uploader was Icd at English Wikipedia. (CC BY-SA 3.0)"
   }
  ],
  "rockhopper-comp": [
   {
    "file": "/products/rockhopper-comp-1.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Mountain_bike_downhill_02.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Mountain_bike_downhill_01.jpg",
    "creator": "Stickansol",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -1661,7 +1606,7 @@
   {
    "file": "/products/rockhopper-comp-2.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Mountain_bike_downhill_06.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Mountain_bike_downhill_02.jpg",
    "creator": "Stickansol",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -1713,10 +1658,10 @@
    "file": "/products/woom-4-1.jpg",
    "match": "category",
    "source": "https://commons.wikimedia.org/wiki/File:Kids_balance_bike_(Kinderlaufrad).jpg",
-   "creator": "Showing_a_balance_bike_does_not_include_pedals.jpg: Jeremy Miles derivative work: Trofobi (talk)",
+   "creator": "Showing_a_balance_bike_does_not_include_pedals.jpg: Jeremy Miles derivative work: Trofobi",
    "license": "CC BY-SA 2.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "attribution": "Showing_a_balance_bike_does_not_include_pedals.jpg: Jeremy Miles derivative work: Trofobi (talk) (CC BY-SA 2.0)"
+   "attribution": "Showing_a_balance_bike_does_not_include_pedals.jpg: Jeremy Miles derivative work: Trofobi (CC BY-SA 2.0)"
   },
   {
    "file": "/products/woom-4-2.jpg",
@@ -1965,40 +1910,40 @@
   {
    "file": "/products/makita-circular-saw-1.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Circular_saw_(PSF).jpg",
-   "creator": "Pearson Scott Foresman",
-   "license": "Public domain",
-   "licenseUrl": "",
-   "attribution": "Pearson Scott Foresman (Public domain)"
-  },
-  {
-   "file": "/products/makita-circular-saw-2.jpg",
-   "match": "category",
    "source": "https://commons.wikimedia.org/wiki/File:Circular_saw_woodworking.JPG",
    "creator": "Boatbuilder",
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "attribution": "Boatbuilder (CC BY-SA 3.0)"
+  },
+  {
+   "file": "/products/makita-circular-saw-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Circular_saw_blades_gn.jpg",
+   "creator": "Gnangcomapp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Gnangcomapp (CC BY-SA 4.0)"
   }
  ],
  "ego-56v-mower": [
   {
    "file": "/products/ego-56v-mower-1.jpg",
    "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Lawn_mower_seka%C4%8Dka.jpg",
+   "creator": "Ervinpospisil",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "Ervinpospisil (Public domain)"
+  },
+  {
+   "file": "/products/ego-56v-mower-2.jpg",
+   "match": "category",
    "source": "https://commons.wikimedia.org/wiki/File:Lawn_mower_blade.jpg",
    "creator": "Atomicdragon136",
    "license": "CC BY 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
    "attribution": "Atomicdragon136 (CC BY 4.0)"
-  },
-  {
-   "file": "/products/ego-56v-mower-2.jpg",
-   "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Lawn_mower_mowing_The_Ellipse_in_front_of_the_White_House,_Washington,_D.C.,_2007.jpg",
-   "creator": "DimiTalen",
-   "license": "CC0",
-   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "attribution": "DimiTalen (CC0)"
   }
  ],
  "ryobi-pressure-washer": [
@@ -2021,44 +1966,16 @@
    "attribution": "urbanwoodchuck (CC BY 2.0)"
   }
  ],
- "uppababy-vista": [
-  {
-   "file": "/products/uppababy-vista-1.png",
-   "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Stroller_(PSF).png",
-   "creator": "Pearson Scott Foresman",
-   "license": "Public domain",
-   "licenseUrl": "",
-   "attribution": "Pearson Scott Foresman (Public domain)"
-  },
-  {
-   "file": "/products/uppababy-vista-2.jpg",
-   "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Children-sitting-in-the-new-type-of-stroller-142340819115.jpg",
-   "creator": "Unknown photographer",
-   "license": "Public domain",
-   "licenseUrl": "",
-   "attribution": "Unknown photographer (Public domain)"
-  }
- ],
+ "uppababy-vista": [],
  "graco-4ever": [
   {
    "file": "/products/graco-4ever-1.jpg",
    "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Car_Seat_Headrest_at_The_Showbox.jpg",
-   "creator": "David Lee",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "attribution": "David Lee (CC BY-SA 2.0)"
-  },
-  {
-   "file": "/products/graco-4ever-2.jpg",
-   "match": "category",
-   "source": "https://commons.wikimedia.org/wiki/File:Car_seat_in_Perrinville_Creek.jpg",
-   "creator": "PinchyCC",
-   "license": "CC BY 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-   "attribution": "PinchyCC (CC BY 4.0)"
+   "source": "https://commons.wikimedia.org/wiki/File:Car_seats_at_the_ready_(52082805431).jpg",
+   "creator": "Oregon Department of Transportation",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Oregon Department of Transportation (CC BY 2.0)"
   }
  ],
  "lego-technic-set": [
@@ -2079,6 +1996,2223 @@
    "license": "CC BY-SA 2.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "attribution": "Joe Miserendino from Clifton Heights, USA (CC BY-SA 2.0)"
+  }
+ ],
+ "galaxy-s24": [
+  {
+   "file": "/products/galaxy-s24-1.png",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S24_(webtekno)_001.png",
+   "creator": "webtekno",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "attribution": "webtekno (CC BY 3.0)"
+  },
+  {
+   "file": "/products/galaxy-s24-2.png",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S24_(webtekno)_008.png",
+   "creator": "webtekno",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "attribution": "webtekno (CC BY 3.0)"
+  }
+ ],
+ "pixel-7a": [
+  {
+   "file": "/products/pixel-7a-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Google_Pixel_7a,_shown_in_Shibuya_Stream.jpg",
+   "creator": "Syced",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Syced (CC0)"
+  },
+  {
+   "file": "/products/pixel-7a-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Google_Pixel_7A.jpg",
+   "creator": "Tatsuo Yamashita",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Tatsuo Yamashita (CC BY 2.0)"
+  }
+ ],
+ "oneplus-12": [
+  {
+   "file": "/products/oneplus-12-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:OnePlus_6_Front1.jpg",
+   "creator": "Pahkiqaz",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "Pahkiqaz (CC BY 4.0)"
+  },
+  {
+   "file": "/products/oneplus-12-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:OnePlus_6_Front2.jpg",
+   "creator": "Pahkiqaz",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "Pahkiqaz (CC BY 4.0)"
+  }
+ ],
+ "sennheiser-momentum-4": [
+  {
+   "file": "/products/sennheiser-momentum-4-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:AudioQuest_NightHawk_Carbon_headphones_(34424584065).jpg",
+   "creator": "david falkner from Birmingham, England",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "david falkner from Birmingham, England (CC BY 2.0)"
+  },
+  {
+   "file": "/products/sennheiser-momentum-4-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:AudioQuest_NightHawk_Carbon_headphones_(33582571334).jpg",
+   "creator": "david falkner from Birmingham, England",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "david falkner from Birmingham, England (CC BY 2.0)"
+  }
+ ],
+ "bose-qc-ultra": [
+  {
+   "file": "/products/bose-qc-ultra-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:JLab_Studio_Black_Headphones.jpg",
+   "creator": "Maomaoox",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Maomaoox (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/bose-qc-ultra-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Turquoise_Headphones.jpg",
+   "creator": "Clarissa Savel",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Clarissa Savel (CC BY-SA 4.0)"
+  }
+ ],
+ "sony-wf-1000xm5": [
+  {
+   "file": "/products/sony-wf-1000xm5-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:ActiveSound_wireless_earbuds_by_Hykker_(POJM200483).jpg",
+   "creator": "Warszawska róg Szerokiej w Tomaszowie Mazowieckim, w województwie łódzkim, PL, EU",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "Warszawska róg Szerokiej w Tomaszowie Mazowieckim, w województwie łódzkim, PL, EU (Public domain)"
+  },
+  {
+   "file": "/products/sony-wf-1000xm5-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Jabra_True_Wireless_Earbuds_Lineup_(Sep_2023).jpg",
+   "creator": "ScribblingGeek",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "ScribblingGeek (CC BY-SA 4.0)"
+  }
+ ],
+ "galaxy-buds2-pro": [
+  {
+   "file": "/products/galaxy-buds2-pro-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Technics-EAH-AZ60M2_09.jpg",
+   "creator": "RuinDig/Yuki Uchida",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "RuinDig/Yuki Uchida (CC BY 4.0)"
+  }
+ ],
+ "bose-qc-earbuds-2": [
+  {
+   "file": "/products/bose-qc-earbuds-2-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Bose_QuietComfort_Earbuds_II.jpg",
+   "creator": "KKPCW（Kyu3）",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "KKPCW（Kyu3） (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/bose-qc-earbuds-2-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Bose_QuietComfort_Earbuds_II_-_2.jpg",
+   "creator": "Kyu3",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Kyu3 (CC BY-SA 4.0)"
+  }
+ ],
+ "galaxy-watch6": [
+  {
+   "file": "/products/galaxy-watch6-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Watch6_Classic_43mm.jpg",
+   "creator": "Mattmates",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Mattmates (CC0)"
+  },
+  {
+   "file": "/products/galaxy-watch6-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:SAMSUNG_Galaxy_Tab_S9,_SAMSUNG_W24,_(FROM_SAMSUNG_Galaxy_Z_Fold_5),_SAMSUNG_W24_FLIP_(FROM_SAMSUNG_Galaxy_Z_Flip_5)_%26_SAMSUNG_Galaxy_Watch_6_Classic.jpg",
+   "creator": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Dinkun Chen (CC BY-SA 4.0)"
+  }
+ ],
+ "garmin-forerunner-265": [],
+ "galaxy-tab-s9": [
+  {
+   "file": "/products/galaxy-tab-s9-1.png",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Tab_S9.png",
+   "creator": "AnVuong1222004 (11)",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "AnVuong1222004 (11) (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/galaxy-tab-s9-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:SAMSUNG_Galaxy_Tab_S9,_SAMSUNG_W24,_(FROM_SAMSUNG_Galaxy_Z_Fold_5),_SAMSUNG_W24_FLIP_(FROM_SAMSUNG_Galaxy_Z_Flip_5)_%26_SAMSUNG_Galaxy_Watch_6_Classic.jpg",
+   "creator": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Dinkun Chen (CC BY-SA 4.0)"
+  }
+ ],
+ "fire-hd-10": [
+  {
+   "file": "/products/fire-hd-10-1.jpg",
+   "match": "product",
+   "source": "https://www.flickr.com/photos/152342724@N04/26231894619",
+   "creator": "GEEK KAZU",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "attribution": "GEEK KAZU (CC BY 2.0)"
+  },
+  {
+   "file": "/products/fire-hd-10-2.jpg",
+   "match": "product",
+   "source": "https://www.flickr.com/photos/152342724@N04/36978789744",
+   "creator": "GEEK KAZU",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "attribution": "GEEK KAZU (CC BY 2.0)"
+  }
+ ],
+ "kobo-clara-2e": [
+  {
+   "file": "/products/kobo-clara-2e-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Kobo_H20_e-reader.jpg",
+   "creator": "Marley Sexton",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Marley Sexton (CC0)"
+  },
+  {
+   "file": "/products/kobo-clara-2e-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:EBook_Reader_Tolino_Vision_-_Frontansicht.jpg",
+   "creator": "http://www.ebook-reader-vergleich.de",
+   "license": "CC BY-SA 3.0 de",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "attribution": "http://www.ebook-reader-vergleich.de (CC BY-SA 3.0 de)"
+  }
+ ],
+ "kobo-libra-2": [
+  {
+   "file": "/products/kobo-libra-2-1.jpg",
+   "match": "product",
+   "source": "https://www.flickr.com/photos/39661038@N04/51670070424",
+   "creator": "Raymond Snijders",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "attribution": "Raymond Snijders (CC BY 2.0)"
+  },
+  {
+   "file": "/products/kobo-libra-2-2.jpg",
+   "match": "product",
+   "source": "https://www.flickr.com/photos/39661038@N04/51669384461",
+   "creator": "Raymond Snijders",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "attribution": "Raymond Snijders (CC BY 2.0)"
+  }
+ ],
+ "dji-mini-4-pro": [
+  {
+   "file": "/products/dji-mini-4-pro-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:2024_Dron_DJI_Mini_4_Pro_(02).jpg",
+   "creator": "Jacek Halicki",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Jacek Halicki (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/dji-mini-4-pro-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:2024_Dron_DJI_Mini_4_Pro_(01).jpg",
+   "creator": "Jacek Halicki",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Jacek Halicki (CC BY-SA 4.0)"
+  }
+ ],
+ "autel-evo-lite-plus": [
+  {
+   "file": "/products/autel-evo-lite-plus-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:A_Drone_Expo,Part_of_Tathva%2724,NIT_Calicut.jpg",
+   "creator": "Aman03062006",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Aman03062006 (CC0)"
+  }
+ ],
+ "insta360-x3": [
+  {
+   "file": "/products/insta360-x3-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Insta360_X3_-_1.jpg",
+   "creator": "Kyu3a",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Kyu3a (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/insta360-x3-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Insta360_X3_-_2.jpg",
+   "creator": "Kyu3a",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Kyu3a (CC BY-SA 4.0)"
+  }
+ ],
+ "dji-osmo-action-4": [
+  {
+   "file": "/products/dji-osmo-action-4-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:DJI_Osmo_Action_-_4.jpg",
+   "creator": "KKPCW",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "KKPCW (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/dji-osmo-action-4-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:DJI_Osmo_Action_-_2.jpg",
+   "creator": "KKPCW",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "KKPCW (CC BY-SA 4.0)"
+  }
+ ],
+ "hp-spectre-x360-14": [
+  {
+   "file": "/products/hp-spectre-x360-14-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Laptop-2411303_960_720.jpg",
+   "creator": "Mediamodifier",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Mediamodifier (CC0)"
+  },
+  {
+   "file": "/products/hp-spectre-x360-14-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:HP_Pavilion_Computer_laptop_keyboard_closeup.jpg",
+   "creator": "Carissa Rogers",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Carissa Rogers (CC BY 2.0)"
+  }
+ ],
+ "asus-zenbook-14-oled": [
+  {
+   "file": "/products/asus-zenbook-14-oled-1.png",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Laptop_der_Marke_exone_go_20240203_HOF06886_RAW-Export_000276.png",
+   "creator": "PantheraLeo1359531",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "PantheraLeo1359531 (CC BY 4.0)"
+  },
+  {
+   "file": "/products/asus-zenbook-14-oled-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Laptop_computer.jpeg",
+   "creator": "KK IN HK",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "KK IN HK (CC BY-SA 4.0)"
+  }
+ ],
+ "surface-laptop-5": [
+  {
+   "file": "/products/surface-laptop-5-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Laptop-coaster.jpg",
+   "creator": "SvGeloven",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "attribution": "SvGeloven (CC BY-SA 2.5)"
+  },
+  {
+   "file": "/products/surface-laptop-5-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Laptop_picture.jpg",
+   "creator": "Solutionservice21",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Solutionservice21 (CC BY-SA 4.0)"
+  }
+ ],
+ "lenovo-legion-5": [
+  {
+   "file": "/products/lenovo-legion-5-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Dual_touch_screen_laptop.jpg",
+   "creator": "Wikideas1",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Wikideas1 (CC0)"
+  },
+  {
+   "file": "/products/lenovo-legion-5-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Laptop-coaster.jpg",
+   "creator": "SvGeloven",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "attribution": "SvGeloven (CC BY-SA 2.5)"
+  }
+ ],
+ "samsung-odyssey-g7-27": [
+  {
+   "file": "/products/samsung-odyssey-g7-27-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Computer_monitor_screen_image_simulated.jpg",
+   "creator": "Unknown",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "attribution": "Unknown (CC BY-SA 3.0)"
+  }
+ ],
+ "asus-proart-pa278qv": [
+  {
+   "file": "/products/asus-proart-pa278qv-1.png",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:EIZO_Foris_FG2421_VGA_computer_monitor_displaying_test_pattern.png",
+   "creator": "Lucasbosch",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Lucasbosch (CC BY-SA 4.0)"
+  }
+ ],
+ "meta-quest-2": [
+  {
+   "file": "/products/meta-quest-2-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Meta_quest_2_06.jpg",
+   "creator": "Wasiul Bahar",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Wasiul Bahar (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/meta-quest-2-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Meta_quest_2_14.jpg",
+   "creator": "Wasiul Bahar",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Wasiul Bahar (CC BY-SA 4.0)"
+  }
+ ],
+ "psvr2": [
+  {
+   "file": "/products/psvr2-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:PlayStation_VR2_Sense_Controllers.jpg",
+   "creator": "GeorgeM2011",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "GeorgeM2011 (Public domain)"
+  },
+  {
+   "file": "/products/psvr2-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:PlayStation_VR2.jpg",
+   "creator": "ArlindoPereira",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "ArlindoPereira (CC BY 4.0)"
+  }
+ ],
+ "asus-rog-ally": [
+  {
+   "file": "/products/asus-rog-ally-1.png",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:ASUS_ROG-Handheld-Leistungsanalyse_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_03.png",
+   "creator": "极客湾Geekerwan",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "attribution": "极客湾Geekerwan (CC BY 3.0)"
+  },
+  {
+   "file": "/products/asus-rog-ally-2.png",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:ASUS_ROG-Handheld-Leistungsanalyse_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_05.png",
+   "creator": "极客湾Geekerwan",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "attribution": "极客湾Geekerwan (CC BY 3.0)"
+  }
+ ],
+ "lenovo-legion-go": [
+  {
+   "file": "/products/lenovo-legion-go-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Lenovo_Legion_Go_and_ASUS_ROG_Ally_(2024-05-25).jpg",
+   "creator": "Wide Awake!",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "Wide Awake! (CC BY 4.0)"
+  },
+  {
+   "file": "/products/lenovo-legion-go-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Lenovo_Legion_Go.jpg",
+   "creator": "TaurusEmerald",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "TaurusEmerald (CC BY-SA 4.0)"
+  }
+ ],
+ "analogue-pocket": [
+  {
+   "file": "/products/analogue-pocket-1.png",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Analogue_pocket.png",
+   "creator": "Analogue, Inc.",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "Analogue, Inc. (Public domain)"
+  },
+  {
+   "file": "/products/analogue-pocket-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Analogue_Pocket_in_Yellow_(53367343185).jpg",
+   "creator": "Sergiy Galyonkin from Raleigh, USA",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution": "Sergiy Galyonkin from Raleigh, USA (CC BY-SA 2.0)"
+  }
+ ],
+ "retroid-pocket-4-pro": [
+  {
+   "file": "/products/retroid-pocket-4-pro-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Handheld_game_console.jpg",
+   "creator": "KK IN HK",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "KK IN HK (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/retroid-pocket-4-pro-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Handheld_Game_Console.jpg",
+   "creator": "KK IN HK",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "KK IN HK (CC BY-SA 4.0)"
+  }
+ ],
+ "xbox-wireless-controller": [
+  {
+   "file": "/products/xbox-wireless-controller-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-controller.jpg",
+   "creator": "Evan-Amos",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "Evan-Amos (Public domain)"
+  },
+  {
+   "file": "/products/xbox-wireless-controller-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-360-E-wController.jpg",
+   "creator": "Evan-Amos",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "Evan-Amos (Public domain)"
+  }
+ ],
+ "8bitdo-ultimate-bt": [
+  {
+   "file": "/products/8bitdo-ultimate-bt-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:8BitDo_Ultimate_C_Bluetooth_Controller_(2024-05-31).jpg",
+   "creator": "Wide Awake!",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "Wide Awake! (CC BY 4.0)"
+  }
+ ],
+ "sony-rx100-vii": [
+  {
+   "file": "/products/sony-rx100-vii-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Sony_RX100_VII_(1).jpg",
+   "creator": "ChromeGames",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "ChromeGames (CC BY 4.0)"
+  },
+  {
+   "file": "/products/sony-rx100-vii-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Sony_RX100_VII_(2).jpg",
+   "creator": "ChromeGames",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "ChromeGames (CC BY 4.0)"
+  }
+ ],
+ "ricoh-gr-iii": [
+  {
+   "file": "/products/ricoh-gr-iii-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Ricoh_GR_Digital_III_met_Manfrotto_mini_statief,_-7_mei_2011_a.jpg",
+   "creator": "Arend Vermazeren uit Oosterhout, Nederland",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Arend Vermazeren uit Oosterhout, Nederland (CC BY 2.0)"
+  },
+  {
+   "file": "/products/ricoh-gr-iii-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:RICOH_GR_III_without_ring.jpg",
+   "creator": "之乎",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "之乎 (CC BY-SA 4.0)"
+  }
+ ],
+ "fuji-xt30-ii": [
+  {
+   "file": "/products/fuji-xt30-ii-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Fujifilm_X-T30_II.jpg",
+   "creator": "Henry Söderlund",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Henry Söderlund (CC BY 2.0)"
+  }
+ ],
+ "lumix-g85": [
+  {
+   "file": "/products/lumix-g85-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Panasonic_Lumix_DMC-G80.jpg",
+   "creator": "Petar Milošević",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Petar Milošević (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/lumix-g85-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:EVF_Panasonic_Lumix_DMC-G80.jpg",
+   "creator": "Petar Milošević",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Petar Milošević (CC BY-SA 4.0)"
+  }
+ ],
+ "ua-volt-2": [
+  {
+   "file": "/products/ua-volt-2-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Interface_audio_M-Audio_FireWire_Solo.jpg",
+   "creator": "Nicolas Esposito from France",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Nicolas Esposito from France (CC BY 2.0)"
+  },
+  {
+   "file": "/products/ua-volt-2-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Audio-interface-tastcam-tdif-alesis-adat.jpg",
+   "creator": "Musicproducer",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Musicproducer (CC BY-SA 3.0)"
+  }
+ ],
+ "presonus-audiobox-96": [],
+ "fender-mustang-lt25": [
+  {
+   "file": "/products/fender-mustang-lt25-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:McKinney_Valco_guitar_amp_(c.1940s).jpg",
+   "creator": "Picasa: George Wiman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Picasa: George Wiman (CC BY-SA 3.0)"
+  },
+  {
+   "file": "/products/fender-mustang-lt25-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Preamp_of_a_Guitar_Amp_(51877846020).jpg",
+   "creator": "Dejan Krsmanovic",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Dejan Krsmanovic (CC BY 2.0)"
+  }
+ ],
+ "yamaha-thr10ii": [
+  {
+   "file": "/products/yamaha-thr10ii-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Marathon_mini_guitar_amplifier_DTA-1.jpg",
+   "creator": "Elmschrat",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Elmschrat (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/yamaha-thr10ii-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Bogner_Shiva_Amp_by_MusicTales_01.jpg",
+   "creator": "Serg Childed",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Serg Childed (CC BY-SA 4.0)"
+  }
+ ],
+ "epiphone-lp-std-60s": [
+  {
+   "file": "/products/epiphone-lp-std-60s-1.jpg",
+   "match": "product",
+   "source": "https://www.flickr.com/photos/27513492@N00/4497672075",
+   "creator": "ugod",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "attribution": "ugod (CC BY 2.0)"
+  },
+  {
+   "file": "/products/epiphone-lp-std-60s-2.jpg",
+   "match": "product",
+   "source": "https://www.flickr.com/photos/27513492@N00/4498271236",
+   "creator": "ugod",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "attribution": "ugod (CC BY 2.0)"
+  }
+ ],
+ "ibanez-rg421": [
+  {
+   "file": "/products/ibanez-rg421-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Isonez_Stratocaster_Type_electric_guitar_body.jpg",
+   "creator": "Elmschrat",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Elmschrat (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/ibanez-rg421-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Isonez_Stratocaster_Type_electric_guitar_01.jpg",
+   "creator": "Elmschrat",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Elmschrat (CC BY-SA 4.0)"
+  }
+ ],
+ "prs-se-custom-24": [
+  {
+   "file": "/products/prs-se-custom-24-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:PRS_Custom_24_%26_PRS_SE_Soapbar_bodies_(2004-05-24_16.33.31_by_Pierre_Journel).jpg",
+   "creator": "Pierre Journel from Saint-Mandé, France",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Pierre Journel from Saint-Mandé, France (CC BY 2.0)"
+  },
+  {
+   "file": "/products/prs-se-custom-24-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:PRS_SE_Custom_24_Inlay.jpg",
+   "creator": "Freebird",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution": "Freebird (CC BY-SA 2.0)"
+  }
+ ],
+ "taylor-gs-mini": [
+  {
+   "file": "/products/taylor-gs-mini-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_Baby_Taylor_(center),_Taylor_Baby_Taylor_series_(sides),_%26_GS_Mini_(bottom)_-_Expomusic_2014.jpg",
+   "creator": "Paulo Guereta from São Paulo",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Paulo Guereta from São Paulo (CC BY 2.0)"
+  },
+  {
+   "file": "/products/taylor-gs-mini-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_Baby_Taylor_(center),_Taylor_Baby_Taylor_series_(sides),_%26_GS_Mini_(bottom)_-_Expomusic_2014_-_edit.jpg",
+   "creator": "Taylor Swift Baby Taylor (center), Taylor Baby Taylor series (sides), &amp; GS Mini (bottom) - Expomusic 2014.jpg: Paulo Guereta from São Paulo derivative work: Clusternote",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "attribution": "Taylor Swift Baby Taylor (center), Taylor Baby Taylor series (sides), &amp; GS Mini (bottom) - Expomusic 2014.jpg: Paulo Guereta from São Paulo derivative work: Clusternote (CC BY 3.0)"
+  }
+ ],
+ "hm-embody": [
+  {
+   "file": "/products/hm-embody-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Office_chair_(4444288246).jpg",
+   "creator": "Lee Haywood from Wollaton, Nottingham, England",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution": "Lee Haywood from Wollaton, Nottingham, England (CC BY-SA 2.0)"
+  }
+ ],
+ "branch-ergonomic": [
+  {
+   "file": "/products/branch-ergonomic-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Office_chair_(4444288246).jpg",
+   "creator": "Lee Haywood from Wollaton, Nottingham, England",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution": "Lee Haywood from Wollaton, Nottingham, England (CC BY-SA 2.0)"
+  }
+ ],
+ "haworth-fern": [
+  {
+   "file": "/products/haworth-fern-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Buerostuhl_(fcm).jpg",
+   "creator": "Photograph: Frank C. Müller, Baden-Baden",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Photograph: Frank C. Müller, Baden-Baden (CC BY-SA 4.0)"
+  }
+ ],
+ "razer-iskur": [
+  {
+   "file": "/products/razer-iskur-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Dada_as_Juri_Han_sitting_and_playing_on_Aorus_gaming_chair_20230205b.jpg",
+   "creator": "Solomon203",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Solomon203 (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/razer-iskur-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Dada_as_Juri_Han_sitting_and_playing_on_Aorus_gaming_chair_20230205a.jpg",
+   "creator": "Solomon203",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Solomon203 (CC BY-SA 4.0)"
+  }
+ ],
+ "andaseat-kaiser-3": [
+  {
+   "file": "/products/andaseat-kaiser-3-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Aorus_gaming_chair_on_the_stage_20230205.jpg",
+   "creator": "Solomon203",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Solomon203 (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/andaseat-kaiser-3-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Tsuki_Lin_as_Chun-Li_sitting_and_playing_on_Aorus_gaming_chair_20230205b.jpg",
+   "creator": "Solomon203",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Solomon203 (CC BY-SA 4.0)"
+  }
+ ],
+ "branch-duo": [],
+ "flexispot-e7": [],
+ "burrow-nomad": [
+  {
+   "file": "/products/burrow-nomad-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Sofa,_Couch,_Studio,_Rostov-on-Don,_Russia.jpg",
+   "creator": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "Vyacheslav Argenberg (CC BY 4.0)"
+  }
+ ],
+ "floyd-sofa": [
+  {
+   "file": "/products/floyd-sofa-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Sofa,_Couch,_Studio,_Rostov-on-Don,_Russia.jpg",
+   "creator": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "Vyacheslav Argenberg (CC BY 4.0)"
+  }
+ ],
+ "ikea-malm-bed": [
+  {
+   "file": "/products/ikea-malm-bed-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Ren_King_Size_Bed_With_Box_Storage_Two_Bedside_Tables_In_Wenge_Finish_(264058483).jpeg",
+   "creator": "Pepperfry Cx",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Pepperfry Cx (CC0)"
+  },
+  {
+   "file": "/products/ikea-malm-bed-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Bed_with_modern_wooden_frame_in_a_hotel._(51536557243).jpg",
+   "creator": "Nenad Stojkovic",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Nenad Stojkovic (CC BY 2.0)"
+  }
+ ],
+ "thuma-the-bed": [
+  {
+   "file": "/products/thuma-the-bed-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Segur_Solid_Wood_Queen_Size_Bed_In_Provincial_Teak_(264058903).jpeg",
+   "creator": "Pepperfry Cx",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Pepperfry Cx (CC0)"
+  },
+  {
+   "file": "/products/thuma-the-bed-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Bunked_double_bed_with_a_wooden_frame._(51539646151).jpg",
+   "creator": "Nenad Stojkovic",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Nenad Stojkovic (CC BY 2.0)"
+  }
+ ],
+ "westelm-mc-dining": [
+  {
+   "file": "/products/westelm-mc-dining-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Wooden-dining-table-set-design-in-walnut-finish.jpg",
+   "creator": "Neelamsharma101",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Neelamsharma101 (CC BY-SA 4.0)"
+  }
+ ],
+ "ikea-ekedalen-set": [],
+ "westelm-mc-dresser": [
+  {
+   "file": "/products/westelm-mc-dresser-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Dresser_(366486720).jpg",
+   "creator": "Marcus Quigmire from Florida, USA",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Marcus Quigmire from Florida, USA (CC BY 2.0)"
+  }
+ ],
+ "ikea-hemnes-8": [],
+ "ikea-billy": [
+  {
+   "file": "/products/ikea-billy-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Ikea_Billy_bookcase.jpg",
+   "creator": "Jakub Súkeník",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Jakub Súkeník (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/ikea-billy-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:IKEA_Billy_bookshelf_(80x106_cm_birch_veneer).jpg",
+   "creator": "Magnus Bäck",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "Magnus Bäck (Public domain)"
+  }
+ ],
+ "rb-woodwind-bookcase": [
+  {
+   "file": "/products/rb-woodwind-bookcase-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Assemble_metal_components_for_shelving_unit_in_home_workshop.jpg",
+   "creator": "Shixart1985",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Shixart1985 (CC BY 2.0)"
+  },
+  {
+   "file": "/products/rb-woodwind-bookcase-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Movers_carrying_a_shelving_unit_into_a_moving_truck_in_Christchurch.jpg",
+   "creator": "Nabin Pradhan",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Nabin Pradhan (CC0)"
+  }
+ ],
+ "bugaboo-fox-5": [
+  {
+   "file": "/products/bugaboo-fox-5-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:BabyCarriage_20210713_102412.jpg",
+   "creator": "Ka23 13",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Ka23 13 (CC BY-SA 4.0)"
+  }
+ ],
+ "city-mini-gt2": [
+  {
+   "file": "/products/city-mini-gt2-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Running_with_a_baby_jogger_(jogging_stroller).jpg",
+   "creator": "Amaury Laporte",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Amaury Laporte (CC BY 2.0)"
+  }
+ ],
+ "nuna-rava": [
+  {
+   "file": "/products/nuna-rava-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Free_car_seat_check_(52081770712).jpg",
+   "creator": "Oregon Department of Transportation",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Oregon Department of Transportation (CC BY 2.0)"
+  }
+ ],
+ "chicco-nextfit": [
+  {
+   "file": "/products/chicco-nextfit-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Child_car_seat.JPG",
+   "creator": "Cschirp",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "attribution": "Cschirp (CC BY-SA 2.5)"
+  },
+  {
+   "file": "/products/chicco-nextfit-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Colorful_bamboo_car_seat_cushions.jpg",
+   "creator": "Fumikas Sagisavas",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Fumikas Sagisavas (CC0)"
+  }
+ ],
+ "magna-tiles-100": [],
+ "aventon-level-2": [
+  {
+   "file": "/products/aventon-level-2-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Sigo_E-bike_sharing_station_Berlin_5v9.jpg",
+   "creator": "Singlespeedfahrer",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Singlespeedfahrer (CC0)"
+  },
+  {
+   "file": "/products/aventon-level-2-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Sigo_E-bike_sharing_station_Berlin_6v9.jpg",
+   "creator": "Singlespeedfahrer",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Singlespeedfahrer (CC0)"
+  }
+ ],
+ "lectric-xp-3": [
+  {
+   "file": "/products/lectric-xp-3-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Sigo_E-bike_sharing_station_Berlin_7v9.jpg",
+   "creator": "Singlespeedfahrer",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Singlespeedfahrer (CC0)"
+  },
+  {
+   "file": "/products/lectric-xp-3-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Sigo_E_bike_sharing_station_Berlin_9v9.jpg",
+   "creator": "Singlespeedfahrer",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Singlespeedfahrer (CC0)"
+  }
+ ],
+ "tern-link-d8": [
+  {
+   "file": "/products/tern-link-d8-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Tern-bicycles-link-d8-folded.jpg",
+   "creator": "Ermah",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Ermah (CC BY-SA 3.0)"
+  },
+  {
+   "file": "/products/tern-link-d8-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Paratrooper_Pro_and_Tern_Link_folded.jpg",
+   "creator": "AKK",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "AKK (CC BY 4.0)"
+  }
+ ],
+ "dahon-mariner-d8": [
+  {
+   "file": "/products/dahon-mariner-d8-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Folding_bike_Pont_des_Arts,_28_July_2014.jpg",
+   "creator": "Steven Lek",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Steven Lek (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/dahon-mariner-d8-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Folding_bike_(2433803999).jpg",
+   "creator": "antjeverena from Tokyo / Berlin, Japan",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution": "antjeverena from Tokyo / Berlin, Japan (CC BY-SA 2.0)"
+  }
+ ],
+ "prevelo-alpha-four": [
+  {
+   "file": "/products/prevelo-alpha-four-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Kids_On_Bike.jpg",
+   "creator": "Monaam Ben Fredj",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Monaam Ben Fredj (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/prevelo-alpha-four-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Bike-kids-Lviv.jpg",
+   "creator": "YuriyTer",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "YuriyTer (Public domain)"
+  }
+ ],
+ "trek-precaliber-24": [
+  {
+   "file": "/products/trek-precaliber-24-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Trips_for_Kids_Recyclery_Bike_Shop.jpg",
+   "creator": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Mx. Granger (CC0)"
+  },
+  {
+   "file": "/products/trek-precaliber-24-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:CADILLAC_kids_bike._(14563341987).jpg",
+   "creator": "MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN (CC BY 2.0)"
+  }
+ ],
+ "trek-marlin-7": [
+  {
+   "file": "/products/trek-marlin-7-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Mountain_bike_downhill_03.jpg",
+   "creator": "Stickansol",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Stickansol (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/trek-marlin-7-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Mountain_bike_downhill_04.jpg",
+   "creator": "Stickansol",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Stickansol (CC BY-SA 4.0)"
+  }
+ ],
+ "giant-talon-1": [
+  {
+   "file": "/products/giant-talon-1-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Mountain_bike_downhill_06.jpg",
+   "creator": "Stickansol",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Stickansol (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/giant-talon-1-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Mountain_bike_downhill_05.jpg",
+   "creator": "Stickansol",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Stickansol (CC BY-SA 4.0)"
+  }
+ ],
+ "cannondale-quick-4": [
+  {
+   "file": "/products/cannondale-quick-4-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Hybrid-bicycle-1.jpg",
+   "creator": "The original uploader was Icd at English Wikipedia.",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "The original uploader was Icd at English Wikipedia. (CC BY-SA 3.0)"
+  },
+  {
+   "file": "/products/cannondale-quick-4-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Hybrid_bicycle.jpg",
+   "creator": "Petar Milošević",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Petar Milošević (CC BY-SA 3.0)"
+  }
+ ],
+ "giant-contend-ar-3": [
+  {
+   "file": "/products/giant-contend-ar-3-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Road_Bike_Frame_Giovanni.jpg",
+   "creator": "friedjof",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "friedjof (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/giant-contend-ar-3-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Bike_lane,_Huntingdon_Road_-_geograph.org.uk_-_4502339.jpg",
+   "creator": "Hugh Venables",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution": "Hugh Venables (CC BY-SA 2.0)"
+  }
+ ],
+ "samsung-qn90b": [
+  {
+   "file": "/products/samsung-qn90b-1.png",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:TV_Morava.png",
+   "creator": "Matulda4",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Matulda4 (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/samsung-qn90b-2.webp",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Tv_tango.webp",
+   "creator": "Bobbylonardo",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Bobbylonardo (CC0)"
+  }
+ ],
+ "sony-x90k": [
+  {
+   "file": "/products/sony-x90k-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:LG_smart_TV.jpg",
+   "creator": "LG전자",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "LG전자 (CC BY 2.0)"
+  },
+  {
+   "file": "/products/sony-x90k-2.png",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:%C3%96nd%C9%99r_TV_(%C4%B0nternet_Televiziyas%C4%B1).png",
+   "creator": "Ondertv.az",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Ondertv.az (CC BY-SA 4.0)"
+  }
+ ],
+ "tcl-6-series-r655": [
+  {
+   "file": "/products/tcl-6-series-r655-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartoon-glbt-95--Kinky_(TV)_Sex_Throughout_the_Ages.jpg",
+   "creator": "Myotus",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Myotus (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/tcl-6-series-r655-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Sede_da_TV_Bar%C3%A9_(anos_80).jpg",
+   "creator": "História TV Baré",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "História TV Baré (CC BY-SA 4.0)"
+  }
+ ],
+ "cosori-pro-le-5qt": [
+  {
+   "file": "/products/cosori-pro-le-5qt-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Air_fryer_interior.jpg",
+   "creator": "Samay9211",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Samay9211 (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/cosori-pro-le-5qt-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Air_Fryer_Presets.jpg",
+   "creator": "AirFryerFanatic",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "AirFryerFanatic (CC BY-SA 4.0)"
+  }
+ ],
+ "instant-vortex-plus-6qt": [
+  {
+   "file": "/products/instant-vortex-plus-6qt-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Air_Fryer_2020.jpg",
+   "creator": "I am R.",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "I am R. (CC BY 2.0)"
+  },
+  {
+   "file": "/products/instant-vortex-plus-6qt-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Air_Fryer_5458.jpg",
+   "creator": "Ashley Pomeroy",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "Ashley Pomeroy (CC BY 4.0)"
+  }
+ ],
+ "ninja-bl610": [
+  {
+   "file": "/products/ninja-bl610-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Pi%C3%B1a_Coladas_made_in_home_kitchen_blender_-_3.jpg",
+   "creator": "Infrogmation of New Orleans",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Infrogmation of New Orleans (CC BY-SA 4.0)"
+  }
+ ],
+ "blendtec-classic-575": [
+  {
+   "file": "/products/blendtec-classic-575-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Pi%C3%B1a_Coladas_made_in_home_kitchen_blender_-_2.jpg",
+   "creator": "Infrogmation of New Orleans",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Infrogmation of New Orleans (CC BY-SA 4.0)"
+  }
+ ],
+ "keurig-k-elite": [
+  {
+   "file": "/products/keurig-k-elite-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Coffee_maker_Krups.jpg",
+   "creator": "Tiia Monto",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Tiia Monto (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/keurig-k-elite-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Vacuum-coffee-maker-1.jpg",
+   "creator": "Evelyn-rose",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Evelyn-rose (CC0)"
+  }
+ ],
+ "moccamaster-kbgv": [
+  {
+   "file": "/products/moccamaster-kbgv-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Electric_Brew_Coffee_Maker.jpg",
+   "creator": "GautamSudhanshu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "GautamSudhanshu (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/moccamaster-kbgv-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Our_new_coffee_maker_(2006)_Hamilton_Beach.jpg",
+   "creator": "Joe Hall",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Joe Hall (CC BY 2.0)"
+  }
+ ],
+ "shark-stratos-cordless": [
+  {
+   "file": "/products/shark-stratos-cordless-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Cordless_vacuum_cleaner_in_the_kitchen_closeup.jpg",
+   "creator": "Shixart1985",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Shixart1985 (CC BY 2.0)"
+  },
+  {
+   "file": "/products/shark-stratos-cordless-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Fanttik_Cordless_USB-C_Rechargeable_Slip_v10_Vacuum_(55563321120).jpg",
+   "creator": "Tony Webster",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Tony Webster (CC BY-SA 4.0)"
+  }
+ ],
+ "tineco-pure-one-s15": [
+  {
+   "file": "/products/tineco-pure-one-s15-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:2007-09-02_Small_vacuum_cleaner.jpg",
+   "creator": "Gophi",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Gophi (CC BY-SA 3.0)"
+  },
+  {
+   "file": "/products/tineco-pure-one-s15-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Dirt-Devil-AccuCharge-Handheld-Vacuum.jpg",
+   "creator": "Nigel Russco",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Nigel Russco (CC BY-SA 3.0)"
+  }
+ ],
+ "staub-cocotte-5-5qt": [
+  {
+   "file": "/products/staub-cocotte-5-5qt-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Dutch_Oven_-McClures_Magazine.jpg",
+   "creator": "McClure's Magazine",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "McClure's Magazine (Public domain)"
+  },
+  {
+   "file": "/products/staub-cocotte-5-5qt-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Dutch_Oven.Jpeg",
+   "creator": "Henry Thomas Alken, Jr (1810-1894)",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "Henry Thomas Alken, Jr (1810-1894) (Public domain)"
+  }
+ ],
+ "lodge-enameled-6qt": [
+  {
+   "file": "/products/lodge-enameled-6qt-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Dutch_Oven_(6537405833).jpg",
+   "creator": "Veganbaking.net from USA",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution": "Veganbaking.net from USA (CC BY-SA 2.0)"
+  },
+  {
+   "file": "/products/lodge-enameled-6qt-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Dutch-oven-coals_(8713546457).jpg",
+   "creator": "vastateparksstaff",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "vastateparksstaff (CC BY 2.0)"
+  }
+ ],
+ "delonghi-dedica-ec685": [
+  {
+   "file": "/products/delonghi-dedica-ec685-1.jpg",
+   "match": "category",
+   "source": "https://www.flickr.com/photos/22238428@N05/4900544544",
+   "creator": "scanlime",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "attribution": "scanlime (CC BY-SA 2.0)"
+  },
+  {
+   "file": "/products/delonghi-dedica-ec685-2.jpg",
+   "match": "category",
+   "source": "https://www.flickr.com/photos/31383674@N00/10529091736",
+   "creator": "JMacPherson",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "attribution": "JMacPherson (CC BY 2.0)"
+  }
+ ],
+ "gaggia-classic-pro": [
+  {
+   "file": "/products/gaggia-classic-pro-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Espresso_machine_1.jpg",
+   "creator": "Herr Andrax~commonswiki",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "attribution": "Herr Andrax~commonswiki (CC BY-SA 3.0)"
+  },
+  {
+   "file": "/products/gaggia-classic-pro-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Espresso_machine_running.jpg",
+   "creator": "journeys",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "journeys (CC BY 2.0)"
+  }
+ ],
+ "ninja-foodi-6-5qt": [
+  {
+   "file": "/products/ninja-foodi-6-5qt-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Pressure_Cooker_4.jpg",
+   "creator": "Photo by KaHe 12:42, 23 March 2006 (UTC)",
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+   "attribution": "Photo by KaHe 12:42, 23 March 2006 (UTC) (CC BY 2.5)"
+  },
+  {
+   "file": "/products/ninja-foodi-6-5qt-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Pressure_cooker_oval_lid.jpg",
+   "creator": "Hustvedt",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Hustvedt (CC BY-SA 3.0)"
+  }
+ ],
+ "breville-fast-slow-pro": [
+  {
+   "file": "/products/breville-fast-slow-pro-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Pressure_cooker_bomb.jpg",
+   "creator": "FBI",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "FBI (Public domain)"
+  },
+  {
+   "file": "/products/breville-fast-slow-pro-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Pressure_cooker_-_Hawkins,_Contura_Model_-_3_litres_-_3.jpg",
+   "creator": "Cantons-de-l'Est",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Cantons-de-l'Est (CC BY-SA 4.0)"
+  }
+ ],
+ "roborock-s8": [
+  {
+   "file": "/products/roborock-s8-1.png",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Somlos_S1_Robot_Vacuum_Cleaner.png",
+   "creator": "Ashledawn",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Ashledawn (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/roborock-s8-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Vacuum_cleaner_in_front_of_charger.jpg",
+   "creator": "Anastasiya Lvova",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Anastasiya Lvova (CC BY-SA 4.0)"
+  }
+ ],
+ "shark-ai-ultra": [
+  {
+   "file": "/products/shark-ai-ultra-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:UMAX_U-Smart_Robot_Vacuum_(50757397567).jpg",
+   "creator": "Jirka Matousek from Brussels Taipei Hong Kong Singapore Prague Shenzhen",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Jirka Matousek from Brussels Taipei Hong Kong Singapore Prague Shenzhen (CC BY 2.0)"
+  },
+  {
+   "file": "/products/shark-ai-ultra-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Fat_cat_drawing_on_a_Bright_robot_vacuum_cleaner_in_Tuntorp,_Brastad.jpg",
+   "creator": "W.carter",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "W.carter (CC BY 4.0)"
+  }
+ ],
+ "echo-studio": [
+  {
+   "file": "/products/echo-studio-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Amazon_Echo_Studio.jpg",
+   "creator": "TaurusEmerald",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "TaurusEmerald (CC BY-SA 4.0)"
+  }
+ ],
+ "homepod-2": [
+  {
+   "file": "/products/homepod-2-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_HomePod_at_WWDC_2017_in_white.jpg",
+   "creator": "Nobuyuki Hayashi",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Nobuyuki Hayashi (CC BY 2.0)"
+  },
+  {
+   "file": "/products/homepod-2-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_HomePod_and_AirPods.jpg",
+   "creator": "SimonWaldherr",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "SimonWaldherr (CC BY-SA 4.0)"
+  }
+ ],
+ "cuisinart-sm-50": [
+  {
+   "file": "/products/cuisinart-sm-50-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Mixer_Gustav_Eirich_in_exposition_History_of_making_of_drugs_in_Kuks_Hospital_in_Kuks,_Trutnov_District.jpg",
+   "creator": "Jiří Sedláček",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Jiří Sedláček (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/cuisinart-sm-50-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Oxygen_Mixer.JPG",
+   "creator": "The Oxycock Company",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "The Oxycock Company (CC BY-SA 3.0)"
+  }
+ ],
+ "smeg-smf02": [
+  {
+   "file": "/products/smeg-smf02-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Back_of_intensive_mixer.JPG",
+   "creator": "SATECON",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "SATECON (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/smeg-smf02-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Inside_of_the_intensive_mixer.jpg",
+   "creator": "SATECON",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "SATECON (CC BY-SA 4.0)"
+  }
+ ],
+ "powerblock-elite-exp": [
+  {
+   "file": "/products/powerblock-elite-exp-1.jpg",
+   "match": "category",
+   "source": "https://www.flickr.com/photos/159630537@N08/42702231182",
+   "creator": "Homedust",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "attribution": "Homedust (CC BY 2.0)"
+  }
+ ],
+ "nordictrack-select-a-weight": [
+  {
+   "file": "/products/nordictrack-select-a-weight-1.jpg",
+   "match": "category",
+   "source": "https://www.flickr.com/photos/159630537@N08/42702231182",
+   "creator": "Homedust",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "attribution": "Homedust (CC BY 2.0)"
+  }
+ ],
+ "echelon-ex5": [
+  {
+   "file": "/products/echelon-ex5-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Exercise_bike_-_29792771184_-_2016-10-19.jpg",
+   "creator": "TChapman9",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "TChapman9 (CC BY 2.0)"
+  },
+  {
+   "file": "/products/echelon-ex5-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Exercise_bike_(2667274066).jpg",
+   "creator": "Lisa Brewster from San Francisco, USA",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution": "Lisa Brewster from San Francisco, USA (CC BY-SA 2.0)"
+  }
+ ],
+ "schwinn-ic4": [
+  {
+   "file": "/products/schwinn-ic4-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Magnetic_resistance_stationary_bicycle_exercise_bike.JPG",
+   "creator": "T g7",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "attribution": "T g7 (CC BY-SA 3.0)"
+  },
+  {
+   "file": "/products/schwinn-ic4-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Carrying_an_Exercise_Bike_(14581838113).jpg",
+   "creator": "Michael Coghlan from Adelaide, Australia",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution": "Michael Coghlan from Adelaide, Australia (CC BY-SA 2.0)"
+  }
+ ],
+ "hypervolt-2": [
+  {
+   "file": "/products/hypervolt-2-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Physion_Massage_Gun.jpg",
+   "creator": "Tracey98",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "Tracey98 (CC BY 4.0)"
+  }
+ ],
+ "ekrin-b37": [
+  {
+   "file": "/products/ekrin-b37-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Using_a_percution_massage_gun_to_do_a_foot_massage.jpg",
+   "creator": "Best For My Feet",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Best For My Feet (CC BY-SA 3.0)"
+  }
+ ],
+ "hydrow-rower": [
+  {
+   "file": "/products/hydrow-rower-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Rowing_Machines.jpg",
+   "creator": "Airman 1st Class Erin Currie",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "Airman 1st Class Erin Currie (Public domain)"
+  },
+  {
+   "file": "/products/hydrow-rower-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:TechnoGym_indoor_rowing_machines_demonstration_at_FIBO_2019_in_Cologne,_Germany_(47952483303).jpg",
+   "creator": "dronepicr",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "dronepicr (CC BY 2.0)"
+  }
+ ],
+ "waterrower-natural": [
+  {
+   "file": "/products/waterrower-natural-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Rowing_machine.jpg",
+   "creator": "rrafson",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "rrafson (CC BY-SA 3.0)"
+  },
+  {
+   "file": "/products/waterrower-natural-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Rowing_Machine.jpg",
+   "creator": "Tiia Monto",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Tiia Monto (CC BY-SA 4.0)"
+  }
+ ],
+ "rep-pr4000": [
+  {
+   "file": "/products/rep-pr4000-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Power_Rack.JPG",
+   "creator": "Wissembourg",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Wissembourg (CC BY-SA 3.0)"
+  }
+ ],
+ "titan-t3-rack": [
+  {
+   "file": "/products/titan-t3-rack-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Powerrack.jpg",
+   "creator": "Matus",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "attribution": "Matus (CC BY 3.0)"
+  }
+ ],
+ "sole-f63": [
+  {
+   "file": "/products/sole-f63-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Treadmill_from_Viking_Sport,_side.jpg",
+   "creator": "W.carter",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "W.carter (CC BY 4.0)"
+  },
+  {
+   "file": "/products/sole-f63-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Treadmill_from_Viking_Sport,_front.jpg",
+   "creator": "W.carter",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "W.carter (CC BY 4.0)"
+  }
+ ],
+ "horizon-7-at": [
+  {
+   "file": "/products/horizon-7-at-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Exercise_Treadmill_Convey_Motion.jpg",
+   "creator": "Larry D. Moore",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "Larry D. Moore (CC BY 4.0)"
+  },
+  {
+   "file": "/products/horizon-7-at-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Abstract_Perspective_of_a_Treadmill_1.jpg",
+   "creator": "Larry D. Moore",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "Larry D. Moore (CC BY 4.0)"
+  }
+ ],
+ "gregory-baltoro-65": [],
+ "deuter-aircontact-lite-50": [
+  {
+   "file": "/products/deuter-aircontact-lite-50-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Backpacking_supplies_(pack,_tent,_sleeping_pad,_and_bear_box)_at_Panhandle_Gap.jpg",
+   "creator": "Buidhe",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Buidhe (CC BY-SA 4.0)"
+  }
+ ],
+ "rtic-45-cooler": [
+  {
+   "file": "/products/rtic-45-cooler-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Rubbermaid_DuraChill_Cooler_-_Ice_Chest_(2613253830).jpg",
+   "creator": "Rubbermaid Products from Huntersville, North Carolina, United States",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Rubbermaid Products from Huntersville, North Carolina, United States (CC BY 2.0)"
+  }
+ ],
+ "igloo-imx-70": [
+  {
+   "file": "/products/igloo-imx-70-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Large_cooler_box.jpg",
+   "creator": "Meganbeckett27",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Meganbeckett27 (CC BY-SA 3.0)"
+  }
+ ],
+ "charbroil-performance-4": [
+  {
+   "file": "/products/charbroil-performance-4-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Propane_Gas_Grill.jpg",
+   "creator": "Owen Kelly, aka Lightfusegetaway at en.wikipedia",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "attribution": "Owen Kelly, aka Lightfusegetaway at en.wikipedia (CC BY 3.0)"
+  },
+  {
+   "file": "/products/charbroil-performance-4-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Mexican_BBQ_gas_tank_grill.jpg",
+   "creator": "Miguel Angel Omaña Rojas",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Miguel Angel Omaña Rojas (CC0)"
+  }
+ ],
+ "napoleon-rogue-xt-425": [
+  {
+   "file": "/products/napoleon-rogue-xt-425-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Grill_-_001.JPG",
+   "creator": "This file was added by User Joymaster Ten plik został dodany przez Wikipedystę Joymaster Joymaster e-mail GG 6403904 COMMONS pl.wiki Joymasters upload list",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "This file was added by User Joymaster Ten plik został dodany przez Wikipedystę Joymaster Joymaster e-mail GG 6403904 COMMONS pl.wiki Joymasters upload list (Public domain)"
+  },
+  {
+   "file": "/products/napoleon-rogue-xt-425-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Grill_-_002.JPG",
+   "creator": "This file was added by User Joymaster Ten plik został dodany przez Wikipedystę Joymaster Joymaster e-mail GG 6403904 COMMONS pl.wiki Joymasters upload list",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "This file was added by User Joymaster Ten plik został dodany przez Wikipedystę Joymaster Joymaster e-mail GG 6403904 COMMONS pl.wiki Joymasters upload list (Public domain)"
+  }
+ ],
+ "oru-beach-lt": [
+  {
+   "file": "/products/oru-beach-lt-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Kayak_robson.jpg",
+   "creator": "0x010C",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "0x010C (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/oru-beach-lt-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Kayak_2018_Dortmund.jpg",
+   "creator": "Joel1272",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Joel1272 (CC BY-SA 4.0)"
+  }
+ ],
+ "perception-pescador-10": [],
+ "big-agnes-copper-spur-ul2": [
+  {
+   "file": "/products/big-agnes-copper-spur-ul2-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Tent_13.jpg",
+   "creator": "Gannu03",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Gannu03 (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/big-agnes-copper-spur-ul2-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Tent,_Ayazma,_Crimea.jpg",
+   "creator": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "attribution": "Vyacheslav Argenberg (CC BY 4.0)"
+  }
+ ],
+ "msr-hubba-hubba-nx2": [
+  {
+   "file": "/products/msr-hubba-hubba-nx2-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Camping_tent_trailer.JPG",
+   "creator": "Demeester",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "attribution": "Demeester (CC BY-SA 3.0)"
+  },
+  {
+   "file": "/products/msr-hubba-hubba-nx2-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Camping_tent.jpg",
+   "creator": "andyspb",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "andyspb (CC BY 2.0)"
+  }
+ ],
+ "milwaukee-m18-compact-drill": [
+  {
+   "file": "/products/milwaukee-m18-compact-drill-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Cordless_electric_(screw)_drill.jpg",
+   "creator": "Fructibus",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "Fructibus (CC0)"
+  },
+  {
+   "file": "/products/milwaukee-m18-compact-drill-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Cordless_Drill_-_unbranded.jpg",
+   "creator": "National Institute for Occupational Safety and Health",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "National Institute for Occupational Safety and Health (Public domain)"
+  }
+ ],
+ "makita-lxt-drill-kit": [
+  {
+   "file": "/products/makita-lxt-drill-kit-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:CORDLESS_DRILL.jpg",
+   "creator": "Abduldedysubhansyah",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Abduldedysubhansyah (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/makita-lxt-drill-kit-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Cordless_Drill_(8559707469).jpg",
+   "creator": "HomeSpot HQ",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "HomeSpot HQ (CC BY 2.0)"
+  }
+ ],
+ "ryobi-one-plus-drill-kit": [
+  {
+   "file": "/products/ryobi-one-plus-drill-kit-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Black_and_Decker_Matrix_Lithium_20v_Cordless_Drill_(41159305895).jpg",
+   "creator": "Tony Webster from Minneapolis, Minnesota, United States",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Tony Webster from Minneapolis, Minnesota, United States (CC BY 2.0)"
+  },
+  {
+   "file": "/products/ryobi-one-plus-drill-kit-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Gear_from_cordless_drill_(49325577397).jpg",
+   "creator": "Daniel Garcia",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution": "Daniel Garcia (CC BY-SA 2.0)"
+  }
+ ],
+ "dewalt-20v-impact-kit": [
+  {
+   "file": "/products/dewalt-20v-impact-kit-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Impact_Driver_Tool_Underwater.jpg",
+   "creator": "SeashellPirate22",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "SeashellPirate22 (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/dewalt-20v-impact-kit-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Dewalt_DCF885C2_Impact_Driver.jpg",
+   "creator": "Mark Hunter",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Mark Hunter (CC BY 2.0)"
+  }
+ ],
+ "makita-lxt-impact-kit": [
+  {
+   "file": "/products/makita-lxt-impact-kit-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Cordless_Impact_Wrenches_%26_Driver.jpg",
+   "creator": "Hychika",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Hychika (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/makita-lxt-impact-kit-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:HiKOKI_cordless_impact_driver_WH36DC.jpg",
+   "creator": "Daraku K.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Daraku K. (CC BY-SA 4.0)"
+  }
+ ],
+ "dewalt-20v-circular-saw": [
+  {
+   "file": "/products/dewalt-20v-circular-saw-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Circular_saw_-_Ozito_2.jpg",
+   "creator": "HutheMeow",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "HutheMeow (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/dewalt-20v-circular-saw-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Circular_saw_guide,_Woods_and_Forests_Department(GN13113).jpg",
+   "creator": "South Australian government photographer",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "South Australian government photographer (CC0)"
+  }
+ ],
+ "milwaukee-m18-fuel-circular-saw": [
+  {
+   "file": "/products/milwaukee-m18-fuel-circular-saw-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Circular_Saw_-_unbranded.jpg",
+   "creator": "National Institute for Occupational Safety and Health",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "attribution": "National Institute for Occupational Safety and Health (Public domain)"
+  },
+  {
+   "file": "/products/milwaukee-m18-fuel-circular-saw-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Circular_Saw_Ready_to_Cut_a_Filler_Panel.jpg",
+   "creator": "Stilfehler",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Stilfehler (CC BY-SA 4.0)"
+  }
+ ],
+ "greenworks-40v-21-mower": [
+  {
+   "file": "/products/greenworks-40v-21-mower-1.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:2022-06-08_08_38_52_A_Greenworks_40V_21-Inch_Brushless_Self-Propelled_Mower_(6AH_Battery_and_Charger_Included,_M-210-SP)_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg",
+   "creator": "Famartin",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Famartin (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/greenworks-40v-21-mower-2.jpg",
+   "match": "product",
+   "source": "https://commons.wikimedia.org/wiki/File:2022-06-08_08_38_58_A_Greenworks_40V_21-Inch_Brushless_Self-Propelled_Mower_(6AH_Battery_and_Charger_Included,_M-210-SP)_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg",
+   "creator": "Famartin",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Famartin (CC BY-SA 4.0)"
+  }
+ ],
+ "toro-recycler-22": [
+  {
+   "file": "/products/toro-recycler-22-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Lawn_mower_mowing_The_Ellipse_in_front_of_the_White_House,_Washington,_D.C.,_2007.jpg",
+   "creator": "DimiTalen",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "attribution": "DimiTalen (CC0)"
+  },
+  {
+   "file": "/products/toro-recycler-22-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Lawn_mower_on_the_grass_closeup.jpg",
+   "creator": "Shixart1985",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Shixart1985 (CC BY 2.0)"
+  }
+ ],
+ "sun-joe-spx3000": [
+  {
+   "file": "/products/sun-joe-spx3000-1.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:H%C3%B6gtryckstv%C3%A4tt_-_Pressure_washer_-_Ystad-2011.jpg",
+   "creator": "Foto: Jonn Leffmann",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "attribution": "Foto: Jonn Leffmann (CC BY 3.0)"
+  },
+  {
+   "file": "/products/sun-joe-spx3000-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Kawasaki_Pressure_Washer_HPW_302.jpg",
+   "creator": "FBenjr123",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "FBenjr123 (CC BY-SA 4.0)"
+  }
+ ],
+ "greenworks-2000-pressure-washer": [
+  {
+   "file": "/products/greenworks-2000-pressure-washer-1.webp",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Karcher_pressure_washer_K_MINI.webp",
+   "creator": "Mosatsu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "attribution": "Mosatsu (CC BY-SA 4.0)"
+  },
+  {
+   "file": "/products/greenworks-2000-pressure-washer-2.jpg",
+   "match": "category",
+   "source": "https://commons.wikimedia.org/wiki/File:Sealey_PC2952_Pressure_Washer_(4295125564).jpg",
+   "creator": "Mark Hunter",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "attribution": "Mark Hunter (CC BY 2.0)"
   }
  ]
 }
