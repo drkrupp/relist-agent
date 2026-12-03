@@ -9,9 +9,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import type { AiAttitude, MarketFamily, SecretsFile, SellerSecret, SellerTraits, SoldRecord, Style } from "../../lib/data/gen-types";
 import { TOWNS } from "../../lib/geo";
 import type { Condition, Listing, Seller } from "../../lib/types";
-import { CATALOG } from "./catalog";
+import { CATALOG, MORE_FAMILIES, MORE_OPTIONS } from "./catalog";
 import { hashText, type PolishedFile } from "./polish-overlay";
-import type { Defect, FamilyDef, UsedCondition } from "./schema";
+import type { Defect, FamilyDef, SpecAxis, UsedCondition } from "./schema";
 import { SEED_LISTINGS } from "./seed-listings";
 import { SEED_SECRETS, SEED_VOICE } from "./seed-secrets";
 import { SEED_SELLERS } from "./seed-sellers";
@@ -46,8 +46,26 @@ function sample<T>(xs: readonly T[], n: number): T[] {
   while (out.length < n && pool.length) out.push(pool.splice(Math.floor(rand() * pool.length), 1)[0]);
   return out;
 }
-/** Fill "{78-86}" ranges with a number. */
+/** Fill "{78-86}" ranges with a number (from the shared sequence). */
 const fill = (s: string) => s.replace(/\{(\d+)-(\d+)\}/g, (_, a, b) => String(int(Number(a), Number(b))));
+
+/**
+ * Fill the placeholders `fill` leaves alone: "{0.5-0.75}" decimal ranges, a lone
+ * "{60}", and "{Verizon|AT&T}" word choices. Runs on the finished text (after
+ * typos) with its own random source: the text shapes later random draws (typos
+ * draw per long word), so filling earlier would reshuffle every later listing.
+ */
+const finishText = (s: string) =>
+  s
+    .replace(/\{(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)\}/g, (_, a: string, b: string) => {
+      const dp = Math.max(...[a, b].map((x) => (x.split(".")[1] ?? "").length));
+      return String(Number((Number(a) + (Number(b) - Number(a)) * choiceRng()).toFixed(dp)));
+    })
+    .replace(/\{(\d+(?:\.\d+)?)\}/g, "$1")
+    .replace(/\{([^{}|]+(?:\|[^{}|]+)+)\}/g, (_, opts: string) => {
+      const xs = opts.split("|");
+      return xs[Math.floor(choiceRng() * xs.length)];
+    });
 
 const STOPWORDS = new Set("the and with from that this have has been only some still very about after before when they them their there more less into over under your were will just also does doesn't isn't original included include includes comes come case".split(" "));
 function words(s: string): Set<string> {
@@ -344,6 +362,20 @@ const PERSONALITY_CLASH: Partial<Record<Style, RegExp>> = {
   sentimental: /must go|need it gone|priced to sell/i,
   bluffer: /\bobo\b|open to offers|make an offer|must go|priced to sell|need it gone/i,
 };
+const choiceRng = rngFor("word-choices");
+
+/** A family with extra spec options merged in (same-name axes get the options appended). */
+function withOptions(f: FamilyDef, extra: SpecAxis[] | undefined): FamilyDef {
+  if (!extra?.length) return f;
+  const axes = f.axes.map((a) => ({ ...a, options: [...a.options] }));
+  for (const x of extra) {
+    const a = axes.find((y) => y.name === x.name);
+    if (a) a.options.push(...x.options.filter((o) => !a.options.some((e) => e.label === o.label)));
+    else axes.push(x);
+  }
+  return { ...f, axes };
+}
+
 /** A random source of its own (mulberry32), so a step can't shift the shared sequence. */
 function rngFor(key: string): () => number {
   let st = parseInt(hashText(`${SEED}:${key}`), 36) >>> 0;
@@ -358,9 +390,27 @@ function rngFor(key: string): () => number {
 
 // Every product family gets at least this many listings that are still for sale.
 const MIN_PER_FAMILY = Number(process.env.MIN_PER_FAMILY ?? 5);
+// No family grows past this many listings; the growth step draws another family
+// of the same kind instead (then the same category), so the listings spread
+// across brands and models rather than piling onto the most popular ones.
+// Each family gets its own limit between CAP_FLOOR x MAX and MAX, half random and
+// half its popularity (weight), so the popular ones don't all stop at the same
+// round number and a niche model doesn't out-list a best seller.
+const MAX_PER_FAMILY = Number(process.env.MAX_PER_FAMILY ?? 30);
+const CAP_FLOOR = Number(process.env.CAP_FLOOR ?? 0.6);
+/** This family's listing limit: fixed per family, from its own random source. */
+const familyCap = (f: FamilyDef) => {
+  const popularity = Math.min(1, f.weight / 9); // catalog weights run ~2-9
+  const mix = 0.5 * popularity + 0.5 * rngFor(`cap:${f.key}`)();
+  return Math.round(MAX_PER_FAMILY * (CAP_FLOOR + (1 - CAP_FLOOR) * mix));
+};
 // Final marketplace size. The base TOTAL listings are generated first and kept
 // as they are; the rest are added on top, with new sellers in the same ratio.
-const GROW_TO = Number(process.env.GROW_TO ?? 5000);
+const GROW_TO = Number(process.env.GROW_TO ?? 4996);
+// The market size the new sellers (and the scam share) are planned for. Kept
+// apart from GROW_TO so trimming or adding a few listings only changes the end
+// of the list instead of reshuffling every grown listing.
+const GROW_PLAN = Number(process.env.GROW_PLAN ?? 5000);
 
 interface Built {
   listing: Listing;
@@ -540,6 +590,7 @@ function buildListing(f: FamilyDef, s: GenSeller, idx: number): Built {
   let description = parts.join(" ");
   if (s.descStyle === "sloppy") description = typos(description.toLowerCase(), 0.06);
   else if (s.descStyle === "terse") description = description.replace(/\.$/, "");
+  description = finishText(description);
 
   const id = `${f.key}-${idx.toString(36).padStart(3, "0")}`;
   const flags = [...new Set(defects.map((d) => d.dealbreaker).filter((x): x is string => !!x))];
@@ -570,8 +621,8 @@ function buildListing(f: FamilyDef, s: GenSeller, idx: number): Built {
     hidden: scam
       ? ["There is no item. The seller wants payment up front via Zelle, Venmo friends-and-family or gift cards, then disappears."]
       : condition === "for_parts"
-        ? [...hidden.map((d) => d.text), `The exact fault: it ${pick(["does not power on", "powers on but fails partway", "has a fault the seller never diagnosed"])}.`]
-        : hidden.map((d) => d.text),
+        ? [...hidden.map((d) => finishText(d.text)), `The exact fault: it ${pick(["does not power on", "powers on but fails partway", "has a fault the seller never diagnosed"])}.`]
+        : hidden.map((d) => finishText(d.text)),
     availability: scam ? "ships only, no meetups" : s.kind === "pro" ? "store hours, Mon-Sat 10am-6pm" : pick(AVAIL),
     ...(chance(0.03) && !scam ? { sold: true } : {}),
     fairValue,
@@ -589,6 +640,25 @@ function main() {
     keys.add(f.key);
   }
   for (const l of SEED_LISTINGS) if (!keys.has(l.family)) throw new Error(`Seed listing ${l.id} uses unknown family ${l.family}`);
+  for (const f of MORE_FAMILIES) {
+    if (keys.has(f.key)) throw new Error(`Duplicate family key ${f.key}`);
+    keys.add(f.key);
+  }
+  for (const k of Object.keys(MORE_OPTIONS)) if (!families.some((f) => f.key === k)) throw new Error(`MORE_OPTIONS for unknown family ${k}`);
+
+  // What the growth step draws from: every family with its extra options, plus the
+  // new brands. Each kind keeps its share of listings (the sum of its original
+  // weights); within a kind, families split it by their own weight.
+  const growthFamilies = [...families.map((f) => withOptions(f, MORE_OPTIONS[f.key])), ...MORE_FAMILIES];
+  const kindTotal = (fs: FamilyDef[], kind: string) => fs.filter((f) => f.kind === kind).reduce((w, f) => w + f.weight, 0);
+  const growthWeight = new Map(
+    growthFamilies.map((f) => {
+      const base = kindTotal(families, f.kind) || kindTotal(MORE_FAMILIES, f.kind); // a brand-new kind keeps its own weight
+      return [f.key, (base * f.weight) / kindTotal(growthFamilies, f.kind)];
+    }),
+  );
+  const gw = (f: FamilyDef) => growthWeight.get(f.key)!;
+  const growthScamFamilies = growthFamilies.filter((f) => ["electronics", "computers", "gaming", "cameras"].includes(f.category) && f.retail >= 300);
 
   const sellers = makeSellers();
   const casual = sellers.filter((s) => s.kind === "casual");
@@ -620,7 +690,7 @@ function main() {
   }
 
   // market data + sold comps
-  const catalog: MarketFamily[] = families.map((f) => ({
+  const catalog: MarketFamily[] = growthFamilies.map((f) => ({
     key: f.key,
     name: f.name,
     brand: f.brand,
@@ -636,7 +706,8 @@ function main() {
     variants: f.axes.flatMap((a) => a.options.filter((o) => o.mult !== 1).map((o) => ({ axis: a.name, label: o.label, mult: o.mult }))),
   }));
   const sold: SoldRecord[] = [];
-  for (const f of families) {
+  const addSoldComps = (fs: FamilyDef[]) => {
+  for (const f of fs) {
     const n = 4 + Math.round(f.weight * 1.2);
     for (let i = 0; i < n; i++) {
       const cond = weighted<[UsedCondition, number]>([["like_new", 3], ["good", 5], ["fair", 2]], (x) => x[1])[0];
@@ -651,6 +722,8 @@ function main() {
       });
     }
   }
+  };
+  addSoldComps(families);
 
   // Everything below draws random numbers after the base marketplace and the sold
   // comps, so it adds to them without changing a single existing listing.
@@ -697,7 +770,7 @@ function main() {
   if (GROW_TO > listings.length) {
     const activeNow = new Set(listings.map((l) => l.sellerId));
     const base = sellers.filter((s) => activeNow.has(s.id));
-    const scale = GROW_TO / listings.length;
+    const scale = Math.max(GROW_TO, GROW_PLAN) / listings.length;
     const count = (kind: GenSeller["kind"]) => Math.round(base.filter((s) => s.kind === kind).length * (scale - 1));
     const usedNames = new Set(sellers.map((s) => s.name));
     const newPros: GenSeller[] = [];
@@ -720,31 +793,54 @@ function main() {
     pros.push(...newPros);
     scams.push(...newScams);
 
-    const add = (f: FamilyDef, s: GenSeller): boolean => {
+    const famCount = new Map<string, number>();
+    for (const l of listings) famCount.set(l.family, (famCount.get(l.family) ?? 0) + 1);
+    const caps = new Map(growthFamilies.map((f) => [f.key, familyCap(f)]));
+    const underCap = (f: FamilyDef) => (famCount.get(f.key) ?? 0) < caps.get(f.key)!;
+    /** f, or when f is full, another family of its kind, then of its category, then any. */
+    const capped = (f: FamilyDef): FamilyDef => {
+      if (underCap(f)) return f;
+      for (const same of [(g: FamilyDef) => g.kind === f.kind, (g: FamilyDef) => g.category === f.category, () => true]) {
+        const pool = growthFamilies.filter((g) => same(g) && underCap(g));
+        if (pool.length) return weighted(pool, gw);
+      }
+      throw new Error("Every family is at MAX_PER_FAMILY; raise it or lower GROW_TO");
+    };
+    const add = (want: FamilyDef, s: GenSeller): boolean => {
+      const f = capped(want);
       const b = buildListing(f, s, idx++);
       if (titles.has(b.listing.title + s.id)) return false;
       titles.add(b.listing.title + s.id);
       listings.push(b.listing);
       secrets.listings[b.listing.id] = b.secret;
+      famCount.set(f.key, (famCount.get(f.key) ?? 0) + 1);
       return true;
     };
     // every new seller lists at least one item
-    for (const s of newPros) while (!add(weighted(families.filter((f) => f.category === s.specialty), (x) => x.weight), s));
-    for (const s of newScams) while (!add(pick(scamFamilies), s));
-    for (const s of newCasual) while (!add(weighted(families, (x) => x.weight), s));
+    for (const s of newPros) while (!add(weighted(growthFamilies.filter((f) => f.category === s.specialty), gw), s));
+    for (const s of newScams) while (!add(pick(growthScamFamilies), s));
+    for (const s of newCasual) while (!add(weighted(growthFamilies, gw), s));
+    // the new brands get the same minimum as every other family
+    for (const f of MORE_FAMILIES) {
+      let n = listings.filter((l) => l.family === f.key && forSale(l.id)).length;
+      for (let tries = 0; n < MIN_PER_FAMILY && tries < 50; tries++) {
+        if (add(f, sellerFor(f)) && listings[listings.length - 1].family === f.key && forSale(listings[listings.length - 1].id)) n++;
+      }
+    }
     // then the rest, like the base marketplace: ~1.5% scams, pros take some of their specialty
-    const scamTarget = Math.round(GROW_TO * 0.015);
+    const scamTarget = Math.round(Math.max(GROW_TO, GROW_PLAN) * 0.015);
     let nScam = listings.filter((l) => secrets.listings[l.id].style === "scammer").length;
     while (listings.length < GROW_TO) {
       if (nScam < scamTarget && chance(0.03)) {
-        if (add(pick(scamFamilies), pick(scams))) nScam++;
+        if (add(pick(growthScamFamilies), pick(scams))) nScam++;
         continue;
       }
-      const f = weighted(families, (x) => x.weight);
+      const f = weighted(growthFamilies, gw);
       add(f, sellerFor(f));
     }
     applyPersonalities(newCasual);
   }
+  addSoldComps(MORE_FAMILIES);
 
   // only keep sellers that have listings
   const active = new Set(listings.map((l) => l.sellerId));
@@ -778,7 +874,7 @@ function main() {
 
   const byCat: Record<string, number> = {};
   for (const l of listings) byCat[l.category] = (byCat[l.category] ?? 0) + 1;
-  console.log(`${listings.length} listings (${SEED_LISTINGS.length} seeds, ${toppedUp} added to thin families, ${listings.length - grownFrom} from growing), ${outSellers.length} sellers, ${families.length} families, ${sold.length} sold comps`);
+  console.log(`${listings.length} listings (${SEED_LISTINGS.length} seeds, ${toppedUp} added to thin families, ${listings.length - grownFrom} from growing), ${outSellers.length} sellers, ${growthFamilies.length} families, ${sold.length} sold comps`);
   console.log("by category:", byCat);
   console.log(`polished descriptions applied: ${polished}/${Object.keys(drafts).length}`);
   console.log("scams:", Object.values(secrets.listings).filter((s) => s.style === "scammer").length, " sold:", Object.values(secrets.listings).filter((s) => s.sold).length);

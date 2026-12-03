@@ -2,7 +2,7 @@
 
 Two things in one Next.js app, ready to import into Vercel:
 
-1. **Relist**: an eBay-style test marketplace with **5,000 listings** from 1,285 sellers in 12 categories across 40 Greater Boston towns: search, filters, listing pages, offers, messages and purchases. Every seller is **simulated by a language model with private terms**: the lowest price they'll accept, a negotiation style (flexible, firm, motivated, touchy, haggler, sentimental, competitive, hesitant, bluffer, researcher, chatty, flaky, pro reseller, scammer), facts about the item they only admit if asked, pickup windows, and sometimes "already sold".
+1. **Relist**: an eBay-style test marketplace with **4,996 listings** from 1,282 sellers in 12 categories across 40 Greater Boston towns: search, filters, listing pages, offers, messages and purchases. Every seller is **simulated by a language model with private terms**: the lowest price they'll accept, a negotiation style (flexible, firm, motivated, touchy, haggler, sentimental, competitive, hesitant, bluffer, researcher, chatty, flaky, pro reseller, scammer), facts about the item they only admit if asked, pickup windows, and sometimes "already sold".
 2. **Scout**: a buyer agent. You describe what you want in one message, in your own words. An intake step extracts the brief (item, budget, condition, location, pickup or shipping, must-haves), shows it to you, and asks if the item or budget is missing. Scout then searches the listings (RAG), checks prices against recent sales, questions and negotiates with sellers, and presents up to three options. **It never buys**: you confirm.
 
 It follows the structure of the sales-agent homework, with the roles flipped. There the agent sells to simulated customers; here it buys from simulated sellers.
@@ -52,7 +52,7 @@ npm run dev                  # http://localhost:3000
 
 The listings are generated, not hand-written. Everything lives in `scripts/gen/`.
 
-- **Catalog**: `catalog/` holds 114 product families. Each family has retail and used prices, spec axes that change its value, extras, a defect pool and selling points.
+- **Catalog**: `catalog/` holds 246 product families from 2–6 brands per kind of product: the original 114 (`group-*.ts`, `example.ts`) and 132 more (`more-*.ts`), plus extra spec options for 65 of the originals. The original 900 listings draw only from the original 114; the grown listings draw from all of them. Each family has retail and used prices, spec axes that change its value, extras, a defect pool and selling points.
 - **Generator**: `generate.ts` is seeded and deterministic. For every listing it draws:
   - a condition, specs and extras
   - disclosed and hidden defects
@@ -61,7 +61,7 @@ The listings are generated, not hand-written. Everything lives in `scripts/gen/`
   - pickup and shipping options
   - a description style (thorough, terse or sloppy)
 - **Hand-made traps**: the 54 original trap listings are always included (`seed-*.ts`).
-- **Layers on top**, each drawn after the base so it never changes an existing listing: thin product families are topped up to at least 5 listings for sale (`MIN_PER_FAMILY`), about half of the flexible, firm and touchy casual sellers get one of eight extra personalities (haggler, sentimental, competitive, hesitant, bluffer, researcher, chatty, flaky), skipped where a listing's text says otherwise, and the market grows to `GROW_TO` listings (default 5,000) with new sellers in the same proportions.
+- **Layers on top**, each drawn after the base so it never changes an existing listing: thin product families are topped up to at least 5 listings for sale (`MIN_PER_FAMILY`) and each family stops at its own limit of 18–30 listings (`MAX_PER_FAMILY` with `CAP_FLOOR`, half random and half popularity; the rest go to other brands and models of the same kind), about half of the flexible, firm and touchy casual sellers get one of eight extra personalities (haggler, sentimental, competitive, hesitant, bluffer, researcher, chatty, flaky), skipped where a listing's text says otherwise, and the market grows to `GROW_TO` listings (default 4,996) with new sellers in the same proportions.
 - **Sellers**: each has a writing voice and an `aiAttitude` (indifferent, wary, hostile or friendly) for the roadmap's Phase 2.
 
 | Command | What it does |

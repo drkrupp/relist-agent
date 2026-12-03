@@ -8,7 +8,7 @@ Goal: a market big and varied enough that the agent has to search, compare and j
 
 Result: 900 listings (the 54 hand-made trap listings plus 846 generated), 238 sellers, 114 product families in 12 categories, 1,216 sold comps, 14 scams and 25 already-sold listings.
 
-**Then grown to 5,000** (`GROW_TO`): 1,285 sellers (124 pro resellers), every product family with at least 5 listings for sale (median 43), 75 scams, 144 already sold, and eight more seller personalities (haggler, sentimental, competitive, hesitant, bluffer, researcher, chatty, flaky). The original 900 listings are unchanged; only 846 descriptions are polished so far.
+**Then grown to 4,996** (`GROW_TO`): 1,282 sellers (124 pro resellers), every product family with 7–30 listings (median 22), 75 scams, 151 already sold, and eight more seller personalities (haggler, sentimental, competitive, hesitant, bluffer, researcher, chatty, flaky). The catalog then grew to 246 families: 132 more brands, so 65 of 67 kinds of product come in 2–6 brands, and extra spec options for 65 existing families. The original 900 listings are unchanged apart from 16 placeholder fixes; 830 descriptions are polished so far.
 
 **Generator** (`scripts/gen/generate.ts`): seeded and deterministic, so the data is identical for everyone. Descriptions come from templates and can then be **rewritten by GPT through Parley** (`scripts/gen/polish.ts`, `gpt-6-sol` by default, about $0.003 per description). The rewrites go into an overlay, `data/polished.json`. A rewrite applies only while its draft is unchanged, and any rewrite that drops a number from its draft is rejected.
 
