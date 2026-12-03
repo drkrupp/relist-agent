@@ -2,17 +2,18 @@ import "server-only";
 import { clientIp } from "./auth";
 import { kv, kvConfigured } from "./kv";
 
-// Rate limits and a daily spending cap that protect the shared LLM key.
-// Counts live in Upstash Redis (lib/kv.ts), shared by every server instance.
-// Without Redis (local dev) they're kept in memory.
+// Rate limits and a daily spending cap that protect the shared LLM key. There
+// are no user accounts, so limits are per network (IP address). Counts live in
+// Upstash Redis (lib/kv.ts), shared by every server instance; without Redis
+// (local dev) they're kept in memory.
 
 const num = (v: string | undefined, d: number) => (v && Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : d);
 
 export const LIMITS = {
-  agentRunsPerHour: num(process.env.RATE_AGENT_PER_HOUR, 15), // per user, and 2x per IP
-  sellerMessagesPerHour: num(process.env.RATE_SELLER_PER_HOUR, 60), // manual buyer messages
-  authAttemptsPer15Min: 10, // per IP, and separately per account name
-  dailyBudgetUsd: num(process.env.DAILY_BUDGET_USD, 5), // all users together, resets at 00:00 UTC
+  agentRunsPerHour: num(process.env.RATE_AGENT_PER_HOUR, 20), // per IP
+  sellerMessagesPerHour: num(process.env.RATE_SELLER_PER_HOUR, 60), // manual buyer messages, per IP
+  unlockAttemptsPer15Min: 10, // Seller lab passcode guesses, per IP
+  dailyBudgetUsd: num(process.env.DAILY_BUDGET_USD, 5), // whole site, resets at 00:00 UTC
 };
 
 export const sharedStore = kvConfigured;
@@ -59,27 +60,19 @@ function tooMany(message: string, retryAfter: number) {
 
 const mins = (s: number) => `${Math.max(1, Math.ceil(s / 60))} minute${s > 60 ? "s" : ""}`;
 
-/** Checks the daily cap and the per-user and per-IP limits; returns a 429 response, or null to proceed. */
-export async function checkLlmLimits(req: Request, user: string, kind: "agent" | "seller"): Promise<Response | null> {
+/** Checks the daily cap and the per-IP hourly limit; returns a 429 response, or null to proceed. */
+export async function checkLlmLimits(req: Request, kind: "agent" | "seller"): Promise<Response | null> {
   if ((await spentToday()) >= LIMITS.dailyBudgetUsd) {
     return tooMany(`The site's daily AI budget ($${LIMITS.dailyBudgetUsd}) is used up. It resets at midnight UTC.`, 3600);
   }
   const max = kind === "agent" ? LIMITS.agentRunsPerHour : LIMITS.sellerMessagesPerHour;
   const what = kind === "agent" ? "Scout requests" : "seller messages";
-  const byUser = await hit(`${kind}:u:${user.toLowerCase()}`, max, 3600);
-  if (!byUser.ok) return tooMany(`You've reached ${max} ${what} this hour. Try again in ${mins(byUser.retryAfter)}.`, byUser.retryAfter);
-  const byIp = await hit(`${kind}:ip:${clientIp(req)}`, max * 2, 3600);
-  if (!byIp.ok) return tooMany(`Too many ${what} from your network this hour. Try again in ${mins(byIp.retryAfter)}.`, byIp.retryAfter);
-  return null;
+  const r = await hit(`${kind}:ip:${clientIp(req)}`, max, 3600);
+  return r.ok ? null : tooMany(`You've reached ${max} ${what} this hour. Try again in ${mins(r.retryAfter)}.`, r.retryAfter);
 }
 
-/** Limits password guessing: per IP, and per account name if given. */
-export async function checkAuthLimit(req: Request, accountName?: string): Promise<Response | null> {
-  const ip = await hit(`auth:ip:${clientIp(req)}`, LIMITS.authAttemptsPer15Min, 900);
-  if (!ip.ok) return tooMany(`Too many attempts. Try again in ${mins(ip.retryAfter)}.`, ip.retryAfter);
-  if (accountName) {
-    const acct = await hit(`auth:acct:${accountName.toLowerCase()}`, LIMITS.authAttemptsPer15Min, 900);
-    if (!acct.ok) return tooMany(`Too many attempts for this account. Try again in ${mins(acct.retryAfter)}.`, acct.retryAfter);
-  }
-  return null;
+/** Limits Seller lab passcode guessing, per IP. */
+export async function checkUnlockLimit(req: Request): Promise<Response | null> {
+  const r = await hit(`unlock:ip:${clientIp(req)}`, LIMITS.unlockAttemptsPer15Min, 900);
+  return r.ok ? null : tooMany(`Too many attempts. Try again in ${mins(r.retryAfter)}.`, r.retryAfter);
 }

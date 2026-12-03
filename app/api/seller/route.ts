@@ -1,4 +1,3 @@
-import { requestUser } from "@/lib/auth";
 import { getListing } from "@/lib/data/listings";
 import { emptyUsage, LLMError } from "@/lib/llm";
 import { addSpend, checkLlmLimits } from "@/lib/ratelimit";
@@ -11,9 +10,7 @@ export const maxDuration = 60;
 // A human buyer (you, testing the platform) messages a simulated seller.
 // The thread lives in the browser; the server is stateless.
 export async function POST(req: Request) {
-  const user = await requestUser(req);
-  if (!user) return Response.json({ error: "Please sign in again." }, { status: 401 });
-  const limited = await checkLlmLimits(req, user, "seller");
+  const limited = await checkLlmLimits(req, "seller");
   if (limited) return limited;
   try {
     const body = (await req.json()) as { listingId: string; thread?: Thread | null; message: string; offer?: Offer | null };
