@@ -11,6 +11,7 @@
     "generate": "tsx scripts/gen/generate.ts",
     "validate": "tsx --conditions=react-server scripts/gen/validate.ts",
     "polish": "tsx --conditions=react-server scripts/gen/polish.ts",
+    "images": "tsx --conditions=react-server scripts/images/fetch.ts",
     "check:sellers": "tsx scripts/gen/check-sellers.ts"
   },
   "dependencies": {
