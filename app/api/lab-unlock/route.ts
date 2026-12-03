@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { cookieOptions, LAB_COOKIE, LAB_MAX_AGE, labToken, requestUser, safeEqual, siteConfig } from "@/lib/auth";
-import { checkLoginLimit } from "@/lib/ratelimit";
+import { checkAuthLimit } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
   const user = await requestUser(req);
   if (!user) return NextResponse.json({ error: "Please sign in again." }, { status: 401 });
-  const limited = await checkLoginLimit(req);
+  const limited = await checkAuthLimit(req);
   if (limited) return limited;
   const cfg = siteConfig();
   if (cfg.labMisconfigured) {

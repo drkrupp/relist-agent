@@ -27,5 +27,5 @@ export async function proxy(req: NextRequest) {
 
 export const config = {
   // everything except static assets, the login page and the login/logout endpoints
-  matcher: ["/((?!_next/static|_next/image|favicon\\.ico|login$|api/login$|api/logout$|.*\\.(?:png|jpe?g|gif|svg|webp|ico|txt)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon\\.ico|login$|api/login$|api/signup$|api/logout$|.*\\.(?:png|jpe?g|gif|svg|webp|ico|txt)$).*)"],
 };

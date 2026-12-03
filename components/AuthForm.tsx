@@ -2,22 +2,31 @@
 
 import { useState } from "react";
 
-/** The sign-in form (name + site passcode) and the Seller lab unlock form (lab passcode). */
-export function AuthForm({ mode, needsPasscode, next, blocked }: { mode: "login" | "lab"; needsPasscode: boolean; next: string; blocked?: string }) {
+type Mode = "login" | "signup" | "lab";
+
+/** Sign in, create an account (with the site passcode as invite code), or unlock the Seller lab. */
+export function AuthForm({ mode: initial, needsPasscode, next, blocked }: { mode: "login" | "lab"; needsPasscode: boolean; next: string; blocked?: string }) {
+  const [mode, setMode] = useState<Mode>(initial);
   const [name, setName] = useState("");
+  const [password, setPassword] = useState("");
   const [passcode, setPasscode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+
+  const endpoint = mode === "login" ? "/api/login" : mode === "signup" ? "/api/signup" : "/api/lab-unlock";
+  const showPasscode = mode === "lab" || (mode === "signup" && needsPasscode);
+  const ready =
+    mode === "lab" ? !!passcode : name.trim().length >= 2 && password.length >= (mode === "signup" ? 8 : 1) && (!showPasscode || !!passcode);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
     setError("");
     try {
-      const res = await fetch(mode === "login" ? "/api/login" : "/api/lab-unlock", {
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(mode === "login" ? { name, passcode } : { passcode }),
+        body: JSON.stringify(mode === "lab" ? { passcode } : { name, password, passcode }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || `Something went wrong (${res.status}).`);
@@ -32,21 +41,48 @@ export function AuthForm({ mode, needsPasscode, next, blocked }: { mode: "login"
 
   return (
     <form className="stack" onSubmit={submit}>
-      {mode === "login" && (
-        <label className="field">
-          Your name
-          <input className="input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="nickname" autoFocus maxLength={24} placeholder="e.g. Sam" />
-        </label>
+      {mode !== "lab" && (
+        <>
+          <div className="row" style={{ gap: 6 }}>
+            {(["login", "signup"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                className={`btn small ${mode === m ? "primary" : "ghost"}`}
+                onClick={() => {
+                  setMode(m);
+                  setError("");
+                }}
+              >
+                {m === "login" ? "Sign in" : "Create account"}
+              </button>
+            ))}
+          </div>
+          <label className="field">
+            Name
+            <input className="input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="username" autoFocus maxLength={24} placeholder="e.g. Sam" />
+          </label>
+          <label className="field">
+            {mode === "signup" ? "Choose a password (8+ characters)" : "Password"}
+            <input
+              className="input"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete={mode === "signup" ? "new-password" : "current-password"}
+            />
+          </label>
+        </>
       )}
-      {needsPasscode && (
+      {showPasscode && (
         <label className="field">
-          {mode === "login" ? "Site passcode (ask your team)" : "Lab passcode"}
-          <input className="input" type="password" value={passcode} onChange={(e) => setPasscode(e.target.value)} autoComplete="current-password" autoFocus={mode === "lab"} />
+          {mode === "lab" ? "Lab passcode" : "Site passcode (ask your team)"}
+          <input className="input" type="password" value={passcode} onChange={(e) => setPasscode(e.target.value)} autoComplete="off" autoFocus={mode === "lab"} />
         </label>
       )}
       {error && <div className="notice bad small">{error}</div>}
-      <button className="btn primary block" disabled={busy || (mode === "login" && name.trim().length < 2) || (needsPasscode && !passcode)}>
-        {busy ? "…" : mode === "login" ? "Sign in" : "Unlock the lab"}
+      <button className="btn primary block" disabled={busy || !ready}>
+        {busy ? "…" : mode === "login" ? "Sign in" : mode === "signup" ? "Create account" : "Unlock the lab"}
       </button>
     </form>
   );

@@ -11,8 +11,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <div>
         <h1 style={{ marginBottom: 4 }}>Sign in</h1>
         <div className="small muted">
-          Relist is a test marketplace with simulated sellers and Scout, an AI buyer agent. Your name keeps your chats and purchases separate from
-          anyone else using this browser.
+          Relist is a test marketplace with simulated sellers and Scout, an AI buyer agent. New here? Create an account with the site passcode
+          your team gave you.
         </div>
       </div>
       <AuthForm

@@ -1,24 +1,25 @@
 import { NextResponse } from "next/server";
-import { cookieOptions, normalizeName, safeEqual, SESSION_COOKIE, SESSION_MAX_AGE, sessionToken, siteConfig, USER_COOKIE } from "@/lib/auth";
-import { checkLoginLimit } from "@/lib/ratelimit";
+import { verifyAccount } from "@/lib/accounts";
+import { normalizeName, signedIn, siteConfig } from "@/lib/auth";
+import { kvRequiredButMissing } from "@/lib/kv";
+import { checkAuthLimit } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 
+// Sign in to an existing account: name + password.
 export async function POST(req: Request) {
-  const limited = await checkLoginLimit(req);
-  if (limited) return limited;
-  const cfg = siteConfig();
-  if (cfg.siteMisconfigured) {
+  if (siteConfig().siteMisconfigured) {
     return NextResponse.json({ error: "Sign-in isn't set up yet: the site owner needs to set SITE_PASSWORD in Vercel." }, { status: 503 });
   }
-  const body = (await req.json().catch(() => ({}))) as { name?: string; passcode?: string };
-  const name = normalizeName(body.name);
-  if (!name) return NextResponse.json({ error: "Pick a name: 2 to 24 letters, numbers, spaces, dots or dashes." }, { status: 400 });
-  if (cfg.sitePassword && !(await safeEqual(String(body.passcode ?? ""), cfg.sitePassword))) {
-    return NextResponse.json({ error: "That passcode isn't right." }, { status: 401 });
+  if (kvRequiredButMissing) {
+    return NextResponse.json({ error: "Accounts aren't set up yet: the site owner needs to connect Upstash Redis in Vercel." }, { status: 503 });
   }
-  const res = NextResponse.json({ ok: true, name });
-  res.cookies.set(SESSION_COOKIE, await sessionToken(name), cookieOptions(SESSION_MAX_AGE));
-  res.cookies.set(USER_COOKIE, name, cookieOptions(SESSION_MAX_AGE, false));
-  return res;
+  const body = (await req.json().catch(() => ({}))) as { name?: string; password?: string };
+  const name = normalizeName(body.name);
+  const limited = await checkAuthLimit(req, name ?? undefined);
+  if (limited) return limited;
+  const account = name ? await verifyAccount(name, String(body.password ?? "")).catch(() => undefined) : null;
+  if (account === undefined) return NextResponse.json({ error: "Couldn't reach the account store. Try again in a minute." }, { status: 503 });
+  if (!account) return NextResponse.json({ error: "That name and password don't match an account." }, { status: 401 });
+  return signedIn(account);
 }
