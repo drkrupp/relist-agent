@@ -25,7 +25,7 @@ const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
 const opt = (name: string) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
 
-const MODEL = opt("--model") ?? process.env.POLISH_MODEL ?? "gpt-5.4-mini";
+const MODEL = opt("--model") ?? process.env.POLISH_MODEL ?? "gpt-6-sol";
 const CONCURRENCY = Number(opt("--concurrency") ?? 6);
 // USD / MTok for the estimate (same table as lib/llm.ts)
 const PRICES: Record<string, [number, number]> = {
@@ -45,7 +45,12 @@ Hard rules:
 - Keep roughly the draft's length (it can be a little shorter or longer). Terse drafts stay terse.
 - If the draft is lowercase or sloppy, keep it casual and lowercase; small typos are fine. Otherwise write normally.
 - No emojis unless the voice calls for them. No hashtags. No sign-off unless the draft has one.
-- Vary sentence structure; don't open with "Selling my" every time.`;
+
+The draft is machine-made: "Key: value" spec lists, stiff stock phrases, sentences in a fixed order. Don't keep that shape. Rewrite it the way this person would actually type it:
+- Work specs into normal sentences or a short casual list ("it's the 256GB one", "88 weighted keys, 192 polyphony"), not "Motor: 2.0 peak HP, Speeds: ...". Keep the numbers.
+- Reorder freely; lead with whatever this seller would mention first.
+- Turn canned lines into something a person would say ("Warranty: Warranty is typically non-transferable" -> "warranty probably doesn't transfer").
+- Vary openings; don't start with "Selling my".`;
 
 const FORMAT = {
   type: "json_schema",

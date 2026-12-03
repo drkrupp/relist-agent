@@ -58,7 +58,7 @@ The listings are generated, not hand-written. Everything lives in `scripts/gen/`
 | --- | --- |
 | `npm run generate` | Rebuild `data/*.json`. |
 | `npm run validate` | Check invariants and how well each test scenario is covered. |
-| `npm run polish` | Rewrite the descriptions in each seller's voice with GPT through Parley (default `gpt-5.4-mini`, about $1 for all of them; `--model gpt-6-sol` for higher quality). Run it without flags for a dry run and cost estimate, then `-- --yes` to start. It uses `PARLEY_API_KEY` from `.env.local` and is safe to interrupt and re-run. Run `npm run generate` again afterwards. |
+| `npm run polish` | Rewrite the descriptions in each seller's voice with GPT through Parley (default `gpt-6-sol`, about $2.60 for all of them; `--model gpt-5.4-mini` is cheaper but stiffer). Run it without flags for a dry run and cost estimate, then `-- --yes` to start. It uses `PARLEY_API_KEY` from `.env.local` and is safe to interrupt and re-run. Run `npm run generate` again afterwards. |
 
 Only server code imports the data (`import "server-only"`), so sellers' floors and hidden facts never reach the browser. `/lab` shows them for testing.
 

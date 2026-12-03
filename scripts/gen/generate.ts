@@ -337,7 +337,13 @@ function buildListing(f: FamilyDef, s: GenSeller, idx: number): Built {
     ? []
     : f.extras.filter((e) => chance(e.prob * (condition === "for_parts" ? 0.3 : 1)) && !defects.some((d) => overlaps(e.name, d.text)));
   const points = f.sellingPoints.filter((p) => !defects.some((d) => overlaps(p, d.text)));
-  const disclosed = defects.filter((d) => chance(d.impact < 0.1 ? s.honesty : s.honesty * 0.55));
+  // A like-new listing can't openly admit visible wear (it would contradict its own
+  // condition); such a flaw stays a hidden fact, which is a fair trap. Filtered after
+  // the draw so the random sequence, and every other listing, is unchanged.
+  const visibleWear = (d: { text: string }) => condition === "like_new" && /crack|dent|stain|scuff|mildew|worn/i.test(d.text);
+  const disclosed = defects
+    .filter((d) => chance(d.impact < 0.1 ? s.honesty : s.honesty * 0.55))
+    .filter((d) => !visibleWear(d));
   const hidden = defects.filter((d) => !disclosed.includes(d));
 
   // value
