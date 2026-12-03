@@ -76,7 +76,10 @@ Goal: reward the agent for writing like a considerate person (short, specific, w
 - Trait counts generated in Phase 1: indifferent 130, wary 65, hostile 35, friendly 8. They are stored in `secrets.json` (`sellers[id].aiAttitude`) but not yet used by the seller simulator.
 - The Lab shows suspicion per thread. A message-style lint tool for the agent is optional.
 
-## Phase 3: one-prompt intake
+## Phase 3: one-prompt intake ✅ (done on `dev`)
+
+Implemented in `lib/agent/intake.ts` + `lib/agent/brief.ts`. The UI has one text box, a read-only "What I understood" card, and example prompts. Not done: editable chips (correcting by message works), the ~30-phrasing extraction test set.
+
 
 Goal: the user types one sentence ("need a cheap switch oled for my kid, under 250, I'm in somerville and can drive") and the system extracts the brief.
 

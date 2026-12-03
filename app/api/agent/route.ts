@@ -1,3 +1,4 @@
+import { isBrief } from "@/lib/agent/brief";
 import { runAgent, type AgentRequest } from "@/lib/agent/loop";
 import type { AgentEvent } from "@/lib/agent/tools";
 import { TOWNS } from "@/lib/geo";
@@ -14,7 +15,7 @@ export async function POST(req: Request) {
     input: Array.isArray(body.input) ? body.input : null,
     message,
     town: TOWNS.some((t) => t.name === body.town) ? body.town! : "Cambridge",
-    maxBudget: typeof body.maxBudget === "number" && body.maxBudget > 0 ? body.maxBudget : null,
+    brief: isBrief(body.brief) ? body.brief : null,
     threads: body.threads && typeof body.threads === "object" ? body.threads : {},
   };
 

@@ -1,4 +1,5 @@
 import "server-only";
+import type { Brief } from "./brief";
 import { getFamily, soldFor } from "../data/comps";
 import { getListing, LISTINGS } from "../data/listings";
 import { getSeller } from "../data/sellers";
@@ -13,6 +14,7 @@ import { CATEGORIES, CONDITIONS, type Condition, type ListingSnap, type Offer, s
 
 export type AgentEvent =
   | { type: "status"; text: string }
+  | { type: "brief"; brief: Brief }
   | { type: "assistant"; text: string }
   | { type: "tool_call"; id: string; name: string; args: any }
   | { type: "tool_result"; id: string; name: string; result: any }
