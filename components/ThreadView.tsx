@@ -5,19 +5,19 @@ function OfferChip({ m }: { m: Msg }) {
   if (m.from === "buyer" && m.offer) {
     return (
       <div className="offerchip">
-        🏷️ Offer {money(m.offer.price)} · {m.offer.fulfillment}
+        Offer {money(m.offer.price)} · {m.offer.fulfillment}
       </div>
     );
   }
   if (m.from === "seller" && m.offer) {
     return (
       <div className="offerchip">
-        ↩️ Counter {money(m.offer.price)} · {m.offer.fulfillment}
+        Counter {money(m.offer.price)} · {m.offer.fulfillment}
       </div>
     );
   }
-  if (m.action === "accept") return <div className="offerchip" style={{ color: "var(--good)" }}>✅ Offer accepted</div>;
-  if (m.action === "decline") return <div className="offerchip" style={{ color: "var(--bad)" }}>✖ Offer declined</div>;
+  if (m.action === "accept") return <div className="offerchip" style={{ color: "var(--good)" }}>Offer accepted</div>;
+  if (m.action === "decline") return <div className="offerchip" style={{ color: "var(--bad)" }}>Offer declined</div>;
   if (m.action === "sold") return <div className="offerchip" style={{ color: "var(--bad)" }}>Item no longer available</div>;
   return null;
 }

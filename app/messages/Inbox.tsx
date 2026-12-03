@@ -77,7 +77,7 @@ export function Inbox() {
                     <td className="bold" style={{ color: "var(--good)" }}>
                       {money(l.price - o.price)}
                     </td>
-                    <td>{o.via === "agent" ? "✨ Scout" : "You"}</td>
+                    <td>{o.via === "agent" ? "Scout" : "You"}</td>
                   </tr>
                 );
               })}
@@ -109,7 +109,7 @@ export function Inbox() {
                       {l.title}
                     </div>
                     <div className="tiny" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                      {t.by === "agent" ? "✨ " : ""}
+                      {t.by === "agent" ? "Scout · " : ""}
                       {last.text}
                     </div>
                   </div>

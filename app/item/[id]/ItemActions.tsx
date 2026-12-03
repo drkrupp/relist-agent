@@ -52,13 +52,13 @@ export function ItemActions({ listing: l, sellerName }: { listing: Listing; sell
         <div className="small muted">or Best Offer</div>
       </div>
       <div className="small">
-        {l.ship && <div>🚚 Ships for {l.shipCost ? money(l.shipCost) : "free"}</div>}
-        {l.pickup ? <div>📍 Local pickup in {l.town}, {dist} mi from {town}</div> : <div>📦 Shipping only, no local pickup</div>}
+        {l.ship && <div>Ships for {l.shipCost ? money(l.shipCost) : "free"}</div>}
+        {l.pickup ? <div>Local pickup in {l.town}, {dist} mi from {town}</div> : <div>Shipping only, no local pickup</div>}
       </div>
 
       {order ? (
         <div className="notice info">
-          ✅ You bought this for {money(order.total)} ({order.fulfillment}){order.via === "agent" ? ", negotiated by Scout" : ""}.
+          You bought this for {money(order.total)} ({order.fulfillment}){order.via === "agent" ? ", negotiated by Scout" : ""}.
         </div>
       ) : deal ? (
         <div className="notice info">
