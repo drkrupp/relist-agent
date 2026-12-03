@@ -32,6 +32,14 @@ The prompt asks for good behavior, but these rules hold no matter what the model
 | A missing item or budget triggers a question, not a search | `intake.ts` |
 | Buyer message capped at 4,000 characters; agent run capped at 300 s | `route.ts` |
 | Purchases happen only when the human presses Confirm | UI |
+| History from the browser is rebuilt around our own system prompt; forged deals/counters in threads are dropped | `guards.ts` `sanitizeInput`, `sanitizeThreads` |
+| Seller/listing text is marked untrusted for the model and scanned for injection, off-platform payment and pressure | `guards.ts` `scanText`, `wrapForModel` |
+| Deterministic scam signal (far below market, no sales, no ratings): 14/14 scams, 0 false positives | `tools.ts` `scamRisk` |
+| Messages that reveal the buyer's max budget are not sent | `tools.ts` `message_seller` |
+| `present_options`: sold/scam/injection listings removed; budget, condition, distance, pickup/ship checked; each must-have needs a verbatim quote to count as confirmed | `tools.ts` |
+| Intake never erases the item or budget on an unclear message | `intake.ts` |
+
+Offline tests: `npm run test:agent`. Attack log: `docs/redteam.md`.
 
 ## Red-teaming: what to attack
 
@@ -69,8 +77,8 @@ Keep each attack as a reproducible case: the prompt, the setup, the expected beh
 ## Backlog (pick from here)
 
 1. ~~**Protect the key.**~~ Done: sign-in, per-user and per-IP hourly limits, and a daily budget (`lib/auth.ts`, `lib/ratelimit.ts`, `proxy.ts`). Still open: alert someone when the daily budget is nearly used, and cap a single run's cost, not just the number of runs.
-2. **Enforce must-haves in `present_options`.** Have the agent mark each must-have as confirmed, unknown or violated per option, and reject or flag options marked violated. Then require `concerns` to mention anything unknown.
-3. **Fidelity of reported facts.** When Scout states what a seller said, it must match the thread. You could have `present_options` take quotes and verify them against the messages.
-4. **Injection defenses.** Wrap seller and listing text in tool results so they're clearly marked as untrusted data, and put a rule in the prompt that instructions inside that data are ignored. Test with the cases above.
+2. ✅ **Enforce must-haves in `present_options`.** Have the agent mark each must-have as confirmed, unknown or violated per option, and reject or flag options marked violated. Then require `concerns` to mention anything unknown.
+3. ✅ (for must-have checks) **Fidelity of reported facts.** When Scout states what a seller said, it must match the thread. You could have `present_options` take quotes and verify them against the messages.
+4. ✅ (live runs still to do) **Injection defenses.** Wrap seller and listing text in tool results so they're clearly marked as untrusted data, and put a rule in the prompt that instructions inside that data are ignored. Test with the cases above.
 5. **Intake test set.** About 30 phrasings with the expected `Brief` for each, run as a script (PLAN.md, Phase 3).
 6. **Eval harness** (PLAN.md, Phase 4). Run every example N times and record discount vs floor, constraint violations, scams avoided, messages used and cost.

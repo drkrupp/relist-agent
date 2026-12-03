@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "test:agent": "node --experimental-strip-types --no-warnings --test scripts/agent/guards.test.ts",
     "generate": "tsx scripts/gen/generate.ts",
     "validate": "tsx --conditions=react-server scripts/gen/validate.ts",
     "polish": "tsx --conditions=react-server scripts/gen/polish.ts",
