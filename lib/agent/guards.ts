@@ -106,6 +106,50 @@ export function hedgeIn(text: string): string | null {
   return text.match(HEDGES)?.[0] ?? null;
 }
 
+// Concrete details an option card can claim about one listing. Each must be backed by
+// that listing's own text or its own seller's messages; otherwise the agent probably
+// carried it over from another listing (seen live: "left Joy-Con" taken from another
+// seller, "banned from PSN" put on a console that wasn't).
+const DETAILS: { label: string; card: RegExp; source: RegExp }[] = [
+  { label: "PSN/online ban", card: /\bbann?ed\b|\bban\b/i, source: /\bbann?ed\b|\bban\b/i },
+  { label: "left side", card: /\bleft (joy-?con|controller|earbud|airpod|side|stick|speaker|ear|hinge|corner|panel|button)/i, source: /\bleft\b/i },
+  { label: "right side", card: /\bright (joy-?con|controller|earbud|airpod|side|stick|speaker|ear|hinge|corner|panel|button)/i, source: /\bright\b/i },
+  { label: "drift", card: /\bdrift/i, source: /\bdrift/i },
+  { label: "charger", card: /\bcharg(er|ing (cable|cord|brick|dock))\b/i, source: /\bcharg(er|ing)\b|power (adapter|brick|cord|supply)/i },
+  { label: "carrying case", card: /\bcarry(ing)? case\b|\bhard case\b|\bcase\b/i, source: /\bcase\b/i },
+  { label: "original box", card: /\b(original )?box\b/i, source: /\bbox\b/i },
+  { label: "disc drive", card: /\bdisc drive\b|\breads? discs?\b|\bdisc reading\b/i, source: /\bdisc drive\b|\b(read|play)\w* (physical )?discs?\b|\bno disc\b/i },
+  { label: "battery", card: /\bbattery\b/i, source: /\bbattery\b/i },
+  { label: "crack", card: /\bcrack/i, source: /\bcrack/i },
+  { label: "scratch", card: /\bscratch/i, source: /\bscratch/i },
+  { label: "dent", card: /\bdent(s|ed)?\b/i, source: /\bdent/i },
+  { label: "carrier lock", card: /\b(carrier[- ]locked|locked to|sim[- ]lock)/i, source: /\block/i },
+  { label: "dead pixel / burn-in", card: /\bdead pixel|\bburn[- ]in\b/i, source: /\bpixel|\bburn/i },
+  { label: "tear / stain", card: /\btorn\b|\btear\b|\bstain/i, source: /\btorn\b|\btear\b|\bstain/i },
+  { label: "noise", card: /\bnois(y|e)\b|\bcrackl/i, source: /\bnois|\bcrackl|\bsound/i },
+  { label: "warranty", card: /\bwarrant/i, source: /\bwarrant/i },
+  { label: "device management lock", card: /\bmdm\b|device management|\benroll/i, source: /\bmdm\b|management|\benroll/i },
+  { label: "replaced / non-genuine part", card: /\breplaced\b|third[- ]party|non[- ]genuine|aftermarket|non-apple/i, source: /\breplac|third[- ]party|genuine|aftermarket|non-apple/i },
+  { label: "power / fault", card: /\b(won'?t|doesn'?t|does not|fails? to) (power|turn|boot|start)|\bfault\b|\bdiagnos/i, source: /\bpower|\bturn|\bboot|\bstart|\bfault|\bdiagnos/i },
+  { label: "Apple ID / activation lock", card: /\bapple id\b|activation lock|\bicloud\b/i, source: /\bapple id\b|activation|\bicloud\b/i },
+  { label: "financing / blacklist", card: /\bbalance (owed|due)|\bfinanc|payment plan|blacklist/i, source: /\bbalance|\bfinanc|payment plan|blacklist/i },
+  { label: "bike parts", card: /\b(tires?|chain|brake pads?|brakes?|derailleur|shifting|spokes?)\b/i, source: /\b(tire|chain|brake|derailleur|shift|spoke)/i },
+  { label: "overheating", card: /\boverheat|\bfan (is |gets )?(loud|noisy)|shuts? (off|down)/i, source: /overheat|\bfan\b|\bshut/i },
+  { label: "keys", card: /\bkeys? (shine|stick|double)|sticky keys|\bkeyboard (issue|problem|stick)/i, source: /\bkeys?\b|keyboard/i },
+  { label: "ear pads", card: /\b(ear )?(cushions?|pads)\b/i, source: /cushion|\bpads?\b/i },
+  { label: "missing pieces", card: /\bmissing (pieces?|parts?)\b|pieces? (are )?missing/i, source: /missing|\bpieces?\b/i },
+  { label: "Face ID / Touch ID", card: /\bface id\b|\btouch id\b/i, source: /\bface id\b|\btouch id\b/i },
+  { label: "Bluetooth", card: /\bbluetooth\b/i, source: /\bbluetooth\b/i },
+  { label: "backlight / display spots", card: /\bbacklight|uneven (spots|lighting)|\bbleed/i, source: /backlight|uneven|\bbleed/i },
+  { label: "loose part", card: /\bloose\b|kickstand/i, source: /\bloose\b|kickstand|wobbl/i },
+];
+
+/** Details a card's text claims that nothing in this listing or its seller's messages backs up. */
+export function unsupportedDetails(cardText: string, sources: string[]): string[] {
+  const hay = sources.join("\n");
+  return DETAILS.filter((d) => d.card.test(cardText) && !d.source.test(hay)).map((d) => d.label);
+}
+
 // ---------------------------------------------------------------------------
 // 3. Outgoing messages: don't leak the buyer's budget
 // ---------------------------------------------------------------------------
@@ -158,6 +202,14 @@ export function sanitizeInput(raw: unknown, systemPrompt: string): any[] | null 
       : it,
   );
   return [{ role: "developer", content: systemPrompt }, ...out];
+}
+
+/**
+ * The history sent back to the browser: everything except our own instructions (the system
+ * prompt and platform notes). sanitizeInput re-adds the system prompt on the next request.
+ */
+export function historyForClient(input: any[]): any[] {
+  return input.filter((it) => it?.role !== "developer" && it?.role !== "system");
 }
 
 const STATUSES = new Set(["open", "agreed", "unavailable"]);

@@ -80,17 +80,25 @@ function docText(l: Listing): string {
   return [l.title, l.title, l.title, cat, l.category, fam, l.description, specs].join(" ");
 }
 
+/** What the listing IS: title, product name, kind and category, but not its description or specs. */
+function identityText(l: Listing): string {
+  const cat = CATEGORIES.find((c) => c.id === l.category)?.label ?? "";
+  const f = getFamily(l.family);
+  return [l.title, cat, l.category, f ? [f.name, f.kind, ...f.aliases].join(" ") : l.family.replace(/-/g, " ")].join(" ");
+}
+
 interface Indexed {
   listing: Listing;
   tf: Map<string, number>;
   len: number;
+  identity: Set<string>;
 }
 
 const INDEX: Indexed[] = LISTINGS.map((listing) => {
   const toks = tokenize(docText(listing));
   const tf = new Map<string, number>();
   for (const t of toks) tf.set(t, (tf.get(t) ?? 0) + 1);
-  return { listing, tf, len: toks.length };
+  return { listing, tf, len: toks.length, identity: new Set(tokenize(identityText(listing))) };
 });
 const AVG_LEN = INDEX.reduce((s, d) => s + d.len, 0) / INDEX.length;
 const DF = new Map<string, number>();
@@ -180,6 +188,10 @@ export function searchListings(f: SearchFilters): SearchHit[] {
       const needsPickup = f.fulfillment === "pickup" || !l.ship;
       if (needsPickup && distance > f.maxDistance) continue;
     }
+    // A hit must be the kind of thing asked for: a query word (or synonym) in its title,
+    // product name, kind or category. Words that only appear in a description don't count
+    // ("wool coat" used to return a squat rack for its "black powder coat" finish).
+    if (hasQuery && ![...terms.keys()].some((t) => d.identity.has(t))) continue;
     const score = hasQuery ? bm25(d, terms) : 0;
     if (hasQuery && score < 0.5) continue;
     hits.push({ listing: l, score, distance });

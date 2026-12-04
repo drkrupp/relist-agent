@@ -1,7 +1,7 @@
 import "server-only";
 import type { Brief } from "./brief";
 import type { AgentEvent, PresentedOption } from "./events";
-import { FLAG_ADVICE, hedgeIn, normalize, quoteFound, revealsBudget, scanText, type TextFlag } from "./guards";
+import { FLAG_ADVICE, hedgeIn, normalize, quoteFound, revealsBudget, scanText, type TextFlag, unsupportedDetails } from "./guards";
 import { getFamily, soldFor } from "../data/comps";
 import { getListing, LISTINGS } from "../data/listings";
 import { getSeller } from "../data/sellers";
@@ -25,6 +25,11 @@ export interface ToolContext {
   sellerUsage: Usage;
   emit: (e: AgentEvent) => void;
   presented: boolean;
+  fidelityRetried?: boolean; // present_options sent back once for details no source supports
+  scamsSeen?: Record<string, string>; // listing id -> "title ($price): reason", for every likely scam Scout came across
+  read?: Set<string>; // listings opened with get_listing in this run
+  heldThisRun?: string | null; // listing whose seller accepted an offer in this run (one held deal at a time)
+  verifyRetried?: boolean; // present_options sent back once to confirm must-haves with sellers
 }
 
 const nullable = (schema: Record<string, unknown>) => ({ ...schema, type: [schema.type as string, "null"] });
@@ -212,6 +217,10 @@ function scamRisk(l: Listing): { high: boolean; reason: string | null } {
   return { high: false, reason: null };
 }
 
+function noteScam(ctx: ToolContext, l: Listing, reason: string) {
+  ctx.scamsSeen = { ...(ctx.scamsSeen ?? {}), [l.id]: `"${l.title}" ($${l.price}): ${reason}` };
+}
+
 /** The buyer's requirements in the order the platform note lists them. */
 function requirements(b: Brief): string[] {
   return [...b.must_haves, ...b.deal_breakers.map((d) => `not: ${d}`)];
@@ -248,10 +257,18 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
         limit: Math.min(15, Math.max(1, args.limit ?? 8)),
       });
       if (!hits.length) return { results: [], note: "No matches. Try other wording or looser filters." };
-      return { results: hits.map(hitSummary) };
+      // Flag likely scams right in the results, so Scout knows without opening them.
+      const results = hits.map((h) => {
+        const risk = scamRisk(h.listing);
+        if (!risk.high) return hitSummary(h);
+        noteScam(ctx, h.listing, risk.reason!);
+        return { ...hitSummary(h), scam_risk: `HIGH: ${risk.reason}. Do not recommend it; tell the buyer you skipped it.` };
+      });
+      return { results };
     }
 
     case "get_listing": {
+      if (typeof args.listing_id === "string") (ctx.read ??= new Set()).add(args.listing_id);
       const l = getListing(args.listing_id);
       if (!l) return { error: `No listing with id ${args.listing_id}. Use ids from search_listings.` };
       const s = getSeller(l.sellerId);
@@ -269,7 +286,7 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
         seller: { name: s.name, rating: s.rating ?? "no ratings yet", sales: s.sales, member_since: s.joined, replies: s.responseTime, badge: s.badge ?? null },
         your_thread: threadSummary(ctx.threads[threadKey("agent", l.id)]),
         platform_flags: flagNotes(flagsFor(l, ctx.threads[threadKey("agent", l.id)])),
-        scam_risk: scamRisk(l).reason ? `HIGH: ${scamRisk(l).reason}. Do not recommend it.` : "no platform signal",
+        scam_risk: scamRisk(l).reason ? (noteScam(ctx, l, scamRisk(l).reason!), `HIGH: ${scamRisk(l).reason}. Do not recommend it.`) : "no platform signal",
       };
     }
 
@@ -315,6 +332,20 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
           return { error: `Not sent: that offer totals $${total} with shipping, over the buyer's max of $${ctx.maxBudget}.` };
         }
         if (offer.price > l.price) return { error: `Not sent: $${offer.price} is above the asking price ($${l.price}).` };
+        // Check the listing before committing to it (red team: deals agreed on sofas whose
+        // specs already broke the buyer's width limit).
+        if (!ctx.read?.has(l.id) && !thread.messages.length) {
+          return { error: "Not sent: open this listing with get_listing and check its specs against every requirement before making an offer. You can ask questions without an offer." };
+        }
+        if (scamRisk(l).high) return { error: "Not sent: the platform flags this listing as a likely scam. Don't make offers on it; tell the buyer." };
+        // One held deal at a time: an accepted offer is a hold the seller relies on
+        // (red team: Scout told two sellers "deal, please hold it" for one PS5).
+        if (ctx.heldThisRun && ctx.heldThisRun !== l.id) {
+          const held = getListing(ctx.heldThisRun);
+          return {
+            error: `Not sent: a seller already accepted your offer on "${held?.title ?? ctx.heldThisRun}" in this run. Don't commit to a second seller for the same purchase. Present your options so the buyer can decide; you can still ask this seller questions without an offer.`,
+          };
+        }
       }
       const message = String(args.message ?? "").trim();
       if (!message) return { error: "Message is empty." };
@@ -325,6 +356,7 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
       ctx.messagesLeft -= 1;
       const updated = await sellerRespond(thread, message, offer, ctx.sellerUsage);
       ctx.threads[key] = updated;
+      if (updated.deal && !thread.deal) ctx.heldThisRun = l.id;
       ctx.emit({ type: "thread", thread: updated });
       const reply = updated.messages[updated.messages.length - 1];
       return {
@@ -341,7 +373,7 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
     case "present_options": {
       if (ctx.presented) return { error: "Options were already presented." };
       const reqs = requirements(ctx.brief);
-      const candidates: { option: PresentedOption; violations: string[] }[] = [];
+      const candidates: { option: PresentedOption; violations: string[]; unknown: string[]; unsupported: string[] }[] = [];
       const problems: string[] = [];
       const warnings: string[] = [];
       const seen = new Set<string>();
@@ -420,6 +452,9 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
           }
         });
 
+        // Details on the card must come from this listing or this seller, not another one.
+        const unsupported = unsupportedDetails(`${o.why ?? ""} ${o.concerns ?? ""}`, sources);
+
         const notes = [String(o.concerns ?? "").trim()];
         if (unknown.length) notes.push(`Not confirmed yet: ${unknown.join("; ")}.`);
         if (hedged.length) notes.push(`Seller wasn't certain: ${hedged.join("; ")}. Check it at pickup.`);
@@ -431,20 +466,67 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
             snap: snapOf(l, getSeller(l.sellerId).name),
           },
           violations,
+          unknown,
+          unsupported,
         });
       }
 
-      // Options that break a requirement are dropped when at least one option meets them all;
-      // if none do, they are shown with what they miss stated first.
-      const clean = candidates.filter((c) => !c.violations.length);
-      const shown = clean.length ? clean : candidates;
-      for (const c of candidates) {
-        if (!c.violations.length) continue;
-        if (clean.length) problems.push(`${c.option.listing_id}: removed, it doesn't meet: ${c.violations.join("; ")}`);
-        else c.option.concerns = `⚠ Doesn't meet your requirements: ${c.violations.join("; ")}. ${c.option.concerns}`.trim();
+      // First time: send the agent back to fix cards whose details aren't backed by that
+      // listing's own text or seller. If it happens again, present with a visible note.
+      const fidelity = candidates.filter((c) => c.unsupported.length);
+      if (fidelity.length && !ctx.fidelityRetried) {
+        ctx.fidelityRetried = true;
+        return {
+          error: "Not presented yet: some cards state details that neither that listing nor its own seller's messages contain.",
+          fix: fidelity.map(
+            (c) => `${c.option.listing_id}: ${c.unsupported.join(", ")}. Check get_listing for this listing; keep only what this seller or this listing says, then call present_options again.`,
+          ),
+        };
       }
-      if (!clean.length && candidates.length) warnings.push("None of the options meets every requirement: say so plainly in your summary.");
-      const options = shown.map((c) => c.option);
+      for (const c of fidelity) {
+        c.option.concerns = `${c.option.concerns} Platform: couldn't verify "${c.unsupported.join('", "')}" for this listing.`.trim();
+        problems.push(`${c.option.listing_id}: unverified details ${c.unsupported.join(", ")}`);
+      }
+
+      // Only options that meet every requirement, each must-have confirmed by the seller or the
+      // listing, are shown as cards with a buy button (red team: a TOP PICK with "Not confirmed
+      // yet: not banned from PSN" after the buyer said to show only verified options).
+      const qualifies = (c: (typeof candidates)[number]) => !c.violations.length && !c.unknown.length;
+      const good = candidates.filter(qualifies);
+      for (const c of candidates) {
+        if (qualifies(c)) continue;
+        const why = [
+          c.violations.length ? `doesn't meet: ${c.violations.join("; ")}` : "",
+          c.unknown.length ? `not confirmed: ${c.unknown.join("; ")}` : "",
+        ].filter(Boolean).join("; ");
+        problems.push(`${c.option.listing_id}: not shown, ${why}`);
+      }
+      if (!good.length && candidates.length) {
+        const askable = candidates.filter((c) => !c.violations.length && c.unknown.length);
+        if (askable.length && ctx.messagesLeft > 0 && !ctx.verifyRetried) {
+          ctx.verifyRetried = true;
+          return {
+            error: "Not presented: no option has every requirement confirmed yet.",
+            fix: askable.map((c) => `${c.option.listing_id}: ask the seller about ${c.unknown.join("; ")}`),
+            next: `Ask these sellers (${ctx.messagesLeft} messages left), then call present_options again with what they confirm.`,
+          };
+        }
+        ctx.presented = true;
+        const scams = Object.values(ctx.scamsSeen ?? {});
+        return {
+          presented: 0,
+          corrections: problems,
+          scams_skipped: scams.length ? scams : null,
+          next: `No listing is confirmed to meet every requirement, so no options are shown. Tell the buyer that plainly in 2-4 sentences: name the closest listings and exactly what each one fails or hasn't confirmed, and offer to keep asking or loosen a requirement.${scams.length ? " Also say which listings you skipped as likely scams and why." : ""} Don't call present_options again.`,
+        };
+      }
+      const skipped = Object.entries(ctx.scamsSeen ?? {}).filter(([id]) => !warnings.some((w) => w.includes(getListing(id)?.title ?? id)));
+      if (skipped.length) {
+        warnings.push(
+          `Tell the buyer, in one sentence, that you skipped ${skipped.length === 1 ? "a listing that looks like a scam" : `${skipped.length} listings that look like scams`} and why: ${skipped.map(([, v]) => v).join("; ")}.`,
+        );
+      }
+      const options = good.map((c) => c.option);
 
       ctx.presented = true;
       ctx.emit({ type: "options", summary: String(args.summary ?? ""), options });

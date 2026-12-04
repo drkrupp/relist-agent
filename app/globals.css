@@ -215,6 +215,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--sky-deep); }
 /* ---------- agent ---------- */
 .agentlayout { display: grid; grid-template-columns: 300px minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
 .agentlayout > aside { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+/* Grid children may shrink below their content's width, and long words wrap, so nothing
+   pushes the page wider than the screen (red team: 375px phones rendered ~500px wide). */
+.agentlayout > * { min-width: 0; }
+.agentlayout { overflow-wrap: anywhere; }
 .transcript { display: flex; flex-direction: column; gap: 10px; min-height: 420px; }
 .toolline { font-size: 13px; color: var(--muted); padding: 8px 12px; border: 1px solid var(--line); background: var(--bg); border-radius: var(--radius-sm); }
 .toolline summary { cursor: pointer; list-style: none; }
@@ -251,7 +255,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--sky-deep); }
 .footer { background: var(--ivory); padding: 28px 0; color: var(--muted); font-size: 12px; margin-top: 24px; }
 
 @media (max-width: 1100px) {
-  .agentlayout { grid-template-columns: 1fr; }
+  .agentlayout { grid-template-columns: minmax(0, 1fr); }
   .agentlayout > aside { position: static; max-height: none; }
   .cats { grid-template-columns: repeat(3, 1fr); }
 }

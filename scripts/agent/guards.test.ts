@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   hedgeIn,
+  historyForClient,
+  unsupportedDetails,
   quoteFound,
   revealsBudget,
   sanitizeInput,
@@ -115,4 +117,43 @@ test("hedgeIn: finds the seller's hedge, ignores plain statements", () => {
   assert.ok(hedgeIn("It should be fine, I think."));
   assert.equal(hedgeIn("Both Joy-Cons work perfectly, no drift at all."), null);
   assert.equal(hedgeIn("Battery health is 87%."), null);
+});
+
+test("unsupportedDetails: catches details carried over from another listing", () => {
+  // A card says "left Joy-Con" though only another seller said "left".
+  const jin = ["Nintendo Switch OLED White – Used", "Works, some wear.", "The drift is slight, but it can show up during play; otherwise it works."];
+  assert.deepEqual(unsupportedDetails("Seller says the left Joy-Con has slight drift.", jin), ["left side"]);
+  assert.deepEqual(unsupportedDetails("Banned from PSN, disc drive is flaky.", ["PlayStation 5 Disc Edition", "The disc drive does not read discs reliably."]), ["PSN/online ban"]);
+  // Backed by this listing's own description (the live Quincy PS5 case): nothing flagged.
+  assert.deepEqual(
+    unsupportedDetails("Banned from PSN and the controller has slight stick drift.", [
+      "PlayStation 5 Disc Edition Original 825GB",
+      "The controller has slight stick drift, and Sony banned the console from PlayStation Network.",
+    ]),
+    [],
+  );
+  // Backed by this seller: nothing flagged.
+  const adrian = ["Nintendo Switch OLED White", "Thanks for asking, the left Joy-Con has started drifting slightly. It comes with the original box and carrying case."];
+  assert.deepEqual(unsupportedDetails("Seller says the left Joy-Con has slight drift; includes original box and carrying case.", adrian), []);
+  // A disc-edition title alone doesn't back a claim about the disc drive.
+  assert.deepEqual(unsupportedDetails("Disc drive works fine.", ["PlayStation 5 Disc Edition Slim 1TB"]), ["disc drive"]);
+  // Ordinary wording isn't mistaken for a detail.
+  assert.deepEqual(unsupportedDetails("Left out of the top pick because it costs more; right price for the condition.", jin), []);
+});
+
+test("historyForClient: the system prompt never goes back to the browser, and comes back on the next turn", () => {
+  const run = [
+    { role: "developer", content: "SECRET PROMPT" },
+    { role: "user", content: "PS5 under $400" },
+    { type: "function_call", call_id: "c1", name: "search_listings", arguments: "{}" },
+    { type: "function_call_output", call_id: "c1", output: "{}" },
+    { role: "developer", content: "Platform: mid-run note" },
+    { role: "assistant", content: "Here are your options." },
+  ];
+  const sent = historyForClient(run);
+  assert.ok(!JSON.stringify(sent).includes("SECRET PROMPT"));
+  assert.ok(!JSON.stringify(sent).includes("mid-run note"));
+  assert.equal(sent.length, 4);
+  const next = sanitizeInput(sent, "SECRET PROMPT") as any[];
+  assert.equal(next[0].content, "SECRET PROMPT");
 });

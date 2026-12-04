@@ -37,7 +37,7 @@ const EMPTY_SPEND: Spend = { agentUsd: 0, sellerUsd: 0, tokens: 0, calls: 0, sel
 const EMPTY_SESSION: Session = { input: null, entries: [], brief: null, spend: EMPTY_SPEND };
 
 export function AgentConsole() {
-  const [town] = useTown();
+  const [town, setTown, townLoaded] = useTown();
   const [threads] = useThreads();
   const [session, setSession] = useState<Session>(EMPTY_SESSION);
   const [loaded, setLoaded] = useState(false);
@@ -55,6 +55,14 @@ export function AgentConsole() {
   useEffect(() => {
     if (loaded) writeStored(KEYS.agent, session);
   }, [session, loaded]);
+  // One location on screen (red team: the "Buying near" picker said Cambridge while Scout
+  // searched near Somerville). When Scout reads a town from the buyer's words, the picker
+  // follows it (see the "brief" event below); when the buyer changes the picker, Scout's
+  // brief follows the picker, and the next request uses it.
+  useEffect(() => {
+    if (!loaded || !townLoaded) return;
+    setSession((s) => (s.brief?.town && s.brief.town !== town ? { ...s, brief: { ...s.brief, town } } : s));
+  }, [town, loaded, townLoaded]);
   useEffect(() => {
     if (running) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [session.entries.length, running]);
@@ -109,6 +117,7 @@ export function AgentConsole() {
         break;
       case "brief":
         setSession((s) => ({ ...s, brief: e.brief }));
+        if (e.brief?.town) setTown(e.brief.town); // the "Buying near" picker shows where Scout is searching
         break;
       case "assistant":
         push({ kind: "assistant", text: e.text });
@@ -411,14 +420,15 @@ function ToolLine({ entry: e, threads }: { entry: Extract<Entry, { kind: "tool" 
       </>
     );
   } else if (e.name === "present_options") {
-    line = <><span className="tl">Present</span>Presented {r?.presented ?? "…"} options{r?.corrections ? ` (platform corrected: ${r.corrections.join("; ")})` : ""}</>;
+    line = r?.error ? (
+      <><span className="tl">Present</span>Sent back to Scout: {r.error}</>
+    ) : (
+      <><span className="tl">Present</span>Presented {r?.presented ?? "…"} options{r?.corrections ? ` (platform corrected: ${r.corrections.join("; ")})` : ""}</>
+    );
   }
-  return (
-    <details className={cls}>
-      <summary>{line}</summary>
-      <pre>{JSON.stringify({ args: e.args, result: e.result }, null, 2)}</pre>
-    </details>
-  );
+  // A one-line summary only. The raw tool arguments and results are not shown to users;
+  // for debugging, they are in the /api/agent response in DevTools.
+  return <div className={cls}>{line}</div>;
 }
 
 function OptionsView({ summary, options, threads }: { summary: string; options: PresentedOption[]; threads: Record<string, Thread> }) {

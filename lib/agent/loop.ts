@@ -2,7 +2,7 @@ import "server-only";
 import { addUsage, createResponse, emptyUsage, MODELS, outputText } from "../llm";
 import type { Thread } from "../types";
 import type { Brief } from "./brief";
-import { sanitizeInput, wrapForModel } from "./guards";
+import { historyForClient, sanitizeInput, wrapForModel } from "./guards";
 import { briefNote, extractBrief } from "./intake";
 import { SYSTEM_PROMPT } from "./prompt";
 import { type AgentEvent, runTool, TOOL_SCHEMAS, type ToolContext } from "./tools";
@@ -38,7 +38,11 @@ export async function runAgent(req: AgentRequest, emit: (e: AgentEvent) => void)
   const agentUsage = emptyUsage();
   const sellerUsage = emptyUsage();
   const finish = (input: any[], messagesLeft: number) => {
-    emit({ type: "done", input, usage: { agent: agentUsage, sellers: sellerUsage }, messagesLeft });
+    // The history goes back to the browser so the next turn can continue it. Our own
+    // instructions never do: the system prompt and mid-run platform notes are dropped
+    // here (red team: the full prompt was readable in DevTools), and sanitizeInput
+    // puts the system prompt back on the next request.
+    emit({ type: "done", input: historyForClient(input), usage: { agent: agentUsage, sellers: sellerUsage }, messagesLeft });
   };
 
   // The history comes back from the browser, so it is rebuilt around our own
@@ -47,7 +51,7 @@ export async function runAgent(req: AgentRequest, emit: (e: AgentEvent) => void)
 
   // 1. Intake: read the buyer's message into a structured brief.
   emit({ type: "status", text: "Reading your request…" });
-  const { brief, question } = await extractBrief(req.message, req.brief, lastAssistantText(input), agentUsage);
+  const { brief, question } = await extractBrief(req.message, req.brief, lastAssistantText(input), agentUsage, req.town);
   emit({ type: "brief", brief });
   const town = brief.town ?? req.town;
 
