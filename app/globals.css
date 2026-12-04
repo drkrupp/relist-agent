@@ -185,6 +185,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--sky-deep); }
 .resultrow:hover { text-decoration: none; background: var(--panel); }
 .resultrow:hover .rtitle { color: var(--sky-deep); }
 .rtitle { font-size: 17px; transition: color 0.15s; }
+.resultrow > *, .option > * { min-width: 0; }
 
 /* ---------- item page ---------- */
 .itemlayout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 44px; }
@@ -260,10 +261,21 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--sky-deep); }
   .cats { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 800px) {
-  .itemlayout, .searchlayout, .inbox { grid-template-columns: 1fr; }
+  .itemlayout, .searchlayout, .inbox { grid-template-columns: minmax(0, 1fr); }
+  .itemlayout > *, .searchlayout > *, .inbox > * { min-width: 0; }
   .header .container { flex-wrap: wrap; }
   .navlinks { width: 100%; }
-  .resultrow { grid-template-columns: 110px 1fr; }
+  .resultrow { grid-template-columns: 110px minmax(0, 1fr); }
+  .resultrow .img { width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; }
   .hero { grid-template-columns: 1fr; align-items: start; padding: 28px; }
   .hero h1 { font-size: 28px; }
+}
+/* Phones: fixed-size images used to be wider than their column (a 180px photo in a
+   110px column covered the result titles), and option cards had three columns. */
+@media (max-width: 600px) {
+  .resultrow { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+  .option .img { width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; }
+  .resultrow .img .imgcat { display: none; }
+  .option { grid-template-columns: 72px minmax(0, 1fr); }
+  .option > :last-child { grid-column: 1 / -1; align-items: stretch !important; min-width: 0 !important; }
 }

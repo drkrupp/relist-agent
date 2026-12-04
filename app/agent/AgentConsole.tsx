@@ -277,29 +277,6 @@ export function AgentConsole() {
             <NegotiationCard key={t.key} thread={t} />
           ))}
         </div>
-        <div className="panel small">
-          <div className="bold" style={{ marginBottom: 4 }}>
-            Run cost
-          </div>
-          <div className="spread">
-            <span className="muted">Agent model</span>
-            <span>${session.spend.agentUsd.toFixed(4)}</span>
-          </div>
-          <div className="spread">
-            <span className="muted">Seller simulator</span>
-            <span>${session.spend.sellerUsd.toFixed(4)}</span>
-          </div>
-          <div className="spread">
-            <span className="muted">Agent calls / seller msgs</span>
-            <span>
-              {session.spend.calls} / {session.spend.sellerMessages}
-            </span>
-          </div>
-          <div className="spread">
-            <span className="muted">Tokens</span>
-            <span>{session.spend.tokens.toLocaleString()}</span>
-          </div>
-        </div>
       </aside>
     </div>
   );

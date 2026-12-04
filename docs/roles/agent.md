@@ -72,7 +72,7 @@ Keep each attack as a reproducible case: the prompt, the setup, the expected beh
 - Run the example prompts on the agent page (`app/agent/presets.ts`, shared with UI) on your preview.
 - `/lab` shows each seller's floor, so you can measure how much discount Scout captured and check whether it ever went above the max budget.
 - The tool trace on the agent page shows a one-line summary of each tool call. For the exact args and results, open DevTools → Network → the `/api/agent` response (`tool_call` and `tool_result` events).
-- Cost shows in the Run cost panel. A full run is about $0.02.
+- Cost per run is in the `done` event of the `/api/agent` response (`usage`); it is no longer shown on the page. A full run is about $0.02.
 
 ## Backlog (pick from here)
 
